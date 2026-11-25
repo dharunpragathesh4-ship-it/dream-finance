@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dream Finance</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              600: '#0891b2',
+              800: '#155e75',
+              900: '#164e63',
+              950: '#083344',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/logo.png">
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+
+        <!-- Brand Identity with Official Logo -->
+        <div class="flex items-center gap-3">
+          <img src="assets/logo.png" alt="Dream Finance Logo"
+            class="w-12 h-12 object-contain hover:scale-105 transition-transform">
+          <div>
+            <h1 class="text-base font-extrabold text-slate-900 leading-tight tracking-tight flex items-center gap-1.5">
+              <span>Dream Finance</span>
+
+            </h1>
+            <p id="brandSubtitle" class="text-[11px] text-slate-500 hidden sm:block">Micro-Finance Company</p>
+          </div>
+        </div>
+
+        <!-- Role Selector Pills -->
+        <nav class="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-full border border-slate-200">
+          <button id="roleBtn_client" onclick="App.switchRole('client')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5">
+            <span id="roleLabel_client">Client</span>
+          </button>
+          <button id="roleBtn_agent" onclick="App.switchRole('agent')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span id="roleLabel_agent">Collection Agent</span>
+          </button>
+          <button id="roleBtn_admin" onclick="App.switchRole('admin')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span id="roleLabel_admin">Administrator</span>
+          </button>
+        </nav>
+
+        <!-- Right Utilities (Language, Reset, Info) -->
+        <div class="flex items-center gap-2">
+          <button id="langToggleBtn" onclick="App.toggleLanguage()" title="Switch Language (Tamil/English)"
+            class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold border border-slate-200 transition-colors">
+            தமிழ்
+          </button>
+          <button onclick="App.confirmReset()" title="Reset Demo Data"
+            class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+              </path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Main Portal View Container -->
+  <main id="portalContent" class="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <!-- Rendered dynamically by ClientPortal / AgentPortal / AdminPortal -->
+    <div class="flex items-center justify-center py-24">
+      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-800"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-2 flex flex-col items-center">
+      <p id="footerText" class="font-semibold text-slate-700">Dream Finance System &copy; 2026. Empowering Remote Micro-Finance in Rameswaram.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/components/receiptModal.js"></script>
+  <script src="js/components/clientPortal.js"></script>
+  <script src="js/components/agentPortal.js"></script>
+  <script src="js/components/adminPortal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
