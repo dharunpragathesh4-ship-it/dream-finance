@@ -1,19 +1,85 @@
 // Dream Finance System - Main Application Controller
 
 const App = {
+  AUTH_STORAGE_KEY: 'DREAM_FINANCE_AUTH_V1',
+  isAuthenticated: false,
+  currentUser: null,
   currentRole: 'client', // 'client' | 'agent' | 'admin'
   language: 'en', // 'en' | 'ta'
 
   init() {
     I18n.setLanguage(this.language);
 
-    // Subscribe store to auto-refresh current active view
+    // Restore session if already logged in
+    try {
+      const savedAuth = sessionStorage.getItem(this.AUTH_STORAGE_KEY);
+      if (savedAuth) {
+        const parsed = JSON.parse(savedAuth);
+        if (parsed && parsed.role) {
+          this.isAuthenticated = true;
+          this.currentUser = parsed;
+          this.currentRole = parsed.role;
+        }
+      }
+    } catch (e) {
+      console.warn('Could not restore auth session:', e);
+    }
+
+    // Subscribe store to auto-refresh current active view when authenticated
     store.subscribe(() => {
-      this.renderCurrentView();
+      if (this.isAuthenticated) {
+        this.renderCurrentView();
+      }
     });
 
+    this.updateChromeVisibility();
+    if (this.isAuthenticated) {
+      this.renderHeader();
+      this.switchRole(this.currentRole);
+    } else {
+      LoginPage.render();
+    }
+  },
+
+  loginSuccess(user) {
+    this.isAuthenticated = true;
+    this.currentUser = {
+      username: user.username,
+      role: user.role,
+      displayName: user.displayName
+    };
+    this.currentRole = user.role;
+    try {
+      sessionStorage.setItem(this.AUTH_STORAGE_KEY, JSON.stringify(this.currentUser));
+    } catch (e) {
+      console.warn('Could not persist auth session:', e);
+    }
+    this.updateChromeVisibility();
     this.renderHeader();
-    this.switchRole('client');
+    this.switchRole(user.role);
+    window.scrollTo(0, 0);
+  },
+
+  logout() {
+    this.isAuthenticated = false;
+    this.currentUser = null;
+    try {
+      sessionStorage.removeItem(this.AUTH_STORAGE_KEY);
+    } catch (e) {
+      console.warn('Could not clear auth session:', e);
+    }
+    this.updateChromeVisibility();
+    LoginPage.errorMessage = '';
+    LoginPage.showPassword = false;
+    LoginPage.render();
+    window.scrollTo(0, 0);
+  },
+
+  updateChromeVisibility() {
+    const header = document.getElementById('appHeader');
+    const footer = document.getElementById('appFooter');
+    if (header) header.classList.toggle('hidden', !this.isAuthenticated);
+    if (footer) footer.classList.toggle('hidden', !this.isAuthenticated);
   },
 
   switchRole(role) {
@@ -23,6 +89,10 @@ const App = {
   },
 
   renderCurrentView() {
+    if (!this.isAuthenticated) {
+      LoginPage.render();
+      return;
+    }
     if (this.currentRole === 'client') {
       ClientPortal.render();
     } else if (this.currentRole === 'agent') {
