@@ -12,7 +12,7 @@ const INITIAL_DATA = {
   },
 
   sectors: [
-    { id: "SEC-01", name: "Pamban Fishing Village", locality: "Pamban Island East", collectionDays: ["Monday", "Thursday"], defaultAgentId: "AGT-01", activeClientsCount: 4 },
+    { id: "SEC-01", name: "Pamban", locality: "Pamban Island East", collectionDays: ["Monday", "Thursday"], defaultAgentId: "AGT-01", activeClientsCount: 4 },
     { id: "SEC-02", name: "Mandapam Camp & Fishery Port", locality: "Mandapam Coast", collectionDays: ["Tuesday", "Friday"], defaultAgentId: "AGT-02", activeClientsCount: 5 },
     { id: "SEC-03", name: "Thangachimadam Market", locality: "Thangachimadam Central", collectionDays: ["Wednesday", "Saturday"], defaultAgentId: "AGT-01", activeClientsCount: 3 },
     { id: "SEC-04", name: "Rameswaram Temple North", locality: "Car Street & Mettu St", collectionDays: ["Monday", "Thursday"], defaultAgentId: "AGT-03", activeClientsCount: 3 },
@@ -361,7 +361,7 @@ const INITIAL_DATA = {
       outstandingInterest: 0,
       totalOutstanding: 0,
       closureCertificateNo: "DFC-CLS-2026-0044",
-      settlementRemarks: "All 20 weekly EMIs completed on time in Dhanushkodi sector. NOC issued.",
+      settlementRemarks: "All 20 weekly EMIs completed on time in Dhanushkodi centre. NOC issued.",
       schedule: []
     },
     {
@@ -433,7 +433,7 @@ const INITIAL_DATA = {
       clientName: "Selvi Karuppasamy",
       mobile: "9445123456",
       sectorId: "SEC-01",
-      sectorName: "Pamban Fishing Village",
+      sectorName: "Pamban",
       agentId: "AGT-01",
       agentName: "Senthil Kumar",
       cycleId: "CYCLE-A",
@@ -520,7 +520,7 @@ const INITIAL_DATA = {
       clientId: "CLI-101",
       clientName: "Meenakshi Sundaram",
       clientMobile: "9876543210",
-      sectorName: "Pamban Fishing Village",
+      sectorName: "Pamban",
       weekNumber: 11,
       amount: 575,
       principalPart: 525,

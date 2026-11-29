@@ -12,7 +12,17 @@ class StateManager {
     try {
       const saved = localStorage.getItem(this.STORAGE_KEY);
       if (saved) {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.sectors)) {
+          parsed.sectors.forEach(s => { if (s.name === 'Pamban Fishing Village') s.name = 'Pamban'; });
+        }
+        if (parsed && Array.isArray(parsed.receipts)) {
+          parsed.receipts.forEach(r => { if (r.sectorName === 'Pamban Fishing Village') r.sectorName = 'Pamban'; });
+        }
+        if (parsed && Array.isArray(parsed.loanRequests)) {
+          parsed.loanRequests.forEach(r => { if (r.sectorName === 'Pamban Fishing Village') r.sectorName = 'Pamban'; });
+        }
+        return parsed;
       }
     } catch (e) {
       console.warn("Could not read localStorage, loading default data.", e);
@@ -154,7 +164,7 @@ class StateManager {
 
     const client = this.state.clients.find(c => c.id === loan.clientId) || { name: loan.clientName, mobile: "9876543210" };
     const agent = this.state.agents.find(a => a.id === agentId) || { name: "Collection Agent", id: agentId };
-    const sector = this.state.sectors.find(s => s.id === loan.sectorId) || { name: "Rameswaram Sector" };
+    const sector = this.state.sectors.find(s => s.id === loan.sectorId) || { name: "Rameswaram Centre" };
 
     const receiptSeq = (this.state.receipts.length + 1045);
     const receiptNumber = `DFC-REC-2026-${String(receiptSeq).padStart(4, '0')}`;
@@ -221,7 +231,7 @@ class StateManager {
 
     const client = this.state.clients.find(c => c.id === loan.clientId) || { name: loan.clientName };
     const agent = this.state.agents.find(a => a.id === agentId) || { name: "Collection Agent", id: agentId };
-    const sector = this.state.sectors.find(s => s.id === loan.sectorId) || { name: "Rameswaram Sector" };
+    const sector = this.state.sectors.find(s => s.id === loan.sectorId) || { name: "Rameswaram Centre" };
 
     inst.status = 'Missed';
     inst.missedReason = reason;
@@ -485,8 +495,8 @@ class StateManager {
       user: "Administrator",
       role: "Administrator",
       action: "SECTOR_ADDED",
-      entity: `Sector ${newSector.id}`,
-      details: `Added new locality sector: "${name}" (${newSector.locality}).`
+      entity: `Centre ${newSector.id}`,
+      details: `Added new locality centre: "${name}" (${newSector.locality}).`
     });
 
     this.saveState();

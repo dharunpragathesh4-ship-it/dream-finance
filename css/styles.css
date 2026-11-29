@@ -1,5 +1,12 @@
 /* Dream Finance System - Custom Styling & Print Rules */
 
+:root {
+  --radius-lg: 20px;    /* big cards: profile, Cycle A, progress, table */
+  --radius-md: 12px;    /* table header bar, inner panels */
+  --radius-sm: 8px;     /* overdue badge, Slip buttons */
+  --radius-pill: 999px; /* nav, language/logout buttons */
+}
+
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: #E8EFE5;
@@ -37,7 +44,15 @@ code, .font-mono {
   background: #496B50;
 }
 
-/* Redesigned Loan Details Card */
+/* Redesigned Loan Details Card + 70/30 Ring Layout */
+.loan-dashboard-grid {
+  display: grid;
+  grid-template-columns: calc(70% - 11.2px) 1fr;
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
 .loan-card {
   --green-muted: #496B50;
   --white: #FFFFFF;
@@ -52,10 +67,98 @@ code, .font-mono {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   background-color: var(--green-dark);
   border: 1px solid var(--surface-border);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 18px 20px;
-  margin-bottom: 24px;
   color: var(--white);
+}
+
+.loan-progress-card {
+  --white: #FFFFFF;
+  --sage-light: #E8EFE5;
+  --green-dark: #202C24;
+  --green-muted: #496B50;
+  --sage-soft: #B6C9B2;
+  --surface-border: #B6C9B2;
+  --track: #E8EFE5;
+
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  color: var(--green-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.loan-ring-wrap {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loan-ring-svg {
+  width: 124px;
+  height: 124px;
+}
+
+.loan-ring-track {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 10;
+}
+
+.loan-ring-fill {
+  fill: none;
+  stroke: var(--green-dark);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.loan-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.loan-ring-pct {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--green-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-ring-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--green-muted);
+}
+
+.loan-progress-caption {
+  margin: 0;
+  font-size: 12px;
+  color: var(--green-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-progress-caption strong {
+  color: var(--green-dark);
+  font-weight: 600;
 }
 
 .loan-card-nums {
@@ -79,10 +182,10 @@ code, .font-mono {
 
 .loan-card-title {
   margin: 0;
-  font-size: 18px;
+  font-size: 32px;
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   color: var(--white);
 }
 
@@ -90,10 +193,12 @@ code, .font-mono {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: 600;
   line-height: 1.4;
+  text-transform: none;
+  letter-spacing: normal;
   font-variant-numeric: tabular-nums;
 }
 
@@ -113,6 +218,18 @@ code, .font-mono {
   color: var(--white);
   background-color: var(--green-muted);
   border: 1px solid rgba(182, 201, 178, 0.25);
+}
+
+.loan-progress-card .loan-status-badge--danger {
+  color: #B93822;
+  background-color: rgba(242, 139, 122, 0.14);
+  border: 1px solid rgba(185, 56, 34, 0.28);
+}
+
+.loan-progress-card .loan-status-badge--warning {
+  color: #8A5D0A;
+  background-color: rgba(240, 195, 109, 0.2);
+  border: 1px solid rgba(138, 93, 10, 0.28);
 }
 
 .loan-card-meta {
@@ -289,6 +406,12 @@ code, .font-mono {
   font-size: 12px;
   font-weight: 400;
   color: var(--sage-soft);
+}
+
+@media (max-width: 767px) {
+  .loan-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 639px) {

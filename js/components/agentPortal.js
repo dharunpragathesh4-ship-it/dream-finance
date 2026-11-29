@@ -240,7 +240,7 @@ const AgentPortal = {
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           ${eligibleLoans.length > 0 ? clientCards : `
             <div class="col-span-full bg-white p-8 rounded-2xl text-center border border-slate-200 text-slate-500 text-xs">
-              No active collection tasks found for the selected sector filter.
+              No active collection tasks found for the selected centre filter.
             </div>
           `}
         </div>

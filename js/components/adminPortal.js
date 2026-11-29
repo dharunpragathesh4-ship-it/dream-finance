@@ -234,7 +234,7 @@ const AdminPortal = {
                       </span>
                     </div>
                     <p class="text-xs text-slate-500 mt-0.5">
-                      Req ID: <span class="font-mono font-semibold">${req.id}</span> | Agent: <strong>${req.agentName}</strong> (${req.agentId}) | Sector: <strong>${req.sectorName}</strong>
+                      Req ID: <span class="font-mono font-semibold">${req.id}</span> | Agent: <strong>${req.agentName}</strong> (${req.agentId}) | Centre: <strong>${req.sectorName}</strong>
                     </p>
                   </div>
 
@@ -644,7 +644,7 @@ Automated ${loan.tenureWeeks}-week EMI schedule generated with weekly EMI of ₹
 
           <form onsubmit="AdminPortal.submitNewSector(event)" class="space-y-3">
             <div>
-              <label class="block font-bold text-slate-700 mb-1">Sector Name *</label>
+              <label class="block font-bold text-slate-700 mb-1">Centre Name *</label>
               <input type="text" id="newSecName" required placeholder="e.g. Olaikuda Beach Village" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs">
             </div>
             <div>
@@ -681,7 +681,7 @@ Automated ${loan.tenureWeeks}-week EMI schedule generated with weekly EMI of ₹
       store.addSector({ name, locality, defaultAgentId });
       document.getElementById('addSectorModalBackdrop').remove();
       this.render();
-      alert(`Sector "${name}" added successfully!`);
+      alert(`Centre "${name}" added successfully!`);
     } catch (e) {
       alert("Error: " + e.message);
     }
