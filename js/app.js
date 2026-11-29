@@ -85,7 +85,6 @@ const App = {
     }
     this.updateChromeVisibility();
     LoginPage.errorMessage = '';
-    LoginPage.showPassword = false;
     LoginPage.render();
     window.scrollTo(0, 0);
   },
@@ -107,7 +106,6 @@ const App = {
   switchRole(role) {
     this.currentRole = role;
     this.updateChromeVisibility();
-    this.updateRolePills();
     this.renderCurrentView();
   },
 
@@ -125,35 +123,10 @@ const App = {
     }
   },
 
-  updateRolePills() {
-    const roles = ['client', 'agent', 'admin'];
-    roles.forEach(r => {
-      const btn = document.getElementById(`roleBtn_${r}`);
-      if (btn) {
-        if (r === this.currentRole) {
-          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#202C24] text-white shadow-md transition-all flex items-center gap-1.5 ring-2 ring-[#496B50]/40";
-        } else {
-          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E8EFE5] text-[#202C24] hover:bg-[#B6C9B2]/50 transition-all flex items-center gap-1.5";
-        }
-      }
-    });
-
-    // Update labels in pills
-    const roleClient = document.getElementById('roleLabel_client');
-    if (roleClient) roleClient.textContent = I18n.t('nav.client');
-
-    const roleAgent = document.getElementById('roleLabel_agent');
-    if (roleAgent) roleAgent.textContent = I18n.t('nav.agent');
-
-    const roleAdmin = document.getElementById('roleLabel_admin');
-    if (roleAdmin) roleAdmin.textContent = I18n.t('nav.admin');
-  },
-
   toggleLanguage() {
     this.language = this.language === 'en' ? 'ta' : 'en';
     I18n.setLanguage(this.language);
     this.renderHeader();
-    this.updateRolePills();
     this.renderCurrentView();
   },
 
@@ -173,6 +146,12 @@ const App = {
       langBtn.textContent = I18n.t('nav.langToggle');
       langBtn.title = this.language === 'en' ? 'Switch Language to தமிழ்' : 'Switch Language to English';
     }
+
+    const activeTab = document.getElementById('headerTab_active');
+    if (activeTab) activeTab.textContent = I18n.t('client.headerActiveLoans');
+
+    const closedTab = document.getElementById('headerTab_closed');
+    if (closedTab) closedTab.textContent = I18n.t('client.headerClosedLoans');
 
     const footerText = document.getElementById('footerText');
     if (footerText) footerText.innerHTML = I18n.t('footer.copyright');

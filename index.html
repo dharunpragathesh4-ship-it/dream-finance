@@ -14,13 +14,13 @@
         extend: {
           colors: {
             brand: {
-              50: '#ecfeff',
-              100: '#cffafe',
-              200: '#a5f3fc',
-              600: '#0891b2',
-              800: '#155e75',
-              900: '#164e63',
-              950: '#083344',
+              50: '#E8EFE5',
+              100: '#E8EFE5',
+              200: '#B6C9B2',
+              600: '#496B50',
+              800: '#202C24',
+              900: '#202C24',
+              950: '#202C24',
             }
           }
         }
@@ -29,6 +29,9 @@
   </script>
 
   <!-- Google Fonts & Custom Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="assets/logo.png">
 </head>
@@ -37,36 +40,36 @@
 
   <!-- Floating Dynamic Island Header -->
   <header id="appHeader" class="no-print sticky top-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-[646px] rounded-full bg-white/95 backdrop-blur-md border border-[#B6C9B2] shadow-lg shadow-[#202C24]/10 transition-[max-width] duration-200 ease-out hidden">
-    <div class="px-4 sm:px-5">
+    <div class="pl-5 pr-[5px]">
       <div class="flex items-center justify-between h-12 gap-2">
 
         <!-- Brand Identity -->
-        <div class="flex items-center pl-1">
+        <div class="flex items-center">
           <h1 class="text-sm sm:text-base font-extrabold text-[#202C24] leading-tight tracking-tight flex items-center gap-1.5 whitespace-nowrap">
             <span>Dream Finance</span>
           </h1>
         </div>
 
         <!-- Client Loan Tabs -->
-        <nav id="clientHeaderNav" class="hidden items-center gap-4">
-          <button id="headerTab_active" onclick="ClientPortal.setSubTab('active')"
-            class="text-xs font-bold text-[#202C24] underline underline-offset-4 decoration-2 decoration-[#496B50] transition-colors whitespace-nowrap cursor-pointer">
+        <nav id="clientHeaderNav" aria-label="Loan views" class="hidden items-center gap-3 sm:gap-4 shrink-0">
+          <button id="headerTab_active" type="button" onclick="ClientPortal.setSubTab('active')" aria-pressed="true"
+            class="min-h-[38px] px-2 py-1.5 text-xs font-bold text-[#202C24] underline underline-offset-4 decoration-2 decoration-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center">
             Active Loans
           </button>
-          <button id="headerTab_closed" onclick="ClientPortal.setSubTab('closed')"
-            class="text-xs font-medium text-[#496B50] hover:text-[#202C24] transition-colors whitespace-nowrap cursor-pointer">
+          <button id="headerTab_closed" type="button" onclick="ClientPortal.setSubTab('closed')" aria-pressed="false"
+            class="min-h-[38px] px-2 py-1.5 text-xs font-medium text-[#496B50] hover:text-[#202C24] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center">
             Closed Loans
           </button>
         </nav>
 
         <!-- Right Utilities (Language, Logout) -->
-        <div class="flex items-center gap-2">
-          <button id="langToggleBtn" onclick="App.toggleLanguage()" title="Switch Language (Tamil/English)"
-            class="px-2.5 py-1 bg-[#E8EFE5] hover:bg-[#B6C9B2]/50 text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors">
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="langToggleBtn" type="button" onclick="App.toggleLanguage()" title="Switch Language (Tamil/English)"
+            class="min-h-[38px] px-3 py-1.5 bg-[#E8EFE5] hover:bg-[#B6C9B2]/50 text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors whitespace-nowrap shrink-0 inline-flex items-center">
             தமிழ்
           </button>
-          <button id="logoutBtn" onclick="App.logout()" title="Sign Out"
-            class="px-3 py-1 bg-[#E8EFE5] hover:bg-[#B6C9B2]/60 text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors">
+          <button id="logoutBtn" type="button" onclick="App.logout()" title="Sign Out"
+            class="min-h-[38px] px-3.5 py-1.5 bg-[#E8EFE5] hover:bg-[#B6C9B2]/60 text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors whitespace-nowrap shrink-0 inline-flex items-center">
             Logout
           </button>
         </div>
@@ -79,7 +82,7 @@
   <main id="portalContent" class="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
     <!-- Rendered dynamically by ClientPortal / AgentPortal / AdminPortal -->
     <div class="flex items-center justify-center py-24">
-      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-800"></div>
+      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-[#202C24]"></div>
     </div>
   </main>
 

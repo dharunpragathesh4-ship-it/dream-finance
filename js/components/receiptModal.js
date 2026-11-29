@@ -23,20 +23,20 @@ const ReceiptComponent = {
     ` : '';
 
     return `
-      <div id="receiptModalBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full border border-slate-200 overflow-hidden transform transition-all my-8">
+      <div id="receiptModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle" onclick="if(event.target===this)ReceiptComponent.closeReceiptModal()" class="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
+        <div class="bg-white rounded-lg shadow-2xl max-w-xl w-full border border-[#B6C9B2] overflow-hidden transform transition-all my-8">
           
           <!-- Top Toolbar (Non-printable) -->
-          <div class="no-print bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
-            <span class="text-xs font-semibold tracking-wider uppercase text-cyan-400 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div class="no-print bg-[#202C24] text-white px-6 py-3 flex items-center justify-between border-b border-[#496B50]/40">
+            <span id="receiptModalTitle" class="text-xs font-semibold tracking-wider uppercase text-[#E8EFE5] flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#B6C9B2]" aria-hidden="true"></span>
               ${I18n.t('receipt.officialHeader')}
             </span>
             <div class="flex items-center gap-2">
-              <button onclick="ReceiptComponent.printReceipt()" class="px-3 py-1 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium rounded-lg flex items-center gap-1.5 transition-colors shadow">
+              <button type="button" onclick="ReceiptComponent.printReceipt()" class="px-3 py-1.5 bg-[#496B50] hover:bg-[#E8EFE5] hover:text-[#202C24] text-white text-xs font-medium rounded-md flex items-center gap-1.5 transition-colors">
                 ${I18n.t('receipt.printSavePdf')}
               </button>
-              <button onclick="ReceiptComponent.closeReceiptModal()" class="p-1 text-slate-400 hover:text-white rounded-lg transition-colors">
+              <button type="button" aria-label="${I18n.t('common.close')}" onclick="ReceiptComponent.closeReceiptModal()" class="p-1.5 text-[#B6C9B2] hover:text-white rounded-md transition-colors">
                 ✕
               </button>
             </div>
@@ -152,57 +152,57 @@ const ReceiptComponent = {
   renderClosureCertificate(loan) {
     if (!loan) return '';
     return `
-      <div id="closureModalBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full border border-slate-200 overflow-hidden my-8">
-          <div class="no-print bg-amber-900 text-white px-6 py-3 flex items-center justify-between">
-            <span class="text-xs font-semibold tracking-wider uppercase text-amber-300">
+      <div id="closureModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="closureModalTitle" onclick="if(event.target===this)this.remove()" class="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
+        <div class="bg-white rounded-lg shadow-2xl max-w-xl w-full border border-[#B6C9B2] overflow-hidden my-8">
+          <div class="no-print bg-[#202C24] text-white px-6 py-3 flex items-center justify-between border-b border-[#496B50]/40">
+            <span id="closureModalTitle" class="text-xs font-semibold tracking-wider uppercase text-[#E8EFE5]">
               ${I18n.t('receipt.nocTitle')}
             </span>
             <div class="flex items-center gap-2">
-              <button onclick="window.print()" class="px-3 py-1 bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium rounded-lg">
+              <button type="button" onclick="window.print()" class="px-3 py-1.5 bg-[#496B50] hover:bg-[#E8EFE5] hover:text-[#202C24] text-white text-xs font-medium rounded-md transition-colors">
                 ${I18n.t('receipt.printCertificate')}
               </button>
-              <button onclick="document.getElementById('closureModalBackdrop').remove()" class="p-1 text-slate-400 hover:text-white">✕</button>
+              <button type="button" aria-label="${I18n.t('common.close')}" onclick="document.getElementById('closureModalBackdrop').remove()" class="p-1.5 text-[#B6C9B2] hover:text-white rounded-md transition-colors">✕</button>
             </div>
           </div>
 
-          <div class="p-8 bg-gradient-to-b from-amber-50/40 via-white to-amber-50/30 text-slate-800 border-4 border-double border-amber-300 m-4 rounded-xl">
-            <div class="text-center space-y-1 pb-4 border-b border-amber-200">
+          <div class="p-8 bg-white text-[#202C24] border-4 border-double border-[#B6C9B2] m-4 rounded-lg">
+            <div class="text-center space-y-1 pb-4 border-b border-[#B6C9B2]">
               <img src="assets/logo.png" alt="Dream Finance Logo" class="w-20 h-20 mx-auto object-contain mb-2">
-              <h2 class="text-xl font-serif font-black text-amber-950 uppercase tracking-widest">${I18n.t('receipt.companyName')}</h2>
-              <p class="text-xs text-amber-800 font-semibold">${I18n.t('receipt.nocSubtitle')}</p>
-              <p class="text-[10px] text-slate-500">${I18n.t('receipt.nocCertNo')}: <span class="font-mono font-bold text-slate-800">${loan.closureCertificateNo || 'DFC-CLS-2026-0044'}</span></p>
+              <h2 class="text-xl font-bold text-[#202C24] uppercase tracking-widest">${I18n.t('receipt.companyName')}</h2>
+              <p class="text-xs text-[#496B50] font-semibold">${I18n.t('receipt.nocSubtitle')}</p>
+              <p class="text-[10px] text-[#496B50] tabular-nums">${I18n.t('receipt.nocCertNo')}: <span class="font-semibold text-[#202C24]">${loan.closureCertificateNo || 'DFC-CLS-2026-0044'}</span></p>
             </div>
 
-            <div class="py-6 text-xs text-slate-700 leading-relaxed text-center space-y-3">
+            <div class="py-6 text-xs text-[#202C24] leading-relaxed text-center space-y-3">
               <p>${I18n.t('receipt.nocCertifyText')}</p>
-              <p class="text-base font-bold text-slate-950 uppercase tracking-wide">${loan.clientName}</p>
-              <p>Borrower ID: <span class="font-mono font-semibold">${loan.clientId}</span> | ${I18n.t('common.sector')}: <span class="font-semibold">${loan.sectorId}</span></p>
-              <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl max-w-md mx-auto my-3 text-emerald-900">
+              <p class="text-base font-bold text-[#202C24] uppercase tracking-wide">${loan.clientName}</p>
+              <p class="tabular-nums">Borrower ID: <span class="font-semibold">${loan.clientId}</span> · ${I18n.t('common.sector')}: <span class="font-semibold">${loan.sectorId}</span></p>
+              <div class="bg-[#E8EFE5] border border-[#B6C9B2] p-3 rounded-lg max-w-md mx-auto my-3 text-[#202C24] tabular-nums">
                 <p class="font-bold">${I18n.t('receipt.nocSettledHeader')}</p>
-                <p class="text-[11px] mt-0.5">Loan ID: <span class="font-mono">${loan.id}</span> | ${loan.cycleName}</p>
-                <p class="text-[11px]">${I18n.t('client.totalPrincipalRepaid')} ₹${loan.principal} | ${I18n.t('client.totalInterestPaid')} ₹${loan.interest}</p>
-                <p class="text-[11px] font-bold text-emerald-700 mt-1">${I18n.t('receipt.nocZeroDue')}</p>
+                <p class="text-[11px] mt-0.5">Loan ID: <span>${loan.id}</span> · ${loan.cycleName.replace(' (Micro-Support)', '')}</p>
+                <p class="text-[11px]">${I18n.t('client.totalPrincipalRepaid')} ₹${Number(loan.principal).toLocaleString('en-IN')} · ${I18n.t('client.totalInterestPaid')} ₹${Number(loan.interest).toLocaleString('en-IN')}</p>
+                <p class="text-[11px] font-bold text-[#496B50] mt-1">${I18n.t('receipt.nocZeroDue')}</p>
               </div>
-              <p class="text-[11px] text-slate-500">
+              <p class="text-[11px] text-[#496B50]">
                 ${I18n.t('receipt.nocDisciplineText')}
               </p>
             </div>
 
-            <div class="pt-6 border-t border-amber-200 flex justify-between items-end text-xs">
+            <div class="pt-6 border-t border-[#B6C9B2] flex justify-between items-end text-xs">
               <div class="text-center">
-                <p class="font-bold text-slate-800">Rameswaram Branch</p>
-                <p class="text-[10px] text-slate-500">${I18n.t('receipt.branchSealSignature')}</p>
+                <p class="font-bold text-[#202C24]">Rameswaram Branch</p>
+                <p class="text-[10px] text-[#496B50]">${I18n.t('receipt.branchSealSignature')}</p>
               </div>
               <div class="text-center">
-                <div class="w-16 h-16 rounded-full border-2 border-dashed border-amber-600 flex items-center justify-center p-1 bg-white mx-auto">
+                <div class="w-16 h-16 rounded-full border-2 border-dashed border-[#496B50] flex items-center justify-center p-1 bg-white mx-auto">
                   <img src="assets/logo.png" alt="Official Seal" class="w-12 h-12 object-contain opacity-90">
                 </div>
-                <p class="text-[9px] font-bold text-amber-800 uppercase mt-1">${I18n.t('receipt.nocSeal')}</p>
+                <p class="text-[9px] font-bold text-[#496B50] uppercase mt-1">${I18n.t('receipt.nocSeal')}</p>
               </div>
               <div class="text-right">
-                <p class="font-bold text-slate-800">${I18n.t('receipt.nocManagingDirector')}</p>
-                <p class="text-[10px] text-slate-500">Dream Finance System</p>
+                <p class="font-bold text-[#202C24]">${I18n.t('receipt.nocManagingDirector')}</p>
+                <p class="text-[10px] text-[#496B50]">Dream Finance System</p>
               </div>
             </div>
           </div>
@@ -220,7 +220,15 @@ const ReceiptComponent = {
 
     const div = document.createElement('div');
     div.innerHTML = this.renderReceiptModal(receipt);
-    document.body.appendChild(div.firstElementChild);
+    const modalEl = div.firstElementChild;
+    document.body.appendChild(modalEl);
+    const onEsc = (e) => {
+      if (e.key === 'Escape') {
+        this.closeReceiptModal();
+        document.removeEventListener('keydown', onEsc);
+      }
+    };
+    document.addEventListener('keydown', onEsc);
   },
 
   closeReceiptModal() {
@@ -235,13 +243,21 @@ const ReceiptComponent = {
   renderClosureModalForLoan(loanId) {
     const loan = store.state.loans.find(l => l.id === loanId);
     if (!loan) return alert("Loan not found");
-
+    
     const existing = document.getElementById('closureModalBackdrop');
     if (existing) existing.remove();
 
     const div = document.createElement('div');
     div.innerHTML = this.renderClosureCertificate(loan);
-    document.body.appendChild(div.firstElementChild);
+    const modalEl = div.firstElementChild;
+    document.body.appendChild(modalEl);
+    const onEsc = (e) => {
+      if (e.key === 'Escape') {
+        modalEl.remove();
+        document.removeEventListener('keydown', onEsc);
+      }
+    };
+    document.addEventListener('keydown', onEsc);
   },
 
   openWhatsAppAck(receiptNumber) {
