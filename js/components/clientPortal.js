@@ -31,36 +31,32 @@ const ClientPortal = {
 
     // Advance Reminder calculations
     const advanceNoticeHtml = activeLoan ? `
-      <div class="mb-6 p-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl flex items-start justify-between gap-4">
+      <div class="mb-6 p-4 bg-white border border-[#B6C9B2] border-l-4 border-l-[#496B50] rounded-r-xl flex items-start justify-between gap-4">
         <div class="flex items-start gap-3">
-          <span class="p-2 bg-amber-100 text-amber-800 rounded-xl flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg></span>
+          <span class="p-2 bg-[#E8EFE5] text-[#202C24] rounded-xl flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg></span>
           <div>
-            <h4 class="text-sm font-bold text-amber-950 flex items-center gap-2">
+            <h4 class="text-sm font-bold text-[#202C24] flex items-center gap-2">
               ${I18n.t('client.advanceReminderTitle')}
-              <span class="px-2 py-0.5 text-[10px] bg-amber-200 text-amber-900 rounded-full font-bold uppercase">${I18n.t('client.dueSoon')}</span>
             </h4>
-            <p class="text-xs text-amber-900 mt-1">
+            <p class="text-xs text-[#496B50] mt-1">
               ${I18n.t('client.advanceReminderDesc', { emi: activeLoan.weeklyEmi, date: this.formatDate(activeLoan.nextCollectionDate), agent: activeLoan.agentName, sector: sector.name })}
             </p>
           </div>
         </div>
-        <button onclick="ClientPortal.sendReminderDemo('${client.id}')" class="shrink-0 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all flex items-center gap-1.5">
-          <span>${I18n.t('client.previewNotice')}</span>
-        </button>
       </div>
     ` : '';
 
     // Sub-Navigation: Active Loan vs Previously Closed Loans
     const subNavHtml = `
-      <div class="flex items-center gap-2 mb-6 border-b border-slate-200 pb-3">
-        <button onclick="ClientPortal.setSubTab('active')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${this.activeSubTab === 'active' ? 'bg-cyan-900 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}">
+      <div class="flex items-center gap-2 mb-6 border-b border-[#B6C9B2] pb-3">
+        <button onclick="ClientPortal.setSubTab('active')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${this.activeSubTab === 'active' ? 'bg-[#202C24] text-white shadow-sm' : 'bg-white text-[#202C24] hover:bg-[#E8EFE5] border border-[#B6C9B2]'}">
           <span>${I18n.t('client.tabActive')}</span>
-          ${activeLoan ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-500 text-white">${I18n.t('common.active')}</span>` : ''}
+          ${activeLoan ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] bg-[#496B50] text-white">${I18n.t('common.active')}</span>` : ''}
         </button>
 
-        <button onclick="ClientPortal.setSubTab('closed')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${this.activeSubTab === 'closed' ? 'bg-cyan-900 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}">
+        <button onclick="ClientPortal.setSubTab('closed')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${this.activeSubTab === 'closed' ? 'bg-[#202C24] text-white shadow-sm' : 'bg-white text-[#202C24] hover:bg-[#E8EFE5] border border-[#B6C9B2]'}">
           <span>${I18n.t('client.tabClosed')}</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] ${closedLoans.length > 0 ? (this.activeSubTab === 'closed' ? 'bg-white text-cyan-950' : 'bg-emerald-100 text-emerald-800 font-bold') : 'bg-slate-200 text-slate-600'}">
+          <span class="px-2 py-0.5 rounded-full text-[10px] ${closedLoans.length > 0 ? (this.activeSubTab === 'closed' ? 'bg-white text-[#202C24]' : 'bg-[#E8EFE5] text-[#496B50] font-bold') : 'bg-[#E8EFE5] text-[#496B50]'}">
             ${closedLoans.length} ${I18n.t('client.settledCount')}
           </span>
         </button>
@@ -73,62 +69,62 @@ const ClientPortal = {
       const completionPct = Math.round((activeLoan.totalPaidWeeks / activeLoan.tenureWeeks) * 100);
       loanDashboardHtml = `
         <!-- Main Loan Card -->
-        <div class="bg-slate-900 rounded-3xl p-6 md:p-8 text-white shadow-sm mb-8 border border-slate-800">
+        <div class="bg-[#202C24] rounded-3xl p-6 md:p-8 text-white shadow-sm mb-8 border border-[#496B50]/40">
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
-              <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">${activeLoan.cycleName}</h2>
-              <p class="text-xs text-slate-400 font-mono mt-0.5">Loan ID: ${activeLoan.id} | ${I18n.t('client.disbursedOn')}: ${this.formatDate(activeLoan.disbursedDate)}</p>
+              <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">${activeLoan.cycleName.replace(' (Micro-Support)', '')}</h2>
+              <p class="text-xs text-[#B6C9B2] font-mono mt-0.5">Loan ID: ${activeLoan.id} | ${I18n.t('client.disbursedOn')}: ${this.formatDate(activeLoan.disbursedDate)}</p>
             </div>
 
-            <div class="text-right bg-slate-800 px-5 py-3 rounded-2xl border border-slate-700">
-              <p class="text-xs text-slate-300 uppercase font-semibold tracking-wider">${I18n.t('client.weeklyEmi')}</p>
+            <div class="text-right bg-[#496B50]/30 px-5 py-3 rounded-2xl border border-[#B6C9B2]/25">
+              <p class="text-xs text-[#B6C9B2] uppercase font-semibold tracking-wider">${I18n.t('client.weeklyEmi')}</p>
               <p class="text-3xl font-black text-white font-mono">₹${activeLoan.weeklyEmi}</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">${I18n.t('client.thDueDate')}: ${this.formatDate(activeLoan.nextCollectionDate)}</p>
+              <p class="text-[11px] text-[#B6C9B2] mt-0.5">${I18n.t('client.thDueDate')}: ${this.formatDate(activeLoan.nextCollectionDate)}</p>
             </div>
           </div>
 
           <!-- Progress Bar -->
           <div class="space-y-2 mb-6">
             <div class="flex justify-between text-xs font-medium">
-              <span class="text-slate-300">${I18n.t('client.thPaidTenure')}: <strong class="text-white">${activeLoan.totalPaidWeeks} / ${activeLoan.tenureWeeks} ${I18n.t('client.weeks')}</strong></span>
-              <span class="text-slate-200 font-bold">${completionPct}%</span>
+              <span class="text-[#B6C9B2]">${I18n.t('client.thPaidTenure')}: <strong class="text-white">${activeLoan.totalPaidWeeks} / ${activeLoan.tenureWeeks} ${I18n.t('client.weeks')}</strong></span>
+              <span class="text-[#B6C9B2] font-bold">${completionPct}%</span>
             </div>
-            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700">
-              <div class="h-full bg-emerald-600 rounded-full transition-all duration-700" style="width: ${completionPct}%"></div>
+            <div class="w-full h-3 bg-[#202C24] rounded-full overflow-hidden p-0.5 border border-[#496B50]">
+              <div class="h-full bg-[#B6C9B2] rounded-full transition-all duration-700" style="width: ${completionPct}%"></div>
             </div>
           </div>
 
           <!-- Exact Outstanding Splits (FR-21, FR-22, FR-24) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800">
-            <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p class="text-[11px] text-slate-300 uppercase tracking-wider font-semibold">${I18n.t('client.outstandingPrincipal')}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#496B50]/40">
+            <div class="bg-[#496B50]/25 p-4 rounded-2xl border border-[#B6C9B2]/20">
+              <p class="text-[11px] text-[#B6C9B2] uppercase tracking-wider font-semibold">${I18n.t('client.outstandingPrincipal')}</p>
               <p class="text-xl md:text-2xl font-black text-white font-mono mt-1">₹${activeLoan.outstandingPrincipal}</p>
-              <p class="text-[10px] text-slate-400 mt-0.5">${I18n.t('client.paidCapital')}: ₹${activeLoan.principal - activeLoan.outstandingPrincipal}</p>
+              <p class="text-[10px] text-[#B6C9B2]/80 mt-0.5">${I18n.t('client.paidCapital')}: ₹${activeLoan.principal - activeLoan.outstandingPrincipal}</p>
             </div>
 
-            <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p class="text-[11px] text-slate-300 uppercase tracking-wider font-semibold">${I18n.t('client.outstandingInterest')}</p>
+            <div class="bg-[#496B50]/25 p-4 rounded-2xl border border-[#B6C9B2]/20">
+              <p class="text-[11px] text-[#B6C9B2] uppercase tracking-wider font-semibold">${I18n.t('client.outstandingInterest')}</p>
               <p class="text-xl md:text-2xl font-black text-white font-mono mt-1">₹${activeLoan.outstandingInterest}</p>
-              <p class="text-[10px] text-slate-400 mt-0.5">${I18n.t('client.paidInterest')}: ₹${activeLoan.interest - activeLoan.outstandingInterest}</p>
+              <p class="text-[10px] text-[#B6C9B2]/80 mt-0.5">${I18n.t('client.paidInterest')}: ₹${activeLoan.interest - activeLoan.outstandingInterest}</p>
             </div>
 
-            <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-              <p class="text-[11px] text-slate-300 uppercase tracking-wider font-semibold">${I18n.t('client.totalRemaining')}</p>
+            <div class="bg-[#496B50]/25 p-4 rounded-2xl border border-[#B6C9B2]/20">
+              <p class="text-[11px] text-[#B6C9B2] uppercase tracking-wider font-semibold">${I18n.t('client.totalRemaining')}</p>
               <p class="text-xl md:text-2xl font-black text-white font-mono mt-1">₹${activeLoan.totalOutstanding}</p>
-              <p class="text-[10px] text-slate-400 mt-0.5">${I18n.t('admin.totalCollectionsToDate')}: ₹${activeLoan.totalPaidAmount}</p>
+              <p class="text-[10px] text-[#B6C9B2]/80 mt-0.5">${I18n.t('admin.totalCollectionsToDate')}: ₹${activeLoan.totalPaidAmount}</p>
             </div>
           </div>
         </div>
 
         <!-- Weekly EMI Schedule Section -->
-        <div class="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-slate-200 mb-8 w-fit max-w-full mx-auto">
+        <div class="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-[#B6C9B2] mb-8 w-fit max-w-full mx-auto">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h3 class="text-lg font-bold text-slate-900">${I18n.t('client.scheduleTitle')}</h3>
+              <h3 class="text-lg font-bold text-[#202C24]">${I18n.t('client.scheduleTitle')}</h3>
             </div>
             <div class="flex items-center gap-2 text-xs">
-              <span class="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md font-semibold">● ${I18n.t('client.paidWeeks')}: ${activeLoan.totalPaidWeeks}</span>
-              <span class="inline-flex items-center gap-1 text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md font-semibold">● ${I18n.t('client.remainingWeeks')}: ${activeLoan.tenureWeeks - activeLoan.totalPaidWeeks}</span>
+              <span class="inline-flex items-center gap-1 text-[#202C24] bg-[#E8EFE5] px-2.5 py-1 rounded-md font-semibold">● ${I18n.t('client.paidWeeks')}: ${activeLoan.totalPaidWeeks}</span>
+              <span class="inline-flex items-center gap-1 text-[#202C24] bg-[#B6C9B2]/40 px-2.5 py-1 rounded-md font-semibold">● ${I18n.t('client.remainingWeeks')}: ${activeLoan.tenureWeeks - activeLoan.totalPaidWeeks}</span>
             </div>
           </div>
 
@@ -136,7 +132,7 @@ const ClientPortal = {
           <div class="overflow-x-auto">
             <table class="w-auto text-left text-xs">
               <thead>
-                <tr class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
+                <tr class="bg-[#E8EFE5] text-[#202C24] uppercase text-[10px] tracking-wider border-b border-[#B6C9B2]">
                   <th class="py-2 px-2">${I18n.t('client.thInstalment')}</th>
                   <th class="py-2 px-2">${I18n.t('client.thDueDate')}</th>
                   <th class="py-2 px-2">${I18n.t('client.thPrincipal')}</th>
@@ -146,39 +142,39 @@ const ClientPortal = {
                   <th class="py-2 px-2 whitespace-nowrap">${I18n.t('client.thReceipt')}</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 font-medium">
+              <tbody class="divide-y divide-[#E8EFE5] font-medium">
                 ${activeLoan.schedule.map(inst => {
                   let actionBtn = '';
 
                   if (inst.status === 'Paid') {
                     actionBtn = `
-                      <button onclick="ReceiptComponent.showReceipt('${inst.receiptNo}')" class="px-2 py-0.5 bg-cyan-50 hover:bg-cyan-100 text-cyan-900 rounded-md text-[11px] font-semibold transition-colors border border-cyan-200 inline-flex items-center">
+                      <button onclick="ReceiptComponent.showReceipt('${inst.receiptNo}')" class="px-2 py-0.5 bg-[#E8EFE5] hover:bg-[#B6C9B2]/60 text-[#202C24] rounded-md text-[11px] font-semibold transition-colors border border-[#B6C9B2] inline-flex items-center">
                         <span>${I18n.t('client.slipBtn')}</span>
                       </button>
                     `;
                   } else if (inst.status === 'Due Today') {
-                    actionBtn = `<span class="text-slate-400 text-[11px]">${I18n.t('client.awaitingAgent')}</span>`;
+                    actionBtn = `<span class="text-[#496B50] text-[11px]">${I18n.t('client.awaitingAgent')}</span>`;
                   } else if (inst.status === 'Missed') {
-                    actionBtn = `<span class="text-rose-600 text-[11px] font-medium">${I18n.t('agent.missedBadge')}</span>`;
+                    actionBtn = `<span class="text-[#202C24] text-[11px] font-medium">${I18n.t('agent.missedBadge')}</span>`;
                   } else {
-                    actionBtn = `<span class="text-slate-300 text-[11px]">-</span>`;
+                    actionBtn = `<span class="text-[#B6C9B2] text-[11px]">-</span>`;
                   }
 
                   return `
-                    <tr class="hover:bg-slate-50/80 transition-colors">
-                      <td class="py-2 px-2 font-bold text-slate-800">W${inst.week}</td>
-                      <td class="py-2 px-2 text-slate-600 font-mono">${this.formatDate(inst.dueDate)}</td>
-                      <td class="py-2 px-2 text-slate-600 font-mono">₹${inst.principal}</td>
-                      <td class="py-2 px-2 text-slate-600 font-mono">₹${inst.interest}</td>
-                      <td class="py-2 px-2 font-bold text-slate-900 font-mono">₹${inst.emi}</td>
-                      <td class="py-2 px-2 text-[11px] text-slate-500">
+                    <tr class="hover:bg-[#E8EFE5]/40 transition-colors">
+                      <td class="py-2 px-2 font-bold text-[#202C24]">W${inst.week}</td>
+                      <td class="py-2 px-2 text-[#496B50] font-mono">${this.formatDate(inst.dueDate)}</td>
+                      <td class="py-2 px-2 text-[#496B50] font-mono">₹${inst.principal}</td>
+                      <td class="py-2 px-2 text-[#496B50] font-mono">₹${inst.interest}</td>
+                      <td class="py-2 px-2 font-bold text-[#202C24] font-mono">₹${inst.emi}</td>
+                      <td class="py-2 px-2 text-[11px] text-[#496B50]">
                         ${inst.status === 'Paid' ? `
-                          <div class="font-mono text-[10px] text-slate-700">${inst.mode}</div>
-                          <div class="text-[10px] text-slate-400">${this.formatDate(inst.paidDate)}</div>
+                          <div class="font-mono text-[10px] text-[#202C24]">${inst.mode}</div>
+                          <div class="text-[10px] text-[#496B50]">${this.formatDate(inst.paidDate)}</div>
                         ` : (inst.status === 'Missed' ? `
-                          <span class="text-rose-600">${inst.missedReason || 'Delayed'}</span>
+                          <span class="text-[#202C24]">${inst.missedReason || 'Delayed'}</span>
                         ` : (inst.status === 'Due Today' ? `
-                          <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full font-bold text-[10px]">${I18n.t('client.statusDueToday')}</span>
+                          <span class="px-2 py-0.5 bg-[#E8EFE5] text-[#202C24] border border-[#B6C9B2] rounded-full font-bold text-[10px]">${I18n.t('client.statusDueToday')}</span>
                         ` : `Pending`))}
                       </td>
                       <td class="py-2 px-2 whitespace-nowrap">
@@ -328,12 +324,12 @@ const ClientPortal = {
       <div class="max-w-6xl mx-auto space-y-6">
         
         <!-- Borrower Profile Reference -->
-        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-[#B6C9B2]">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-cyan-100 text-cyan-800 flex items-center justify-center font-bold text-sm shrink-0">${client.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+            <div class="w-10 h-10 rounded-full bg-[#E8EFE5] text-[#202C24] flex items-center justify-center font-bold text-sm shrink-0 border border-[#B6C9B2]">${client.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
             <div>
-              <h2 class="text-base font-bold text-slate-900">${client.name}</h2>
-              <p class="text-xs text-slate-500">Customer ID: <strong class="text-slate-700 font-mono">${client.id}</strong> | ${I18n.t('common.sector')}: <strong class="text-slate-700">${sector.name}</strong></p>
+              <h2 class="text-base font-bold text-[#202C24]">${client.name}</h2>
+              <p class="text-xs text-[#496B50]">Customer ID: <strong class="text-[#202C24] font-mono">${client.id}</strong> | ${I18n.t('common.sector')}: <strong class="text-[#202C24]">${sector.name}</strong></p>
             </div>
           </div>
         </div>

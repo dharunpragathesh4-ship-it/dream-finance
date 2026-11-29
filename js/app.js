@@ -32,6 +32,7 @@ const App = {
       }
     });
 
+    this.initHeaderScroll();
     this.updateChromeVisibility();
     if (this.isAuthenticated) {
       this.renderHeader();
@@ -39,6 +40,20 @@ const App = {
     } else {
       LoginPage.render();
     }
+  },
+
+  initHeaderScroll() {
+    const updateWidth = () => {
+      const header = document.getElementById('appHeader');
+      if (!header || !this.isAuthenticated) return;
+      const minWidth = 646;
+      const maxWidth = 753;
+      const progress = Math.min(1, Math.max(0, window.scrollY / 200));
+      const targetWidth = Math.round(minWidth + (maxWidth - minWidth) * progress);
+      header.style.maxWidth = `${targetWidth}px`;
+    };
+    window.addEventListener('scroll', updateWidth, { passive: true });
+    this._updateHeaderWidth = updateWidth;
   },
 
   loginSuccess(user) {
@@ -80,6 +95,7 @@ const App = {
     const footer = document.getElementById('appFooter');
     if (header) header.classList.toggle('hidden', !this.isAuthenticated);
     if (footer) footer.classList.toggle('hidden', !this.isAuthenticated);
+    if (this._updateHeaderWidth) this._updateHeaderWidth();
   },
 
   switchRole(role) {
@@ -108,9 +124,9 @@ const App = {
       const btn = document.getElementById(`roleBtn_${r}`);
       if (btn) {
         if (r === this.currentRole) {
-          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-900 text-white shadow-md transition-all flex items-center gap-1.5 ring-2 ring-cyan-700/50";
+          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#202C24] text-white shadow-md transition-all flex items-center gap-1.5 ring-2 ring-[#496B50]/40";
         } else {
-          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all flex items-center gap-1.5";
+          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E8EFE5] text-[#202C24] hover:bg-[#B6C9B2]/50 transition-all flex items-center gap-1.5";
         }
       }
     });

@@ -37,8 +37,8 @@ const LoginPage = {
         <div class="w-full max-w-sm">
 
           <div class="text-center mb-6">
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">Dream Finance</h1>
-            <p class="text-sm italic text-slate-500 mt-5">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-[#202C24] tracking-tight leading-tight">Dream Finance</h1>
+            <p class="text-sm italic text-[#496B50] mt-5">
               Your loan, under your control.<br>
               Track your dues,  EMI, and progress to zero.
             </p>
@@ -48,26 +48,26 @@ const LoginPage = {
 
           <form id="loginForm" onsubmit="LoginPage.handleSignUp(event)" class="max-w-[260px] mx-auto space-y-3">
             <div>
-              <label for="loginUsername" class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
+              <label for="loginUsername" class="block text-xs font-semibold text-[#202C24] mb-1">Username</label>
               <input
                 id="loginUsername"
                 name="username"
                 type="text"
                 autocomplete="username"
                 required
-                class="w-full h-9 px-3 rounded-lg border border-slate-300 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-600/25 focus:border-cyan-700 transition-all"
+                class="w-full h-9 px-3 rounded-lg border border-[#B6C9B2] bg-white text-xs text-[#202C24] focus:outline-none focus:ring-2 focus:ring-[#496B50]/25 focus:border-[#496B50] transition-all"
               >
             </div>
 
             <div>
-              <label for="loginPassword" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+              <label for="loginPassword" class="block text-xs font-semibold text-[#202C24] mb-1">Password</label>
               <input
                 id="loginPassword"
                 name="password"
                 type="password"
                 autocomplete="current-password"
                 required
-                class="w-full h-9 px-3 rounded-lg border border-slate-300 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-600/25 focus:border-cyan-700 transition-all"
+                class="w-full h-9 px-3 rounded-lg border border-[#B6C9B2] bg-white text-xs text-[#202C24] focus:outline-none focus:ring-2 focus:ring-[#496B50]/25 focus:border-[#496B50] transition-all"
               >
             </div>
 
@@ -75,12 +75,12 @@ const LoginPage = {
               <button
                 type="button"
                 onclick="LoginPage.directLogin()"
-                class="flex-1 h-9 rounded-lg bg-cyan-900 hover:bg-cyan-800 active:scale-[0.99] text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
+                class="flex-1 h-9 rounded-lg bg-[#202C24] hover:bg-[#496B50] active:scale-[0.99] text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
                 Log In
               </button>
               <button
                 type="submit"
-                class="flex-1 h-9 rounded-lg border border-cyan-900 text-cyan-900 hover:bg-cyan-50 active:scale-[0.99] text-xs font-bold transition-all cursor-pointer">
+                class="flex-1 h-9 rounded-lg border border-[#496B50] bg-white text-[#202C24] hover:bg-[#E8EFE5] active:scale-[0.99] text-xs font-bold transition-all cursor-pointer">
                 Sign Up
               </button>
             </div>

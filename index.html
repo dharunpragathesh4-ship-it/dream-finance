@@ -33,58 +33,28 @@
   <link rel="icon" href="assets/logo.png">
 </head>
 
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
+<body class="bg-[#E8EFE5] text-[#202C24] min-h-screen flex flex-col selection:bg-[#496B50] selection:text-white">
 
-  <!-- Sticky Top Navigation Bar -->
-  <header id="appHeader" class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-2">
+  <!-- Floating Dynamic Island Header -->
+  <header id="appHeader" class="no-print sticky top-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-[646px] rounded-full bg-white/95 backdrop-blur-md border border-[#B6C9B2] shadow-lg shadow-[#202C24]/10 transition-[max-width] duration-200 ease-out hidden">
+    <div class="px-4 sm:px-5">
+      <div class="flex items-center justify-between h-12 gap-2">
 
-        <!-- Brand Identity with Official Logo -->
-        <div class="flex items-center gap-3">
-          <img src="assets/logo.png" alt="Dream Finance Logo"
-            class="w-12 h-12 object-contain hover:scale-105 transition-transform">
-          <div>
-            <h1 class="text-base font-extrabold text-slate-900 leading-tight tracking-tight flex items-center gap-1.5">
-              <span>Dream Finance</span>
-
-            </h1>
-            <p id="brandSubtitle" class="text-[11px] text-slate-500 hidden sm:block">Micro-Finance Company</p>
-          </div>
+        <!-- Brand Identity -->
+        <div class="flex items-center pl-1">
+          <h1 class="text-sm sm:text-base font-extrabold text-[#202C24] leading-tight tracking-tight flex items-center gap-1.5 whitespace-nowrap">
+            <span>Dream Finance</span>
+          </h1>
         </div>
 
-        <!-- Role Selector Pills -->
-        <nav class="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-full border border-slate-200">
-          <button id="roleBtn_client" onclick="App.switchRole('client')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5">
-            <span id="roleLabel_client">Client</span>
-          </button>
-          <button id="roleBtn_agent" onclick="App.switchRole('agent')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5">
-            <span id="roleLabel_agent">Collection Agent</span>
-          </button>
-          <button id="roleBtn_admin" onclick="App.switchRole('admin')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5">
-            <span id="roleLabel_admin">Administrator</span>
-          </button>
-        </nav>
-
-        <!-- Right Utilities (Language, Reset, Info) -->
+        <!-- Right Utilities (Language, Logout) -->
         <div class="flex items-center gap-2">
           <button id="langToggleBtn" onclick="App.toggleLanguage()" title="Switch Language (Tamil/English)"
-            class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold border border-slate-200 transition-colors">
+            class="px-2.5 py-1 bg-[#E8EFE5] hover:bg-[#B6C9B2]/50 text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors">
             தமிழ்
           </button>
-          <button onclick="App.confirmReset()" title="Reset Demo Data"
-            class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
-              </path>
-            </svg>
-          </button>
           <button id="logoutBtn" onclick="App.logout()" title="Sign Out"
-            class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl text-xs font-bold border border-rose-200 transition-colors flex items-center gap-1">
+            class="px-2.5 py-1 bg-[#E8EFE5] hover:bg-[#B6C9B2]/60 text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
@@ -107,9 +77,9 @@
   </main>
 
   <!-- Footer -->
-  <footer id="appFooter" class="no-print bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 hidden">
+  <footer id="appFooter" class="no-print bg-white border-t border-[#B6C9B2] py-6 text-center text-xs text-[#496B50] hidden">
     <div class="max-w-7xl mx-auto px-4 space-y-2 flex flex-col items-center">
-      <p id="footerText" class="font-semibold text-slate-700">Dream Finance System &copy; 2026.</p>
+      <p id="footerText" class="font-semibold text-[#202C24]">Dream Finance System &copy; 2026.</p>
     </div>
   </footer>
 
