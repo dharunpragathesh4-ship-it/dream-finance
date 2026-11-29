@@ -39,6 +39,331 @@ code, .font-mono {
   background: #496B50;
 }
 
+/* Redesigned Loan Details Card */
+.loan-card {
+  --green-muted: #496B50;
+  --white: #FFFFFF;
+  --sage-light: #E8EFE5;
+  --green-dark: #202C24;
+  --sage-soft: #B6C9B2;
+  --surface-border: rgba(182, 201, 178, 0.16);
+  --track: rgba(182, 201, 178, 0.14);
+  --danger: #F28B7A;
+  --warning: #F0C36D;
+
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--green-dark);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  color: var(--white);
+}
+
+.loan-card-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.loan-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.loan-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.loan-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-status-badge--danger {
+  color: var(--danger);
+  background-color: rgba(242, 139, 122, 0.16);
+  border: 1px solid rgba(242, 139, 122, 0.35);
+}
+
+.loan-status-badge--warning {
+  color: var(--warning);
+  background-color: rgba(240, 195, 109, 0.16);
+  border: 1px solid rgba(240, 195, 109, 0.35);
+}
+
+.loan-status-badge--success {
+  color: var(--white);
+  background-color: var(--green-muted);
+  border: 1px solid rgba(182, 201, 178, 0.25);
+}
+
+.loan-card-meta {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sage-soft);
+}
+
+.loan-card-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.loan-card-emi {
+  text-align: right;
+}
+
+.loan-card-emi-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sage-soft);
+}
+
+.loan-card-emi-amount {
+  margin: 1px 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.loan-card-emi-due {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sage-soft);
+}
+
+.loan-card-pay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--sage-light);
+  color: var(--green-dark);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.loan-card-pay-btn:hover {
+  background-color: var(--white);
+}
+
+.loan-card-timeline {
+  margin-bottom: 16px;
+}
+
+.loan-card-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.loan-card-progress-label {
+  color: var(--sage-soft);
+  font-weight: 400;
+}
+
+.loan-card-progress-label strong {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.loan-card-progress-pct {
+  color: var(--sage-soft);
+  font-weight: 500;
+}
+
+.loan-card-segments {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+}
+
+.loan-card-seg {
+  flex: 1;
+  height: 6px;
+  border-radius: 2px;
+  background-color: var(--track);
+}
+
+.loan-card-seg--paid {
+  background-color: var(--sage-soft);
+}
+
+.loan-card-seg--due-danger {
+  background-color: var(--danger);
+}
+
+.loan-card-seg--due-warning {
+  background-color: var(--warning);
+}
+
+.loan-card-seg--due-success {
+  background-color: var(--white);
+}
+
+.loan-card-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--surface-border);
+  padding-top: 14px;
+}
+
+.loan-card-stat {
+  padding: 0 16px;
+}
+
+.loan-card-stat:first-child {
+  padding-left: 0;
+}
+
+.loan-card-stat:last-child {
+  padding-right: 0;
+}
+
+.loan-card-stat + .loan-card-stat {
+  border-left: 1px solid var(--surface-border);
+}
+
+.loan-card-stat-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sage-soft);
+}
+
+.loan-card-stat-value {
+  margin: 4px 0 2px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--sage-light);
+}
+
+.loan-card-stat--focus .loan-card-stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.loan-card-stat-caption {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sage-soft);
+}
+
+@media (max-width: 639px) {
+  .loan-card {
+    padding: 16px;
+  }
+
+  .loan-card-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .loan-card-hero {
+    justify-content: space-between;
+  }
+
+  .loan-card-emi {
+    text-align: left;
+  }
+
+  .loan-card-stats {
+    grid-template-columns: 1fr;
+    padding-top: 2px;
+  }
+
+  .loan-card-stat {
+    padding: 12px 0;
+  }
+
+  .loan-card-stat:first-child {
+    padding-top: 12px;
+  }
+
+  .loan-card-stat:last-child {
+    padding-bottom: 0;
+  }
+
+  .loan-card-stat + .loan-card-stat {
+    border-left: none;
+    border-top: 1px solid var(--surface-border);
+  }
+}
+
+/* UI UX Pro Max Accessibility & Interaction Enhancements */
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #496B50;
+  outline-offset: 2px;
+}
+
+.loan-card-pay-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Print Optimization (for Repayment Receipts and Loan Closure Certificates) */
 @media print {
   body {

@@ -11,7 +11,17 @@ const ClientPortal = {
 
   setSubTab(tab) {
     this.activeSubTab = tab;
+    this.updateHeaderTabs();
     this.render();
+  },
+
+  updateHeaderTabs() {
+    const activeBtn = document.getElementById('headerTab_active');
+    const closedBtn = document.getElementById('headerTab_closed');
+    const activeCls = 'text-xs font-bold text-[#202C24] underline underline-offset-4 decoration-2 decoration-[#496B50] transition-colors whitespace-nowrap cursor-pointer';
+    const inactiveCls = 'text-xs font-medium text-[#496B50] hover:text-[#202C24] transition-colors whitespace-nowrap cursor-pointer';
+    if (activeBtn) activeBtn.className = this.activeSubTab === 'active' ? activeCls : inactiveCls;
+    if (closedBtn) closedBtn.className = this.activeSubTab === 'closed' ? activeCls : inactiveCls;
   },
 
   formatDate(dateStr) {
@@ -20,9 +30,48 @@ const ClientPortal = {
     return match ? `${match[3]}-${match[2]}-${match[1]}` : dateStr;
   },
 
+  formatLongDate(dateStr) {
+    if (!dateStr) return '';
+    const match = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return dateStr;
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const day = parseInt(match[3], 10);
+    const month = months[parseInt(match[2], 10) - 1] || match[2];
+    return `${day} ${month} ${match[1]}`;
+  },
+
+  formatCurrency(amount) {
+    return `₹${Number(amount || 0).toLocaleString('en-IN')}`;
+  },
+
+  getDueStatusBadge(dueDateStr) {
+    const match = String(dueDateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return { text: 'On track', variant: 'success' };
+    const due = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.round((due - today) / 86400000);
+    if (diffDays < 0) {
+      const overdueDays = Math.abs(diffDays);
+      return {
+        text: `Overdue by ${overdueDays} ${overdueDays === 1 ? 'day' : 'days'}`,
+        variant: 'danger'
+      };
+    }
+    if (diffDays <= 7) {
+      return {
+        text: `Due in ${diffDays} ${diffDays === 1 ? 'day' : 'days'}`,
+        variant: 'warning'
+      };
+    }
+    return { text: 'On track', variant: 'success' };
+  },
+
   render() {
     const container = document.getElementById('portalContent');
     if (!container) return;
+
+    this.updateHeaderTabs();
 
     const client = store.state.clients.find(c => c.id === this.currentClientId) || store.state.clients[0];
     const activeLoan = store.state.loans.find(l => l.id === client.activeLoanId && l.status === 'Active');
@@ -46,78 +95,83 @@ const ClientPortal = {
       </div>
     ` : '';
 
-    // Sub-Navigation: Active Loan vs Previously Closed Loans
-    const subNavHtml = `
-      <div class="flex items-center gap-2 mb-6 border-b border-[#B6C9B2] pb-3">
-        <button onclick="ClientPortal.setSubTab('active')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${this.activeSubTab === 'active' ? 'bg-[#202C24] text-white shadow-sm' : 'bg-white text-[#202C24] hover:bg-[#E8EFE5] border border-[#B6C9B2]'}">
-          <span>${I18n.t('client.tabActive')}</span>
-          ${activeLoan ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] bg-[#496B50] text-white">${I18n.t('common.active')}</span>` : ''}
-        </button>
-
-        <button onclick="ClientPortal.setSubTab('closed')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${this.activeSubTab === 'closed' ? 'bg-[#202C24] text-white shadow-sm' : 'bg-white text-[#202C24] hover:bg-[#E8EFE5] border border-[#B6C9B2]'}">
-          <span>${I18n.t('client.tabClosed')}</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] ${closedLoans.length > 0 ? (this.activeSubTab === 'closed' ? 'bg-white text-[#202C24]' : 'bg-[#E8EFE5] text-[#496B50] font-bold') : 'bg-[#E8EFE5] text-[#496B50]'}">
-            ${closedLoans.length} ${I18n.t('client.settledCount')}
-          </span>
-        </button>
-      </div>
-    `;
-
     // Active Loan Dashboard Card
     let loanDashboardHtml = '';
     if (activeLoan) {
       const completionPct = Math.round((activeLoan.totalPaidWeeks / activeLoan.tenureWeeks) * 100);
+      const dueStatus = this.getDueStatusBadge(activeLoan.nextCollectionDate);
+      const cycleTitle = activeLoan.cycleName.replace(' (Micro-Support)', '');
+      const segmentsHtml = Array.from({ length: activeLoan.tenureWeeks }, (_, idx) => {
+        const weekNum = idx + 1;
+        let segClass = 'loan-card-seg';
+        let segLabel = `Week ${weekNum}: Upcoming`;
+        if (weekNum <= activeLoan.totalPaidWeeks) {
+          segClass += ' loan-card-seg--paid';
+          segLabel = `Week ${weekNum}: Paid`;
+        } else if (weekNum === activeLoan.totalPaidWeeks + 1) {
+          segClass += ` loan-card-seg--due-${dueStatus.variant}`;
+          segLabel = `Week ${weekNum}: ${dueStatus.text}`;
+        }
+        return `<span class="${segClass}" title="${segLabel}"></span>`;
+      }).join('');
+
       loanDashboardHtml = `
         <!-- Main Loan Card -->
-        <div class="bg-[#202C24] rounded-3xl p-6 md:p-8 text-white shadow-sm mb-8 border border-[#496B50]/40">
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <section class="loan-card" aria-label="Loan details">
+          <div class="loan-card-header">
             <div>
-              <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">${activeLoan.cycleName.replace(' (Micro-Support)', '')}</h2>
-              <p class="text-xs text-[#B6C9B2] font-mono mt-0.5">Loan ID: ${activeLoan.id} | ${I18n.t('client.disbursedOn')}: ${this.formatDate(activeLoan.disbursedDate)}</p>
+              <div class="loan-card-title-row">
+                <h2 class="loan-card-title">${cycleTitle}</h2>
+                <span class="loan-status-badge loan-status-badge--${dueStatus.variant}">${dueStatus.text}</span>
+              </div>
+              <p class="loan-card-meta loan-card-nums">Loan ID ${activeLoan.id} · Disbursed ${this.formatLongDate(activeLoan.disbursedDate)}</p>
             </div>
 
-            <div class="text-right bg-[#496B50]/30 px-5 py-3 rounded-2xl border border-[#B6C9B2]/25">
-              <p class="text-xs text-[#B6C9B2] uppercase font-semibold tracking-wider">${I18n.t('client.weeklyEmi')}</p>
-              <p class="text-3xl font-black text-white font-mono">₹${activeLoan.weeklyEmi}</p>
-              <p class="text-[11px] text-[#B6C9B2] mt-0.5">${I18n.t('client.thDueDate')}: ${this.formatDate(activeLoan.nextCollectionDate)}</p>
+            <div class="loan-card-hero">
+              <div class="loan-card-emi">
+                <p class="loan-card-emi-label">Amount due</p>
+                <p class="loan-card-emi-amount loan-card-nums">${this.formatCurrency(activeLoan.weeklyEmi)}</p>
+                <p class="loan-card-emi-due loan-card-nums">Due ${this.formatLongDate(activeLoan.nextCollectionDate)}</p>
+              </div>
+              <button type="button" onclick="document.getElementById('emiScheduleSection')?.scrollIntoView({ behavior: 'smooth' })" class="loan-card-pay-btn">
+                Pay
+              </button>
             </div>
           </div>
 
-          <!-- Progress Bar -->
-          <div class="space-y-2 mb-6">
-            <div class="flex justify-between text-xs font-medium">
-              <span class="text-[#B6C9B2]">${I18n.t('client.thPaidTenure')}: <strong class="text-white">${activeLoan.totalPaidWeeks} / ${activeLoan.tenureWeeks} ${I18n.t('client.weeks')}</strong></span>
-              <span class="text-[#B6C9B2] font-bold">${completionPct}%</span>
+          <div class="loan-card-timeline">
+            <div class="loan-card-progress-row">
+              <span class="loan-card-progress-label loan-card-nums">Tenure paid: <strong>${activeLoan.totalPaidWeeks} of ${activeLoan.tenureWeeks} weeks</strong></span>
+              <span class="loan-card-progress-pct loan-card-nums">${completionPct}%</span>
             </div>
-            <div class="w-full h-3 bg-[#202C24] rounded-full overflow-hidden p-0.5 border border-[#496B50]">
-              <div class="h-full bg-[#B6C9B2] rounded-full transition-all duration-700" style="width: ${completionPct}%"></div>
-            </div>
-          </div>
-
-          <!-- Exact Outstanding Splits (FR-21, FR-22, FR-24) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#496B50]/40">
-            <div class="bg-[#496B50]/25 p-4 rounded-2xl border border-[#B6C9B2]/20">
-              <p class="text-[11px] text-[#B6C9B2] uppercase tracking-wider font-semibold">${I18n.t('client.outstandingPrincipal')}</p>
-              <p class="text-xl md:text-2xl font-black text-white font-mono mt-1">₹${activeLoan.outstandingPrincipal}</p>
-              <p class="text-[10px] text-[#B6C9B2]/80 mt-0.5">${I18n.t('client.paidCapital')}: ₹${activeLoan.principal - activeLoan.outstandingPrincipal}</p>
-            </div>
-
-            <div class="bg-[#496B50]/25 p-4 rounded-2xl border border-[#B6C9B2]/20">
-              <p class="text-[11px] text-[#B6C9B2] uppercase tracking-wider font-semibold">${I18n.t('client.outstandingInterest')}</p>
-              <p class="text-xl md:text-2xl font-black text-white font-mono mt-1">₹${activeLoan.outstandingInterest}</p>
-              <p class="text-[10px] text-[#B6C9B2]/80 mt-0.5">${I18n.t('client.paidInterest')}: ₹${activeLoan.interest - activeLoan.outstandingInterest}</p>
-            </div>
-
-            <div class="bg-[#496B50]/25 p-4 rounded-2xl border border-[#B6C9B2]/20">
-              <p class="text-[11px] text-[#B6C9B2] uppercase tracking-wider font-semibold">${I18n.t('client.totalRemaining')}</p>
-              <p class="text-xl md:text-2xl font-black text-white font-mono mt-1">₹${activeLoan.totalOutstanding}</p>
-              <p class="text-[10px] text-[#B6C9B2]/80 mt-0.5">${I18n.t('admin.totalCollectionsToDate')}: ₹${activeLoan.totalPaidAmount}</p>
+            <div class="loan-card-segments" role="img" aria-label="EMI timeline: ${activeLoan.totalPaidWeeks} of ${activeLoan.tenureWeeks} weeks paid">
+              ${segmentsHtml}
             </div>
           </div>
-        </div>
+
+          <div class="loan-card-stats">
+            <div class="loan-card-stat">
+              <p class="loan-card-stat-label">Outstanding principal</p>
+              <p class="loan-card-stat-value loan-card-nums">${this.formatCurrency(activeLoan.outstandingPrincipal)}</p>
+              <p class="loan-card-stat-caption loan-card-nums">Principal repaid ${this.formatCurrency(activeLoan.principal - activeLoan.outstandingPrincipal)}</p>
+            </div>
+
+            <div class="loan-card-stat">
+              <p class="loan-card-stat-label">Outstanding interest</p>
+              <p class="loan-card-stat-value loan-card-nums">${this.formatCurrency(activeLoan.outstandingInterest)}</p>
+              <p class="loan-card-stat-caption loan-card-nums">Interest paid ${this.formatCurrency(activeLoan.interest - activeLoan.outstandingInterest)}</p>
+            </div>
+
+            <div class="loan-card-stat loan-card-stat--focus">
+              <p class="loan-card-stat-label">Total balance remaining</p>
+              <p class="loan-card-stat-value loan-card-nums">${this.formatCurrency(activeLoan.totalOutstanding)}</p>
+              <p class="loan-card-stat-caption loan-card-nums">Total collected ${this.formatCurrency(activeLoan.totalPaidAmount)}</p>
+            </div>
+          </div>
+        </section>
 
         <!-- Weekly EMI Schedule Section -->
-        <div class="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-[#B6C9B2] mb-8 w-fit max-w-full mx-auto">
+        <div id="emiScheduleSection" class="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-[#B6C9B2] mb-8 w-fit max-w-full mx-auto">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h3 class="text-lg font-bold text-[#202C24]">${I18n.t('client.scheduleTitle')}</h3>
@@ -333,8 +387,6 @@ const ClientPortal = {
             </div>
           </div>
         </div>
-
-        ${subNavHtml}
 
         ${this.activeSubTab === 'active' ? `
           ${advanceNoticeHtml}

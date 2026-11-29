@@ -93,13 +93,20 @@ const App = {
   updateChromeVisibility() {
     const header = document.getElementById('appHeader');
     const footer = document.getElementById('appFooter');
+    const clientNav = document.getElementById('clientHeaderNav');
     if (header) header.classList.toggle('hidden', !this.isAuthenticated);
     if (footer) footer.classList.toggle('hidden', !this.isAuthenticated);
+    if (clientNav) {
+      const showClientNav = this.isAuthenticated && this.currentRole === 'client';
+      clientNav.classList.toggle('hidden', !showClientNav);
+      clientNav.classList.toggle('flex', showClientNav);
+    }
     if (this._updateHeaderWidth) this._updateHeaderWidth();
   },
 
   switchRole(role) {
     this.currentRole = role;
+    this.updateChromeVisibility();
     this.updateRolePills();
     this.renderCurrentView();
   },
