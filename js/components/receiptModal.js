@@ -24,7 +24,7 @@ const ReceiptComponent = {
 
     return `
       <div id="receiptModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle" onclick="if(event.target===this)ReceiptComponent.closeReceiptModal()" class="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
-        <div class="bg-white rounded-lg shadow-2xl max-w-xl w-full border border-[#B6C9B2] overflow-hidden transform transition-all my-8">
+        <div class="bg-white rounded-lg-2xl max-w-xl w-full border border-[#B6C9B2] overflow-hidden transform transition-all my-8">
           
           <!-- Top Toolbar (Non-printable) -->
           <div class="no-print bg-[#202C24] text-white px-6 py-3 flex items-center justify-between border-b border-[#496B50]/40">
@@ -47,7 +47,7 @@ const ReceiptComponent = {
             <!-- Company Header with Official Logo -->
             <div class="text-center pb-4 border-b-2 border-dashed border-slate-300">
               <img src="assets/logo.png" alt="Dream Finance Logo" class="w-20 h-20 mx-auto object-contain mb-2.5">
-              <h2 class="text-xl font-black text-slate-900 tracking-tight">${I18n.t('receipt.companyName')}</h2>
+              <h2 class="text-xl font-semibold text-slate-900 tracking-tight">${I18n.t('receipt.companyName')}</h2>
               <p class="text-xs text-slate-500 font-medium">${I18n.t('receipt.branchTag')}</p>
               <p class="text-[11px] text-slate-400 mt-0.5">Reg No: TN-RMS-MFI-2023-8941 | 14/B, Railway Feeder Road, Rameswaram</p>
             </div>
@@ -56,7 +56,7 @@ const ReceiptComponent = {
             <div class="flex justify-between items-center py-3 border-b border-slate-200 text-xs">
               <div>
                 <span class="text-slate-400">${I18n.t('receipt.receiptNo')}:</span>
-                <span class="font-mono font-bold text-cyan-950 text-sm ml-1">${receipt.receiptNumber}</span>
+                <span class="tabular-nums font-bold text-cyan-950 text-sm ml-1">${receipt.receiptNumber}</span>
               </div>
               <div class="text-right">
                 <span class="text-slate-400">${I18n.t('receipt.dateTime')}:</span>
@@ -69,7 +69,7 @@ const ReceiptComponent = {
               <div class="space-y-1">
                 <p class="text-slate-400 font-medium">${I18n.t('receipt.borrowerName')}</p>
                 <p class="text-sm font-bold text-slate-900">${receipt.clientName}</p>
-                <p class="text-slate-600">ID: <span class="font-mono">${receipt.clientId}</span></p>
+                <p class="text-slate-600">ID: <span class="tabular-nums">${receipt.clientId}</span></p>
                 <p class="text-slate-600">Mobile: +91 ${receipt.clientMobile}</p>
                 <p class="text-slate-600">${I18n.t('receipt.sector')}: <span class="font-semibold text-slate-800">${receipt.sectorName}</span></p>
               </div>
@@ -78,7 +78,7 @@ const ReceiptComponent = {
                 <p class="text-sm font-bold text-slate-900">${receipt.loanId}</p>
                 <p class="text-slate-600">${I18n.t('receipt.instalment')}: <span class="font-bold text-cyan-900">Week ${receipt.weekNumber}</span></p>
                 <p class="text-slate-600">${I18n.t('receipt.paymentMode')}: <span class="font-bold uppercase text-emerald-700">${receipt.mode}</span></p>
-                <p class="text-slate-600">Ref / Txn ID: <span class="font-mono font-medium">${receipt.referenceId}</span></p>
+                <p class="text-slate-600">Ref / Txn ID: <span class="tabular-nums font-medium">${receipt.referenceId}</span></p>
               </div>
             </div>
 
@@ -94,15 +94,15 @@ const ReceiptComponent = {
                 <tbody class="divide-y divide-slate-100 font-medium">
                   <tr>
                     <td class="py-2 text-slate-700">${I18n.t('receipt.principalComponent')}</td>
-                    <td class="py-2 text-right font-mono text-slate-900">₹${receipt.principalPart}.00</td>
+                    <td class="py-2 text-right tabular-nums text-slate-900">₹${receipt.principalPart}.00</td>
                   </tr>
                   <tr>
                     <td class="py-2 text-slate-700">${I18n.t('receipt.interestComponent')}</td>
-                    <td class="py-2 text-right font-mono text-slate-900">₹${receipt.interestPart}.00</td>
+                    <td class="py-2 text-right tabular-nums text-slate-900">₹${receipt.interestPart}.00</td>
                   </tr>
                   <tr class="bg-cyan-50/50 font-bold text-sm">
                     <td class="py-2.5 px-2 text-cyan-950">${I18n.t('receipt.amountReceived')}</td>
-                    <td class="py-2.5 px-2 text-right font-mono text-cyan-950 text-base">₹${receipt.amount}.00</td>
+                    <td class="py-2.5 px-2 text-right tabular-nums text-cyan-950 text-base">₹${receipt.amount}.00</td>
                   </tr>
                 </tbody>
               </table>
@@ -125,7 +125,7 @@ const ReceiptComponent = {
                 <div class="text-[10px] text-slate-400 space-y-0.5">
                   <p>${I18n.t('receipt.zeroFeeNote')}</p>
                   <p class="text-emerald-600 font-semibold">● WhatsApp Ack: ${receipt.whatsappStatus || 'Sent'}</p>
-                  <p class="font-mono text-[9px] text-slate-400">HASH: ${btoa(receipt.receiptNumber + receipt.amount).substring(0, 16)}</p>
+                  <p class="tabular-nums text-[9px] text-slate-400">HASH: ${btoa(receipt.receiptNumber + receipt.amount).substring(0, 16)}</p>
                 </div>
               </div>
             </div>
@@ -134,7 +134,7 @@ const ReceiptComponent = {
 
           <!-- Footer Actions (Non-printable) -->
           <div class="no-print bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <button onclick="ReceiptComponent.openWhatsAppAck('${receipt.receiptNumber}')" class="px-3.5 py-2 bg-emerald-600 text-white text-xs font-semibold rounded-xl flex items-center gap-2 transition-colors shadow">
+            <button onclick="ReceiptComponent.openWhatsAppAck('${receipt.receiptNumber}')" class="px-3.5 py-2 bg-emerald-600 text-white text-xs font-semibold rounded-xl flex items-center gap-2 transition-colors">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
               ${I18n.t('receipt.shareWhatsApp')}
             </button>
@@ -153,7 +153,7 @@ const ReceiptComponent = {
     if (!loan) return '';
     return `
       <div id="closureModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="closureModalTitle" onclick="if(event.target===this)this.remove()" class="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
-        <div class="bg-white rounded-lg shadow-2xl max-w-xl w-full border border-[#B6C9B2] overflow-hidden my-8">
+        <div class="bg-white rounded-lg-2xl max-w-xl w-full border border-[#B6C9B2] overflow-hidden my-8">
           <div class="no-print bg-[#202C24] text-white px-6 py-3 flex items-center justify-between border-b border-[#496B50]/40">
             <span id="closureModalTitle" class="text-xs font-semibold tracking-wider uppercase text-[#E8EFE5]">
               ${I18n.t('receipt.nocTitle')}

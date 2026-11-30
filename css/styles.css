@@ -8,7 +8,7 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: #E8EFE5;
   color: #202C24;
   -webkit-font-smoothing: antialiased;
@@ -64,7 +64,7 @@ code, .font-mono {
   --danger: #F28B7A;
   --warning: #F0C36D;
 
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   background-color: var(--green-dark);
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-lg);
@@ -81,7 +81,7 @@ code, .font-mono {
   --surface-border: #B6C9B2;
   --track: #E8EFE5;
 
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   background-color: var(--white);
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-lg);
