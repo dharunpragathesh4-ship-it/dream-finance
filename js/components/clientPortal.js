@@ -3,9 +3,11 @@
 const ClientPortal = {
   currentClientId: 'CLI-101', // Default Meenakshi Sundaram
   activeSubTab: 'active', // 'active' | 'closed'
+  paidWeeksExpanded: false,
 
   setClient(clientId) {
     this.currentClientId = clientId;
+    this.paidWeeksExpanded = false;
     this.render();
   },
 
@@ -14,6 +16,11 @@ const ClientPortal = {
     this.updateHeaderTabs();
     this.render();
     window.scrollTo(0, 0);
+  },
+
+  togglePaidWeeks() {
+    this.paidWeeksExpanded = !this.paidWeeksExpanded;
+    this.render();
   },
 
   updateHeaderTabs() {
@@ -258,49 +265,67 @@ const ClientPortal = {
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#E8EFE5] font-medium">
-                ${activeLoan.schedule.map(inst => {
-                  let actionBtn = '';
-                  let rowClass = 'hover:bg-[#F4F7F2]/80 transition-colors';
+                ${(() => {
+                  const paidInsts = activeLoan.schedule.filter(i => i.status === 'Paid');
+                  const otherInsts = activeLoan.schedule.filter(i => i.status !== 'Paid');
+                  const renderRow = (inst) => {
+                    let actionBtn = '';
+                    let rowClass = 'hover:bg-[#F4F7F2]/80 transition-colors';
 
-                  if (inst.status === 'Paid') {
-                    actionBtn = `
-                      <button type="button" onclick="ReceiptComponent.showReceipt('${inst.receiptNo}')" class="px-2.5 py-1 bg-[#E8EFE5] text-[#202C24] hover:bg-[#202C24] hover:text-white hover:border-[#202C24] rounded-[8px] text-[11px] font-semibold transition-colors border border-[#B6C9B2] inline-flex items-center whitespace-nowrap cursor-pointer">
-                        <span>${I18n.t('client.slipBtn')}</span>
-                      </button>
+                    if (inst.status === 'Paid') {
+                      actionBtn = `
+                        <button type="button" onclick="ReceiptComponent.showReceipt('${inst.receiptNo}')" class="px-2.5 py-1 bg-[#E8EFE5] text-[#202C24] hover:bg-[#202C24] hover:text-white hover:border-[#202C24] rounded-[8px] text-[11px] font-semibold transition-colors border border-[#B6C9B2] inline-flex items-center whitespace-nowrap cursor-pointer">
+                          <span>${I18n.t('client.slipBtn')}</span>
+                        </button>
+                      `;
+                    } else if (inst.status === 'Due Today') {
+                      rowClass = 'bg-[#F8FAF7] hover:bg-[#E8EFE5]/60 transition-colors';
+                      actionBtn = `<span class="text-[#496B50] text-[11px] font-medium">${I18n.t('client.awaitingAgent')}</span>`;
+                    } else if (inst.status === 'Missed') {
+                      rowClass = 'bg-[#FDF6F4] hover:bg-[#FCECE8]/80 transition-colors';
+                      actionBtn = `<span class="text-[#B93822] text-[11px] font-semibold">${I18n.t('agent.missedBadge')}</span>`;
+                    } else {
+                      actionBtn = `<span class="text-[#496B50]/60 text-[11px]">—</span>`;
+                    }
+
+                    return `
+                      <tr class="${rowClass}">
+                        <td class="py-2.5 pl-5 md:pl-6 pr-2.5 font-semibold text-[#202C24] font-mono">W${inst.week}</td>
+                        <td class="py-2.5 px-2.5 font-semibold text-[#202C24] whitespace-nowrap">${this.formatDate(inst.dueDate)}</td>
+                        <td class="py-2.5 px-2.5 text-[#496B50] text-right whitespace-nowrap">${this.formatCurrency(inst.principal)}</td>
+                        <td class="py-2.5 px-2.5 text-[#496B50] text-right whitespace-nowrap">${this.formatCurrency(inst.interest)}</td>
+                        <td class="py-2.5 px-2.5 font-semibold text-[#202C24] text-right whitespace-nowrap">${this.formatCurrency(inst.emi)}</td>
+                        <td class="py-2.5 px-2.5 text-[11px] text-[#496B50]">
+                          ${inst.status === 'Paid' ? `
+                            <span class="text-[#202C24] font-medium">${inst.mode}</span>
+                            <span class="text-[#496B50] ml-1.5">· ${this.formatDate(inst.paidDate)}</span>
+                          ` : (inst.status === 'Missed' ? `
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-[8px] bg-[#F28B7A]/15 text-[#B93822] border border-[#F28B7A]/40 font-semibold text-[11px]">${inst.missedReason || 'Delayed'}</span>
+                          ` : (inst.status === 'Due Today' ? `
+                            <span class="inline-flex items-center px-2 py-0.5 bg-[#E8EFE5] text-[#202C24] border border-[#B6C9B2] rounded-[8px] font-semibold text-[11px] whitespace-nowrap">${I18n.t('client.statusDueToday')}</span>
+                          ` : `<span class="text-[#496B50]/75">${I18n.t('client.statusUpcoming')}</span>`))}
+                        </td>
+                        <td class="py-2.5 pl-2.5 pr-5 md:pr-6 text-right whitespace-nowrap">
+                          ${actionBtn}
+                        </td>
+                      </tr>
                     `;
-                  } else if (inst.status === 'Due Today') {
-                    rowClass = 'bg-[#F8FAF7] hover:bg-[#E8EFE5]/60 transition-colors';
-                    actionBtn = `<span class="text-[#496B50] text-[11px] font-medium">${I18n.t('client.awaitingAgent')}</span>`;
-                  } else if (inst.status === 'Missed') {
-                    rowClass = 'bg-[#FDF6F4] hover:bg-[#FCECE8]/80 transition-colors';
-                    actionBtn = `<span class="text-[#B93822] text-[11px] font-semibold">${I18n.t('agent.missedBadge')}</span>`;
-                  } else {
-                    actionBtn = `<span class="text-[#496B50]/60 text-[11px]">—</span>`;
-                  }
+                  };
 
-                  return `
-                    <tr class="${rowClass}">
-                      <td class="py-2.5 pl-5 md:pl-6 pr-2.5 font-semibold text-[#202C24] font-mono">W${inst.week}</td>
-                      <td class="py-2.5 px-2.5 font-semibold text-[#202C24] whitespace-nowrap">${this.formatDate(inst.dueDate)}</td>
-                      <td class="py-2.5 px-2.5 text-[#496B50] text-right whitespace-nowrap">${this.formatCurrency(inst.principal)}</td>
-                      <td class="py-2.5 px-2.5 text-[#496B50] text-right whitespace-nowrap">${this.formatCurrency(inst.interest)}</td>
-                      <td class="py-2.5 px-2.5 font-semibold text-[#202C24] text-right whitespace-nowrap">${this.formatCurrency(inst.emi)}</td>
-                      <td class="py-2.5 px-2.5 text-[11px] text-[#496B50]">
-                        ${inst.status === 'Paid' ? `
-                          <span class="text-[#202C24] font-medium">${inst.mode}</span>
-                          <span class="text-[#496B50] ml-1.5">· ${this.formatDate(inst.paidDate)}</span>
-                        ` : (inst.status === 'Missed' ? `
-                          <span class="inline-flex items-center px-2 py-0.5 rounded-[8px] bg-[#F28B7A]/15 text-[#B93822] border border-[#F28B7A]/40 font-semibold text-[11px]">${inst.missedReason || 'Delayed'}</span>
-                        ` : (inst.status === 'Due Today' ? `
-                          <span class="inline-flex items-center px-2 py-0.5 bg-[#E8EFE5] text-[#202C24] border border-[#B6C9B2] rounded-[8px] font-semibold text-[11px] whitespace-nowrap">${I18n.t('client.statusDueToday')}</span>
-                        ` : `<span class="text-[#496B50]/75">${I18n.t('client.statusUpcoming')}</span>`))}
-                      </td>
-                      <td class="py-2.5 pl-2.5 pr-5 md:pr-6 text-right whitespace-nowrap">
-                        ${actionBtn}
+                  const paidToggleRow = paidInsts.length > 0 ? `
+                    <tr onclick="ClientPortal.togglePaidWeeks()" class="bg-[#F4F7F2] hover:bg-[#E8EFE5] transition-colors cursor-pointer select-none">
+                      <td colspan="7" class="py-2.5 px-5 md:px-6 text-right whitespace-nowrap">
+                        <button type="button" onclick="event.stopPropagation(); ClientPortal.togglePaidWeeks()" aria-expanded="${this.paidWeeksExpanded}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-white text-[#202C24] border border-[#B6C9B2] hover:bg-[#202C24] hover:text-white hover:border-[#202C24] text-[11px] font-semibold transition-colors cursor-pointer">
+                          <span>${this.paidWeeksExpanded ? 'Hide paid' : `Show ${paidInsts.length} paid`}</span>
+                          <svg class="w-3.5 h-3.5 transition-transform ${this.paidWeeksExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
                       </td>
                     </tr>
-                  `;
-                }).join('')}
+                    ${this.paidWeeksExpanded ? paidInsts.map(renderRow).join('') : ''}
+                  ` : '';
+
+                  return paidToggleRow + otherInsts.map(renderRow).join('');
+                })()}
               </tbody>
             </table>
           </div>
