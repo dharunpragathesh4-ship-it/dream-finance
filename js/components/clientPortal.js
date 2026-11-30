@@ -219,17 +219,24 @@ const ClientPortal = {
                 <span class="loan-ring-sub">${I18n.t('client.statusPaid')}</span>
               </div>
             </div>
-            <div class="flex flex-col items-start gap-1.5 text-left text-[11px] font-medium uppercase tracking-[0.04em] text-[#496B50] tabular-nums">
-              <span>${I18n.t('client.thDueDate')}: <strong class="text-[#202C24] font-semibold">${this.formatLongDate(activeLoan.nextCollectionDate)}</strong></span>
-              <span>Paid weeks: <strong class="text-[#202C24] font-semibold">${activeLoan.totalPaidWeeks}</strong></span>
-              <span>Remaining weeks: <strong class="text-[#202C24] font-semibold">${activeLoan.tenureWeeks - activeLoan.totalPaidWeeks}</strong></span>
-              <span class="loan-status-badge loan-status-badge--${dueStatus.variant} mt-0.5">${dueStatus.text}</span>
+            <div class="w-full border-t border-[#E8EFE5] pt-3 space-y-1.5 text-[11px] tabular-nums">
+              <div class="flex items-center justify-between gap-2">
+                <span class="uppercase tracking-[0.04em] text-[#496B50] font-medium">${I18n.t('client.thDueDate')}</span>
+                <strong class="text-[#202C24] font-semibold">${this.formatLongDate(activeLoan.nextCollectionDate)}</strong>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="uppercase tracking-[0.04em] text-[#496B50] font-medium">${I18n.t('client.paidWeeks')} / ${I18n.t('client.remainingWeeks')}</span>
+                <strong class="text-[#202C24] font-semibold">${activeLoan.totalPaidWeeks} / ${activeLoan.tenureWeeks - activeLoan.totalPaidWeeks} ${I18n.t('client.weeks')}</strong>
+              </div>
+              <div class="pt-1 flex justify-center">
+                <span class="loan-status-badge loan-status-badge--${dueStatus.variant}">${dueStatus.text}</span>
+              </div>
             </div>
           </aside>
         </div>
 
         <!-- Weekly EMI Schedule Section -->
-        <div id="emiScheduleSection" class="scroll-mt-20 bg-white rounded-[12px] p-4 md:p-6 border border-[#B6C9B2] mb-8 w-full">
+        <div id="emiScheduleSection" class="scroll-mt-20 bg-white rounded-[20px] p-5 md:p-6 border border-[#B6C9B2] mb-8 w-full">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h3 class="text-base font-semibold text-[#202C24]">${I18n.t('client.scheduleTitle')}</h3>
@@ -237,55 +244,58 @@ const ClientPortal = {
           </div>
 
           <!-- Schedule Table -->
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto -mx-5 md:-mx-6">
             <table class="w-full text-left text-xs tabular-nums">
               <thead>
-                <tr class="bg-[#E8EFE5] text-[#202C24] uppercase text-[11px] tracking-wider">
-                  <th scope="col" class="py-2.5 px-2.5 font-semibold rounded-l-[12px]">${I18n.t('client.thInstalment')}</th>
+                <tr class="bg-[#F4F7F2] text-[#496B50] uppercase text-[11px] tracking-wider border-y border-[#B6C9B2]">
+                  <th scope="col" class="py-2.5 pl-5 md:pl-6 pr-2.5 font-semibold">${I18n.t('client.thInstalment')}</th>
                   <th scope="col" class="py-2.5 px-2.5 font-semibold">${I18n.t('client.thDueDate')}</th>
                   <th scope="col" class="py-2.5 px-2.5 font-semibold text-right">${I18n.t('client.thPrincipal')}</th>
                   <th scope="col" class="py-2.5 px-2.5 font-semibold text-right">${I18n.t('client.thInterest')}</th>
                   <th scope="col" class="py-2.5 px-2.5 font-semibold text-right">${I18n.t('client.thWeeklyEmi')}</th>
                   <th scope="col" class="py-2.5 px-2.5 font-semibold">${I18n.t('client.thPaymentInfo')}</th>
-                  <th scope="col" class="py-2.5 px-2.5 font-semibold whitespace-nowrap rounded-r-[12px]">${I18n.t('client.thReceipt')}</th>
+                  <th scope="col" class="py-2.5 pl-2.5 pr-5 md:pr-6 font-semibold text-right whitespace-nowrap">${I18n.t('client.thReceipt')}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#E8EFE5] font-medium">
                 ${activeLoan.schedule.map(inst => {
                   let actionBtn = '';
+                  let rowClass = 'hover:bg-[#F4F7F2]/80 transition-colors';
 
                   if (inst.status === 'Paid') {
                     actionBtn = `
-                      <button type="button" onclick="ReceiptComponent.showReceipt('${inst.receiptNo}')" class="px-2.5 py-1 bg-[#E8EFE5] text-[#202C24] rounded-[8px] text-[11px] font-semibold transition-colors border border-[#B6C9B2] inline-flex items-center whitespace-nowrap">
+                      <button type="button" onclick="ReceiptComponent.showReceipt('${inst.receiptNo}')" class="px-2.5 py-1 bg-[#E8EFE5] text-[#202C24] hover:bg-[#202C24] hover:text-white hover:border-[#202C24] rounded-[8px] text-[11px] font-semibold transition-colors border border-[#B6C9B2] inline-flex items-center whitespace-nowrap cursor-pointer">
                         <span>${I18n.t('client.slipBtn')}</span>
                       </button>
                     `;
                   } else if (inst.status === 'Due Today') {
-                    actionBtn = `<span class="text-[#496B50] text-[11px]">${I18n.t('client.awaitingAgent')}</span>`;
+                    rowClass = 'bg-[#F8FAF7] hover:bg-[#E8EFE5]/60 transition-colors';
+                    actionBtn = `<span class="text-[#496B50] text-[11px] font-medium">${I18n.t('client.awaitingAgent')}</span>`;
                   } else if (inst.status === 'Missed') {
-                    actionBtn = `<span class="text-[#202C24] text-[11px] font-medium">${I18n.t('agent.missedBadge')}</span>`;
+                    rowClass = 'bg-[#FDF6F4] hover:bg-[#FCECE8]/80 transition-colors';
+                    actionBtn = `<span class="text-[#B93822] text-[11px] font-semibold">${I18n.t('agent.missedBadge')}</span>`;
                   } else {
-                    actionBtn = `<span class="text-[#B6C9B2] text-[11px]">-</span>`;
+                    actionBtn = `<span class="text-[#496B50]/60 text-[11px]">—</span>`;
                   }
 
                   return `
-                    <tr class="hover:bg-[#E8EFE5]/40 transition-colors">
-                      <td class="py-2 px-2.5 font-semibold text-[#202C24]">W${inst.week}</td>
-                      <td class="py-2 px-2.5 font-bold text-[#202C24] whitespace-nowrap">${this.formatDate(inst.dueDate)}</td>
-                      <td class="py-2 px-2.5 text-[#496B50] text-right whitespace-nowrap">${this.formatCurrency(inst.principal)}</td>
-                      <td class="py-2 px-2.5 text-[#496B50] text-right whitespace-nowrap">${this.formatCurrency(inst.interest)}</td>
-                      <td class="py-2 px-2.5 font-semibold text-[#202C24] text-right whitespace-nowrap">${this.formatCurrency(inst.emi)}</td>
-                      <td class="py-2 px-2.5 text-[11px] text-[#496B50]">
+                    <tr class="${rowClass}">
+                      <td class="py-2.5 pl-5 md:pl-6 pr-2.5 font-semibold text-[#202C24] font-mono">W${inst.week}</td>
+                      <td class="py-2.5 px-2.5 font-semibold text-[#202C24] whitespace-nowrap">${this.formatDate(inst.dueDate)}</td>
+                      <td class="py-2.5 px-2.5 text-[#496B50] text-right whitespace-nowrap">${this.formatCurrency(inst.principal)}</td>
+                      <td class="py-2.5 px-2.5 text-[#496B50] text-right whitespace-nowrap">${this.formatCurrency(inst.interest)}</td>
+                      <td class="py-2.5 px-2.5 font-semibold text-[#202C24] text-right whitespace-nowrap">${this.formatCurrency(inst.emi)}</td>
+                      <td class="py-2.5 px-2.5 text-[11px] text-[#496B50]">
                         ${inst.status === 'Paid' ? `
-                          <div class="text-[#202C24] font-medium">${inst.mode}</div>
-                          <div class="text-[#496B50]">${this.formatDate(inst.paidDate)}</div>
+                          <span class="text-[#202C24] font-medium">${inst.mode}</span>
+                          <span class="text-[#496B50] ml-1.5">· ${this.formatDate(inst.paidDate)}</span>
                         ` : (inst.status === 'Missed' ? `
-                          <span class="text-[#202C24]">${inst.missedReason || 'Delayed'}</span>
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-[8px] bg-[#F28B7A]/15 text-[#B93822] border border-[#F28B7A]/40 font-semibold text-[11px]">${inst.missedReason || 'Delayed'}</span>
                         ` : (inst.status === 'Due Today' ? `
-                          <span class="px-2 py-0.5 bg-[#E8EFE5] text-[#202C24] border border-[#B6C9B2] rounded font-semibold text-[11px] whitespace-nowrap">${I18n.t('client.statusDueToday')}</span>
-                        ` : `Pending`))}
+                          <span class="inline-flex items-center px-2 py-0.5 bg-[#E8EFE5] text-[#202C24] border border-[#B6C9B2] rounded-[8px] font-semibold text-[11px] whitespace-nowrap">${I18n.t('client.statusDueToday')}</span>
+                        ` : `<span class="text-[#496B50]/75">${I18n.t('client.statusUpcoming')}</span>`))}
                       </td>
-                      <td class="py-2 px-2.5 whitespace-nowrap">
+                      <td class="py-2.5 pl-2.5 pr-5 md:pr-6 text-right whitespace-nowrap">
                         ${actionBtn}
                       </td>
                     </tr>
@@ -407,15 +417,34 @@ const ClientPortal = {
 
     const borrowerCardHtml = `
       <!-- Borrower Profile Reference -->
-      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-[12px] border border-[#B6C9B2]">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-[12px] bg-[#E8EFE5] text-[#202C24] flex items-center justify-center font-semibold text-sm shrink-0 border border-[#B6C9B2]">${client.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
-          <div>
-            <h2 class="text-base font-semibold text-[#202C24]">${client.name}</h2>
-            <p class="text-xs text-[#496B50] tabular-nums">Customer ID: <strong class="text-[#202C24] font-medium">${client.id}</strong> · ${I18n.t('common.sector')}: <strong class="text-[#202C24] font-medium">${sector.name}</strong></p>
+      <section aria-label="Borrower profile" class="bg-white p-4 md:px-6 md:py-4 rounded-[20px] border border-[#B6C9B2] flex flex-col gap-3.5">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-[12px] bg-[#202C24] text-white flex items-center justify-center font-semibold text-sm shrink-0">${client.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+          <div class="min-w-0">
+            <h2 class="text-base font-semibold text-[#202C24] truncate">${client.name}</h2>
+            ${client.occupation ? `<p class="text-xs text-[#496B50] mt-0.5 truncate">${client.occupation}</p>` : ''}
           </div>
         </div>
-      </div>
+
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-2 text-xs tabular-nums border-t pt-3 border-[#E8EFE5]">
+          <div>
+            <span class="block text-[10px] uppercase tracking-wider text-[#496B50] font-medium">${I18n.t('common.sector')}</span>
+            <strong class="text-[#202C24] font-semibold">${sector.name}</strong>
+          </div>
+          ${client.mobile ? `
+            <div class="sm:border-l sm:border-[#E8EFE5] sm:pl-6">
+              <span class="block text-[10px] uppercase tracking-wider text-[#496B50] font-medium">${I18n.t('agent.mobile')}</span>
+              <strong class="text-[#202C24] font-semibold font-mono">+91 ${client.mobile}</strong>
+            </div>
+          ` : ''}
+          ${activeLoan && activeLoan.agentName ? `
+            <div class="sm:border-l sm:border-[#E8EFE5] sm:pl-6">
+              <span class="block text-[10px] uppercase tracking-wider text-[#496B50] font-medium">${I18n.t('client.assignedAgent')}</span>
+              <strong class="text-[#202C24] font-semibold">${activeLoan.agentName}</strong>
+            </div>
+          ` : ''}
+        </div>
+      </section>
     `;
 
     container.innerHTML = `
