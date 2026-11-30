@@ -20,7 +20,7 @@ const ClientPortal = {
     const activeBtn = document.getElementById('headerTab_active');
     const closedBtn = document.getElementById('headerTab_closed');
     const activeCls = 'min-h-[38px] px-2 py-1.5 text-xs font-bold text-[#202C24] underline underline-offset-4 decoration-2 decoration-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center';
-    const inactiveCls = 'min-h-[38px] px-2 py-1.5 text-xs font-medium text-[#496B50] hover:text-[#202C24] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center';
+    const inactiveCls = 'min-h-[38px] px-2 py-1.5 text-xs font-medium text-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center';
     if (activeBtn) {
       activeBtn.className = this.activeSubTab === 'active' ? activeCls : inactiveCls;
       activeBtn.setAttribute('aria-pressed', String(this.activeSubTab === 'active'));
@@ -256,7 +256,7 @@ const ClientPortal = {
 
                   if (inst.status === 'Paid') {
                     actionBtn = `
-                      <button type="button" onclick="ReceiptComponent.showReceipt('${inst.receiptNo}')" class="px-2.5 py-1 bg-[#E8EFE5] hover:bg-[#B6C9B2]/60 text-[#202C24] rounded-[8px] text-[11px] font-semibold transition-colors border border-[#B6C9B2] inline-flex items-center whitespace-nowrap">
+                      <button type="button" onclick="ReceiptComponent.showReceipt('${inst.receiptNo}')" class="px-2.5 py-1 bg-[#E8EFE5] text-[#202C24] rounded-[8px] text-[11px] font-semibold transition-colors border border-[#B6C9B2] inline-flex items-center whitespace-nowrap">
                         <span>${I18n.t('client.slipBtn')}</span>
                       </button>
                     `;
@@ -383,7 +383,7 @@ const ClientPortal = {
                   </div>
 
                   <div class="flex items-center gap-2">
-                    <button type="button" onclick="ClientPortal.showClosedLoanLedger('${cl.id}')" class="px-3.5 py-2 bg-[#E8EFE5] hover:bg-[#B6C9B2]/60 text-[#202C24] font-semibold rounded-[8px] border border-[#B6C9B2] flex items-center gap-1.5 transition-colors">
+                    <button type="button" onclick="ClientPortal.showClosedLoanLedger('${cl.id}')" class="px-3.5 py-2 bg-[#E8EFE5] text-[#202C24] font-semibold rounded-[8px] border border-[#B6C9B2] flex items-center gap-1.5 transition-colors">
                       <span>${I18n.t('client.viewLedger')} (${cl.tenureWeeks} ${I18n.t('client.weeks')})</span>
                     </button>
                   </div>
@@ -454,7 +454,7 @@ const ClientPortal = {
                 <span>${loan.clientName}</span>
               </p>
             </div>
-            <button type="button" aria-label="${I18n.t('common.close')}" onclick="document.getElementById('closedLedgerModalBackdrop').remove()" class="text-[#B6C9B2] hover:text-white text-lg px-2 py-1 rounded">✕</button>
+            <button type="button" aria-label="${I18n.t('common.close')}" onclick="document.getElementById('closedLedgerModalBackdrop').remove()" class="text-[#B6C9B2] text-lg px-2 py-1 rounded">✕</button>
           </div>
 
           <div class="p-6 overflow-y-auto max-h-[70vh] text-xs tabular-nums">
@@ -509,13 +509,13 @@ const ClientPortal = {
           </div>
 
           <div class="bg-[#E8EFE5]/60 px-6 py-4 border-t border-[#B6C9B2] flex flex-wrap justify-end gap-3">
-            <button type="button" onclick="ClientPortal.downloadClosedLoanLedger('${loan.id}')" class="px-4 py-2 bg-[#E8EFE5] hover:bg-[#B6C9B2]/60 text-[#202C24] border border-[#B6C9B2] rounded-md text-xs font-semibold transition-colors">
+            <button type="button" onclick="ClientPortal.downloadClosedLoanLedger('${loan.id}')" class="px-4 py-2 bg-[#E8EFE5] text-[#202C24] border border-[#B6C9B2] rounded-md text-xs font-semibold transition-colors">
               Download Ledger
             </button>
-            <button type="button" onclick="ReceiptComponent.renderClosureModalForLoan('${loan.id}')" class="px-4 py-2 bg-[#202C24] hover:bg-[#496B50] text-white rounded-md text-xs font-semibold transition-colors">
+            <button type="button" onclick="ReceiptComponent.renderClosureModalForLoan('${loan.id}')" class="px-4 py-2 bg-[#202C24] text-white rounded-md text-xs font-semibold transition-colors">
               ${I18n.t('client.viewNoc')}
             </button>
-            <button type="button" onclick="document.getElementById('closedLedgerModalBackdrop').remove()" class="px-4 py-2 border border-[#B6C9B2] bg-white rounded-md text-[#202C24] hover:bg-[#E8EFE5] text-xs font-semibold transition-colors">
+            <button type="button" onclick="document.getElementById('closedLedgerModalBackdrop').remove()" class="px-4 py-2 border border-[#B6C9B2] bg-white rounded-md text-[#202C24] text-xs font-semibold transition-colors">
               ${I18n.t('common.close')}
             </button>
           </div>

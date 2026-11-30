@@ -75,12 +75,12 @@ const LoginPage = {
               <button
                 type="button"
                 onclick="LoginPage.directLogin()"
-                class="flex-1 h-9 rounded-lg bg-[#202C24] hover:bg-[#496B50] active:scale-[0.99] text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
+                class="flex-1 h-9 rounded-lg bg-[#202C24] active:scale-[0.99] text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
                 Log In
               </button>
               <button
                 type="submit"
-                class="flex-1 h-9 rounded-lg border border-[#496B50] bg-white text-[#202C24] hover:bg-[#E8EFE5] active:scale-[0.99] text-xs font-bold transition-all cursor-pointer">
+                class="flex-1 h-9 rounded-lg border border-[#496B50] bg-white text-[#202C24] active:scale-[0.99] text-xs font-bold transition-all cursor-pointer">
                 Sign Up
               </button>
             </div>

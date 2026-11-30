@@ -57,19 +57,31 @@
             Active Loans
           </button>
           <button id="headerTab_closed" type="button" onclick="ClientPortal.setSubTab('closed')" aria-pressed="false"
-            class="min-h-[38px] px-2 py-1.5 text-xs font-medium text-[#496B50] hover:text-[#202C24] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center">
+            class="min-h-[38px] px-2 py-1.5 text-xs font-medium text-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center">
             Closed Loans
+          </button>
+        </nav>
+
+        <!-- Agent Section Tabs -->
+        <nav id="agentHeaderNav" aria-label="Agent sections" class="hidden items-center gap-3 sm:gap-4 shrink-0">
+          <button id="agentHeaderTab_loans" type="button" onclick="AgentPortal.setSection('loans')" aria-pressed="true"
+            class="min-h-[38px] px-2 py-1.5 text-xs font-bold text-[#202C24] underline underline-offset-4 decoration-2 decoration-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center">
+            Loans
+          </button>
+          <button id="agentHeaderTab_reports" type="button" onclick="AgentPortal.setSection('reports')" aria-pressed="false"
+            class="min-h-[38px] px-2 py-1.5 text-xs font-medium text-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center">
+            Reports
           </button>
         </nav>
 
         <!-- Right Utilities (Language, Logout) -->
         <div class="flex items-center gap-2 shrink-0">
           <button id="langToggleBtn" type="button" onclick="App.toggleLanguage()" title="Switch Language (Tamil/English)"
-            class="min-h-[38px] px-3 py-1.5 bg-[#E8EFE5] hover:bg-[#B6C9B2]/50 text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors whitespace-nowrap shrink-0 inline-flex items-center">
+            class="min-h-[38px] px-3 py-1.5 bg-[#E8EFE5] text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors whitespace-nowrap shrink-0 inline-flex items-center">
             தமிழ்
           </button>
           <button id="logoutBtn" type="button" onclick="App.logout()" title="Sign Out"
-            class="min-h-[38px] px-3.5 py-1.5 bg-[#E8EFE5] hover:bg-[#B6C9B2]/60 text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors whitespace-nowrap shrink-0 inline-flex items-center">
+            class="min-h-[38px] px-3.5 py-1.5 bg-[#E8EFE5] text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors whitespace-nowrap shrink-0 inline-flex items-center">
             Logout
           </button>
         </div>

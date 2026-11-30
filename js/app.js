@@ -93,12 +93,18 @@ const App = {
     const header = document.getElementById('appHeader');
     const footer = document.getElementById('appFooter');
     const clientNav = document.getElementById('clientHeaderNav');
+    const agentNav = document.getElementById('agentHeaderNav');
     if (header) header.classList.toggle('hidden', !this.isAuthenticated);
     if (footer) footer.classList.toggle('hidden', !this.isAuthenticated);
     if (clientNav) {
       const showClientNav = this.isAuthenticated && this.currentRole === 'client';
       clientNav.classList.toggle('hidden', !showClientNav);
       clientNav.classList.toggle('flex', showClientNav);
+    }
+    if (agentNav) {
+      const showAgentNav = this.isAuthenticated && this.currentRole === 'agent';
+      agentNav.classList.toggle('hidden', !showAgentNav);
+      agentNav.classList.toggle('flex', showAgentNav);
     }
     if (this._updateHeaderWidth) this._updateHeaderWidth();
   },

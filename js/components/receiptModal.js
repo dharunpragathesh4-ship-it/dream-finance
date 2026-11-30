@@ -33,10 +33,10 @@ const ReceiptComponent = {
               ${I18n.t('receipt.officialHeader')}
             </span>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="ReceiptComponent.printReceipt()" class="px-3 py-1.5 bg-[#496B50] hover:bg-[#E8EFE5] hover:text-[#202C24] text-white text-xs font-medium rounded-md flex items-center gap-1.5 transition-colors">
+              <button type="button" onclick="ReceiptComponent.printReceipt()" class="px-3 py-1.5 bg-[#496B50] text-white text-xs font-medium rounded-md flex items-center gap-1.5 transition-colors">
                 ${I18n.t('receipt.printSavePdf')}
               </button>
-              <button type="button" aria-label="${I18n.t('common.close')}" onclick="ReceiptComponent.closeReceiptModal()" class="p-1.5 text-[#B6C9B2] hover:text-white rounded-md transition-colors">
+              <button type="button" aria-label="${I18n.t('common.close')}" onclick="ReceiptComponent.closeReceiptModal()" class="p-1.5 text-[#B6C9B2] rounded-md transition-colors">
                 ✕
               </button>
             </div>
@@ -118,7 +118,7 @@ const ReceiptComponent = {
                   </div>
                 </div>
                 <p class="text-[11px] font-semibold text-slate-700 mt-1">${receipt.agentName}</p>
-                <p class="text-[10px] text-slate-400">${I18n.t('receipt.collectingAgent')} (${receipt.agentId})</p>
+                <p class="text-[10px] text-slate-400">${I18n.t('receipt.collectingAgent')}</p>
               </div>
 
               <div class="text-right">
@@ -134,11 +134,11 @@ const ReceiptComponent = {
 
           <!-- Footer Actions (Non-printable) -->
           <div class="no-print bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <button onclick="ReceiptComponent.openWhatsAppAck('${receipt.receiptNumber}')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl flex items-center gap-2 transition-colors shadow">
+            <button onclick="ReceiptComponent.openWhatsAppAck('${receipt.receiptNumber}')" class="px-3.5 py-2 bg-emerald-600 text-white text-xs font-semibold rounded-xl flex items-center gap-2 transition-colors shadow">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
               ${I18n.t('receipt.shareWhatsApp')}
             </button>
-            <button onclick="ReceiptComponent.closeReceiptModal()" class="px-4 py-2 border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-semibold rounded-xl transition-colors">
+            <button onclick="ReceiptComponent.closeReceiptModal()" class="px-4 py-2 border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl transition-colors">
               ${I18n.t('common.close')}
             </button>
           </div>
@@ -159,10 +159,10 @@ const ReceiptComponent = {
               ${I18n.t('receipt.nocTitle')}
             </span>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="window.print()" class="px-3 py-1.5 bg-[#496B50] hover:bg-[#E8EFE5] hover:text-[#202C24] text-white text-xs font-medium rounded-md transition-colors">
+              <button type="button" onclick="window.print()" class="px-3 py-1.5 bg-[#496B50] text-white text-xs font-medium rounded-md transition-colors">
                 ${I18n.t('receipt.printCertificate')}
               </button>
-              <button type="button" aria-label="${I18n.t('common.close')}" onclick="document.getElementById('closureModalBackdrop').remove()" class="p-1.5 text-[#B6C9B2] hover:text-white rounded-md transition-colors">✕</button>
+              <button type="button" aria-label="${I18n.t('common.close')}" onclick="document.getElementById('closureModalBackdrop').remove()" class="p-1.5 text-[#B6C9B2] rounded-md transition-colors">✕</button>
             </div>
           </div>
 
@@ -274,7 +274,7 @@ const ReceiptComponent = {
 *அசல் பகுதி:* ₹${receipt.principalPart} | *வட்டி பகுதி:* ₹${receipt.interestPart}
 *தேதி:* ${receipt.paymentDate}
 *செலுத்திய முறை:* ${receipt.mode} (Ref: ${receipt.referenceId})
-*வசூலித்த முகவர்:* ${receipt.agentName} (${receipt.agentId})
+*வசூலித்த முகவர்:* ${receipt.agentName}
 
 தவணைத் தொகையை குறித்த நேரத்தில் செலுத்தியதற்கு நன்றி!
 _ட்ரீம் ஃபைனான்ஸ், ராமேஸ்வரம்_` : `*DREAM FINANCE MICRO-CREDIT CO. - RAMESWARAM*
@@ -286,7 +286,7 @@ Your weekly EMI payment has been successfully recorded.
 *Principal:* ₹${receipt.principalPart} | *Interest:* ₹${receipt.interestPart}
 *Date:* ${receipt.paymentDate}
 *Mode:* ${receipt.mode} (Ref: ${receipt.referenceId})
-*Collecting Agent:* ${receipt.agentName} (${receipt.agentId})
+*Collecting Agent:* ${receipt.agentName}
 
 Thank you for your prompt payment!
 _Dream Finance, Rameswaram Branch_`;

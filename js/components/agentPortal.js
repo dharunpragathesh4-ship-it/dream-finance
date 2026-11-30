@@ -2,16 +2,105 @@
 
 const AgentPortal = {
   currentAgentId: 'AGT-01', // Default Senthil Kumar
+  activeSection: 'loans', // 'loans' | 'reports'
   activeTab: 'collections', // 'collections' | 'new_loan' | 'active_clients' | 'cash_recon'
   selectedSectorId: 'ALL',
+
+  QUESTIONNAIRE_SECTIONS: [
+    {
+      title: '1. CUSTOMER IDENTIFICATION',
+      questions: [
+        { id: '1_1', text: '1.1 What is your full name?' },
+        { id: '1_2', text: '1.2 What is your date of birth / age?' },
+        { id: '1_3', text: '1.3 What is your current residential address?' },
+        { id: '1_4', text: '1.4 How long have you been residing at this address?' },
+        { id: '1_5', text: '1.5 Who are the members of your family?' }
+      ]
+    },
+    {
+      title: '2. LOAN REQUIREMENT AND PURPOSE',
+      questions: [
+        { id: '2_1', text: '2.1 Why do you want to obtain a loan?' },
+        { id: '2_2', text: '2.2 How much loan amount do you require?' },
+        { id: '2_3', text: '2.3 For what purpose are you going to use this loan amount?' },
+        { id: '2_4', text: '2.4 Have you already obtained any loans from other banks / NBFCs / financial institutions?' }
+      ]
+    },
+    {
+      title: '3. INCOME / OCCUPATION',
+      questions: [
+        { id: '3_1', text: '3.1 What is your occupation / business?' },
+        { id: '3_2', text: '3.2 How long have you been engaged in this occupation / business?' },
+        { id: '3_3', text: '3.3 What is your approximate monthly income?' },
+        { id: '3_4', text: '3.4 What are your major monthly expenses?' },
+        { id: '3_5', text: '3.5 Is your income regular or seasonal?' }
+      ]
+    },
+    {
+      title: '4. EXISTING LOANS AND REPAYMENT',
+      questions: [
+        { id: '4_1', text: '4.1 Do you currently have any other loans?' },
+        { id: '4_2', text: '4.2 What is your monthly EMI / loan repayment amount?' },
+        { id: '4_3', text: '4.3 Are all your loan instalments being paid regularly?' },
+        { id: '4_4', text: '4.4 Have you faced any difficulties in repaying loans in the past?' }
+      ]
+    },
+    {
+      title: '5. FAMILY AND GUARANTORS',
+      questions: [
+        { id: '5_1', text: '5.1 Who supports your family expenses?' },
+        { id: '5_2', text: '5.2 Does your family know about this loan?' },
+        { id: '5_3', text: '5.3 Can you provide the contact numbers of the required guarantors?' },
+        { id: '5_4', text: '5.4 Are the guarantors well known to you?' }
+      ]
+    },
+    {
+      title: '6. FINAL CONFIRMATION',
+      questions: [
+        { id: '6_1', text: '6.1 Have you understood the loan amount, repayment amount, repayment period, and applicable charges?' },
+        { id: '6_2', text: '6.2 Has anyone told you that you must pay additional money to obtain this loan?' },
+        { id: '6_3', text: '6.3 Are all the details and documents you have provided accurate?' },
+        { id: '6_4', text: '6.4 Is there any other information about your financial situation that you would like to share with us?' }
+      ]
+    }
+  ],
 
   setAgent(agentId) {
     this.currentAgentId = agentId;
     this.render();
   },
 
+  setSection(section) {
+    this.activeSection = section;
+    if (section === 'loans' && !['collections', 'new_loan'].includes(this.activeTab)) {
+      this.activeTab = 'collections';
+    } else if (section === 'reports' && !['active_clients', 'cash_recon'].includes(this.activeTab)) {
+      this.activeTab = 'active_clients';
+    }
+    this.updateHeaderTabs();
+    this.render();
+    window.scrollTo(0, 0);
+  },
+
+  updateHeaderTabs() {
+    const loansBtn = document.getElementById('agentHeaderTab_loans');
+    const reportsBtn = document.getElementById('agentHeaderTab_reports');
+    const activeCls = 'min-h-[38px] px-2 py-1.5 text-xs font-bold text-[#202C24] underline underline-offset-4 decoration-2 decoration-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center';
+    const inactiveCls = 'min-h-[38px] px-2 py-1.5 text-xs font-medium text-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center';
+    if (loansBtn) {
+      loansBtn.className = this.activeSection === 'loans' ? activeCls : inactiveCls;
+      loansBtn.setAttribute('aria-pressed', String(this.activeSection === 'loans'));
+    }
+    if (reportsBtn) {
+      reportsBtn.className = this.activeSection === 'reports' ? activeCls : inactiveCls;
+      reportsBtn.setAttribute('aria-pressed', String(this.activeSection === 'reports'));
+    }
+  },
+
   setTab(tab) {
     this.activeTab = tab;
+    this.activeSection = ['collections', 'new_loan'].includes(tab) ? 'loans' : 'reports';
+    this.updateHeaderTabs();
     this.render();
   },
 
@@ -24,79 +113,60 @@ const AgentPortal = {
     const container = document.getElementById('portalContent');
     if (!container) return;
 
+    this.updateHeaderTabs();
+
     const agent = store.state.agents.find(a => a.id === this.currentAgentId) || store.state.agents[0];
     
     // Header & Quick Stats
     const agentHeaderHtml = `
-      <div class="bg-gradient-to-r from-slate-900 via-cyan-950 to-slate-900 text-white rounded-3xl p-6 shadow-xl border border-cyan-800/40 mb-6">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-cyan-800 text-white flex items-center justify-center font-bold text-base shrink-0 border border-cyan-600">${agent.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+      <section class="loan-card mb-6" aria-label="Agent summary">
+        <div class="loan-card-header" style="margin-bottom: 16px;">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-[12px] bg-[#496B50] text-white flex items-center justify-center font-semibold text-sm shrink-0 border border-[#B6C9B2]/25">${agent.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
             <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-xl font-extrabold text-white">${agent.name}</h2>
-                <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold rounded-full uppercase">
-                  ${agent.status === 'Active' ? I18n.t('agent.activeAgent') : I18n.t('agent.inactiveAgent')}
-                </span>
-              </div>
-              <p class="text-xs text-cyan-200 mt-0.5 font-mono">${I18n.t('agent.agentId')}: ${agent.id} | ${I18n.t('agent.mobile')}: ${agent.mobile}</p>
+              <h2 class="loan-card-title" style="font-size: 22px;">${agent.name}</h2>
+              <p class="loan-card-meta loan-card-nums">${I18n.t('agent.agentId')}: ${agent.id}</p>
             </div>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <label class="text-xs text-cyan-200 font-medium">${I18n.t('agent.selectAgent')}</label>
-            <select onchange="AgentPortal.setAgent(this.value)" class="bg-cyan-900/60 border border-cyan-700/60 text-white text-xs rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-cyan-400 outline-none">
-              ${store.state.agents.filter(a => a.status === 'Active').map(a => `
-                <option value="${a.id}" ${a.id === agent.id ? 'selected' : ''}>
-                  ${a.name} (${a.id})
-                </option>
-              `).join('')}
-            </select>
           </div>
         </div>
 
         <!-- Agent Metrics Ribbon -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-4 border-t border-cyan-800/50 text-xs">
-          <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
-            <span class="text-[10px] text-cyan-300 uppercase">${I18n.t('admin.assignedSectors')}</span>
-            <p class="text-sm font-bold text-white mt-0.5">${agent.assignedSectors.join(', ') || I18n.t('common.all')}</p>
+        <div class="loan-card-stats">
+          <div class="loan-card-stat">
+            <p class="loan-card-stat-label">${I18n.t('admin.assignedSectors')}</p>
+            <p class="loan-card-stat-value loan-card-nums">${agent.assignedSectors.join(', ') || I18n.t('common.all')}</p>
           </div>
-          <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
-            <span class="text-[10px] text-cyan-300 uppercase">${I18n.t('agent.collectedTag')}</span>
-            <p class="text-lg font-black text-emerald-300 font-mono mt-0.5">₹${agent.collectionsToday.toLocaleString()}</p>
+          <div class="loan-card-stat">
+            <p class="loan-card-stat-label">${I18n.t('agent.collectedTag')}</p>
+            <p class="loan-card-stat-value loan-card-nums">₹${Number(agent.collectionsToday).toLocaleString('en-IN')}</p>
           </div>
-          <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
-            <span class="text-[10px] text-cyan-300 uppercase">${I18n.t('admin.lifetimeCollections')}</span>
-            <p class="text-lg font-black text-amber-300 font-mono mt-0.5">₹${agent.totalCollections.toLocaleString()}</p>
-          </div>
-          <div class="bg-white/5 p-3 rounded-2xl border border-white/5 flex items-center justify-between">
-            <div>
-              <span class="text-[10px] text-cyan-300 uppercase">${I18n.t('common.status')}</span>
-              <p class="text-xs font-bold text-emerald-400 mt-0.5">${I18n.t('common.active')}</p>
-            </div>
-            <p class="text-[10px] text-emerald-300 flex items-center gap-1 font-semibold">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Online
-            </p>
+          <div class="loan-card-stat loan-card-stat--focus">
+            <p class="loan-card-stat-label">${I18n.t('admin.lifetimeCollections')}</p>
+            <p class="loan-card-stat-value loan-card-nums">₹${Number(agent.totalCollections).toLocaleString('en-IN')}</p>
           </div>
         </div>
-      </div>
+      </section>
     `;
 
-    // Navigation Tabs
+    // Navigation Tabs (scoped to Loans or Reports header section)
+    const activeTabCls = 'bg-[#496B50] text-white border border-[#496B50] shadow-sm';
+    const inactiveTabCls = 'bg-white text-[#202C24] border border-[#B6C9B2]';
+    const sectionTabs = this.activeSection === 'loans'
+      ? [
+          { id: 'collections', label: I18n.t('agent.tabCollections') },
+          { id: 'new_loan', label: I18n.t('agent.tabNewLoan') }
+        ]
+      : [
+          { id: 'active_clients', label: I18n.t('agent.tabActiveClients') },
+          { id: 'cash_recon', label: I18n.t('agent.tabCashRecon') }
+        ];
     const tabsHtml = `
-      <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-3">
-        <button onclick="AgentPortal.setTab('collections')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${this.activeTab === 'collections' ? 'bg-cyan-900 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}">
-          <span>${I18n.t('agent.tabCollections')}</span>
-        </button>
-        <button onclick="AgentPortal.setTab('new_loan')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${this.activeTab === 'new_loan' ? 'bg-cyan-900 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}">
-          <span>${I18n.t('agent.tabNewLoan')}</span>
-        </button>
-        <button onclick="AgentPortal.setTab('active_clients')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${this.activeTab === 'active_clients' ? 'bg-cyan-900 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}">
-          <span>${I18n.t('agent.tabActiveClients')}</span>
-        </button>
-        <button onclick="AgentPortal.setTab('cash_recon')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${this.activeTab === 'cash_recon' ? 'bg-cyan-900 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}">
-          <span>${I18n.t('agent.tabCashRecon')}</span>
-        </button>
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-6 border-b border-[#B6C9B2] pb-4">
+        ${sectionTabs.map(t => `
+          <button type="button" onclick="AgentPortal.setTab('${t.id}')" class="px-4 py-2 rounded-[8px] text-xs font-semibold transition-all flex items-center gap-2 ${this.activeTab === t.id ? activeTabCls : inactiveTabCls}">
+            <span>${t.label}</span>
+          </button>
+        `).join('')}
       </div>
     `;
 
@@ -133,15 +203,15 @@ const AgentPortal = {
 
     const sectorFilterPills = `
       <div class="flex flex-wrap items-center gap-2 mb-6">
-        <span class="text-xs text-slate-500 font-semibold mr-1">${I18n.t('common.sector')}:</span>
-        <button onclick="AgentPortal.setSector('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${this.selectedSectorId === 'ALL' ? 'bg-cyan-800 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+        <span class="text-xs text-[#496B50] font-semibold mr-1">${I18n.t('common.sector')}:</span>
+        <button onclick="AgentPortal.setSector('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${this.selectedSectorId === 'ALL' ? 'bg-[#496B50] text-white shadow-sm' : 'bg-[#E8EFE5] text-[#202C24]'}">
           ${I18n.t('agent.allSectors')} (${store.state.loans.filter(l => l.status === 'Active' && (agent.assignedSectors.includes(l.sectorId) || l.agentId === agent.id)).length})
         </button>
         ${assignedSectorObjects.map(s => {
           const count = store.state.loans.filter(l => l.status === 'Active' && l.sectorId === s.id).length;
           const isSelected = this.selectedSectorId === s.id;
           return `
-            <button onclick="AgentPortal.setSector('${s.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${isSelected ? 'bg-cyan-800 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+            <button onclick="AgentPortal.setSector('${s.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${isSelected ? 'bg-[#496B50] text-white shadow-sm' : 'bg-[#E8EFE5] text-[#202C24]'}">
               ${s.name} (${count})
             </button>
           `;
@@ -158,35 +228,30 @@ const AgentPortal = {
       const isMissed = currentInstalment && currentInstalment.status === 'Missed';
 
       return `
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-cyan-300 transition-all flex flex-col justify-between">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#B6C9B2] transition-all flex flex-col justify-between">
           <div>
-            <!-- Top Badges -->
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${loan.cycleId === 'CYCLE-A' ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-purple-50 text-purple-800 border border-purple-200'}">
-                ${loan.cycleName}
-              </span>
-              <span class="text-xs text-slate-500 font-mono">W${currentInstalment ? currentInstalment.week : 1}/${loan.tenureWeeks}</span>
-            </div>
+            <!-- Cycle Title -->
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#496B50] mb-2.5">
+              ${loan.cycleName.replace(' (Micro-Support)', '')}
+            </p>
 
             <!-- Client Info -->
             <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-full bg-cyan-100 text-cyan-800 flex items-center justify-center font-bold text-sm shrink-0">${client.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+              <div class="w-10 h-10 rounded-full bg-[#E8EFE5] text-[#496B50] flex items-center justify-center font-bold text-sm shrink-0">${client.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
               <div>
-                <h3 class="text-base font-bold text-slate-900">${client.name}</h3>
-                <p class="text-xs text-slate-500 font-medium">${client.occupation} | <a href="tel:${client.mobile}" class="text-cyan-700 hover:underline">${client.mobile}</a></p>
-                <p class="text-xs text-slate-600 mt-1 flex items-center gap-1">
-                  ${sector.name}
-                </p>
+                <h3 class="text-base font-bold text-[#202C24]">${client.name}</h3>
+                <p class="text-xs text-[#496B50] mt-0.5"><a href="tel:${client.mobile}" class="text-[#496B50] hover:underline">${client.mobile}</a></p>
+                <p class="text-xs text-[#496B50] mt-0.5">${sector.name}</p>
               </div>
             </div>
 
             <!-- Financial Breakdown Box -->
-            <div class="mt-4 p-3.5 bg-slate-50 rounded-xl border border-slate-100 text-xs">
+            <div class="mt-4 p-3.5 bg-[#E8EFE5]/70 rounded-xl border border-[#E8EFE5] text-xs">
               <div class="flex justify-between items-center mb-1">
-                <span class="text-slate-500 font-medium">${I18n.t('client.weeklyEmi')}:</span>
-                <span class="text-base font-black text-cyan-900 font-mono">₹${loan.weeklyEmi}</span>
+                <span class="text-[#496B50] font-medium">${I18n.t('client.weeklyEmi')} <span class="font-mono text-[#202C24] font-semibold">(W${currentInstalment ? currentInstalment.week : 1}/${loan.tenureWeeks})</span>:</span>
+                <span class="text-base font-black text-[#202C24] font-mono">₹${loan.weeklyEmi}</span>
               </div>
-              <div class="flex justify-between items-center text-[11px] text-slate-400">
+              <div class="flex justify-between items-center text-[11px] text-[#496B50]">
                 <span>${I18n.t('client.paidCapital')}: ₹${loan.principalPerWeek}</span>
                 <span>${I18n.t('client.paidInterest')}: ₹${loan.interestPerWeek}</span>
               </div>
@@ -194,30 +259,30 @@ const AgentPortal = {
           </div>
 
           <!-- Bottom Action Buttons -->
-          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center gap-2">
+          <div class="mt-5 pt-3 border-t border-[#E8EFE5] flex items-center gap-2">
             ${isPaid ? `
               <div class="w-full flex items-center justify-between">
-                <span class="px-3 py-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-xl flex items-center gap-1.5">
+                <span class="px-3 py-1.5 bg-[#E8EFE5] text-[#496B50] text-xs font-bold rounded-xl flex items-center gap-1.5">
                   ✓ ${I18n.t('agent.collectedTag')} (W${currentInstalment.week})
                 </span>
-                <button onclick="ReceiptComponent.showReceipt('${currentInstalment.receiptNo}')" class="px-3 py-1.5 bg-cyan-50 hover:bg-cyan-100 text-cyan-900 text-xs font-semibold rounded-xl border border-cyan-200">
+                <button onclick="ReceiptComponent.showReceipt('${currentInstalment.receiptNo}')" class="px-3 py-1.5 bg-[#E8EFE5] text-[#202C24] text-xs font-semibold rounded-xl border border-[#B6C9B2]">
                   ${I18n.t('agent.paidSlipBtn')}
                 </button>
               </div>
             ` : (isMissed ? `
               <div class="w-full flex items-center justify-between">
-                <span class="px-3 py-1.5 bg-rose-100 text-rose-800 text-xs font-bold rounded-xl flex items-center gap-1.5">
+                <span class="px-3 py-1.5 bg-[#F28B7A]/15 text-[#B93822] text-xs font-bold rounded-xl flex items-center gap-1.5">
                   ✕ ${I18n.t('agent.missedBadge')}
                 </span>
-                <button onclick="AgentPortal.openCollectModal('${loan.id}', ${currentInstalment ? currentInstalment.week : 1})" class="px-3 py-1.5 bg-cyan-700 text-white text-xs font-semibold rounded-xl hover:bg-cyan-800">
+                <button onclick="AgentPortal.openCollectModal('${loan.id}', ${currentInstalment ? currentInstalment.week : 1})" class="px-3 py-1.5 bg-[#496B50] text-white text-xs font-semibold rounded-xl">
                   ${I18n.t('agent.retryCollectBtn')}
                 </button>
               </div>
             ` : `
-              <button onclick="AgentPortal.openCollectModal('${loan.id}', ${currentInstalment ? currentInstalment.week : 1})" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <button onclick="AgentPortal.openCollectModal('${loan.id}', ${currentInstalment ? currentInstalment.week : 1})" class="flex-1 py-2.5 bg-[#496B50] text-white text-xs font-bold rounded-xl shadow transition-all flex items-center justify-center gap-1.5 active:scale-95">
                 <span>${I18n.t('agent.collectBtn')} ₹${loan.weeklyEmi}</span>
               </button>
-              <button onclick="AgentPortal.openNonPaymentModal('${loan.id}', ${currentInstalment ? currentInstalment.week : 1})" class="px-3 py-2.5 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 text-xs font-semibold rounded-xl transition-all">
+              <button onclick="AgentPortal.openNonPaymentModal('${loan.id}', ${currentInstalment ? currentInstalment.week : 1})" class="px-3 py-2.5 bg-[#E8EFE5] text-[#202C24] border border-[#B6C9B2] text-xs font-semibold rounded-xl transition-all">
                 ${I18n.t('agent.didNotPayBtn')}
               </button>
             `)}
@@ -230,8 +295,7 @@ const AgentPortal = {
       <div>
         <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
           <div>
-            <h3 class="text-lg font-bold text-slate-900">${I18n.t('agent.tabCollections')}</h3>
-            <p class="text-xs text-slate-500">${I18n.t('agent.cashReconDesc')}</p>
+            <h3 class="text-lg font-bold text-[#202C24]">${I18n.t('agent.tabCollections')}</h3>
           </div>
         </div>
 
@@ -239,7 +303,7 @@ const AgentPortal = {
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           ${eligibleLoans.length > 0 ? clientCards : `
-            <div class="col-span-full bg-white p-8 rounded-2xl text-center border border-slate-200 text-slate-500 text-xs">
+            <div class="col-span-full bg-white p-8 rounded-2xl text-center border border-[#B6C9B2] text-[#496B50] text-xs">
               No active collection tasks found for the selected centre filter.
             </div>
           `}
@@ -255,73 +319,73 @@ const AgentPortal = {
     const client = store.state.clients.find(c => c.id === loan.clientId) || { name: loan.clientName, mobile: "9876543210" };
 
     const modalHtml = `
-      <div id="collectModalBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden my-6">
+      <div id="collectModalBackdrop" class="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-[#B6C9B2] overflow-hidden my-6">
           
-          <div class="bg-cyan-950 text-white px-6 py-4 flex items-center justify-between">
+          <div class="bg-[#202C24] text-white px-6 py-4 flex items-center justify-between">
             <div>
               <h3 class="text-base font-bold">${I18n.t('agent.recordCollectionModalTitle')}</h3>
-              <p class="text-xs text-cyan-200">${client.name} | Loan ${loan.id} (Week ${weekNumber})</p>
+              <p class="text-xs text-[#B6C9B2]">${client.name} | Loan ${loan.id} (Week ${weekNumber})</p>
             </div>
-            <button onclick="document.getElementById('collectModalBackdrop').remove()" class="text-slate-400 hover:text-white text-lg">✕</button>
+            <button onclick="document.getElementById('collectModalBackdrop').remove()" class="text-[#496B50] text-lg">✕</button>
           </div>
 
           <form id="recordCollectForm" onsubmit="AgentPortal.submitCollection(event, '${loan.id}', ${weekNumber})" class="p-6 space-y-4 text-xs">
             
             <!-- Expected Amount Box -->
-            <div class="p-3 bg-cyan-50 rounded-xl border border-cyan-200 flex justify-between items-center">
+            <div class="p-3 bg-[#E8EFE5] rounded-xl border border-[#B6C9B2] flex justify-between items-center">
               <div>
-                <p class="text-slate-500 font-semibold">${I18n.t('client.weeklyEmi')}:</p>
-                <p class="text-xs text-slate-600">${I18n.t('common.principal')}: ₹${loan.principalPerWeek} | ${I18n.t('common.interest')}: ₹${loan.interestPerWeek}</p>
+                <p class="text-[#496B50] font-semibold">${I18n.t('client.weeklyEmi')}:</p>
+                <p class="text-xs text-[#496B50]">${I18n.t('common.principal')}: ₹${loan.principalPerWeek} | ${I18n.t('common.interest')}: ₹${loan.interestPerWeek}</p>
               </div>
-              <p class="text-2xl font-black text-cyan-950 font-mono">₹${loan.weeklyEmi}</p>
+              <p class="text-2xl font-black text-[#202C24] font-mono">₹${loan.weeklyEmi}</p>
             </div>
 
             <!-- Mode Selection -->
             <div>
-              <label class="block font-bold text-slate-700 mb-1.5">${I18n.t('agent.modeSelectionLabel')}</label>
+              <label class="block font-bold text-[#202C24] mb-1.5">${I18n.t('agent.modeSelectionLabel')}</label>
               <div class="grid grid-cols-2 gap-3">
-                <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-cyan-600 has-[:checked]:bg-cyan-50/40">
-                  <input type="radio" name="paymentMode" value="Cash" checked onchange="AgentPortal.togglePaymentMode('Cash')" class="text-cyan-600">
-                  <span class="font-bold text-slate-800">${I18n.t('agent.modeCash')}</span>
+                <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer has-[:checked]:border-[#496B50] has-[:checked]:bg-[#E8EFE5]/60">
+                  <input type="radio" name="paymentMode" value="Cash" checked onchange="AgentPortal.togglePaymentMode('Cash')" class="text-[#496B50]">
+                  <span class="font-bold text-[#202C24]">${I18n.t('agent.modeCash')}</span>
                 </label>
-                <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-cyan-600 has-[:checked]:bg-cyan-50/40">
-                  <input type="radio" name="paymentMode" value="UPI" onchange="AgentPortal.togglePaymentMode('UPI')" class="text-cyan-600">
-                  <span class="font-bold text-slate-800">${I18n.t('agent.modeUpi')}</span>
+                <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer has-[:checked]:border-[#496B50] has-[:checked]:bg-[#E8EFE5]/60">
+                  <input type="radio" name="paymentMode" value="UPI" onchange="AgentPortal.togglePaymentMode('UPI')" class="text-[#496B50]">
+                  <span class="font-bold text-[#202C24]">${I18n.t('agent.modeUpi')}</span>
                 </label>
               </div>
             </div>
 
             <!-- Cash Denomination Calculator (FR-11) -->
-            <div id="cashDenomSection" class="p-4 bg-amber-50/60 rounded-xl border border-amber-200 space-y-3">
+            <div id="cashDenomSection" class="p-4 bg-[#E8EFE5] rounded-xl border border-[#B6C9B2] space-y-3">
               <div class="flex justify-between items-center">
-                <span class="font-bold text-amber-950">${I18n.t('agent.denomTitle')}</span>
-                <span id="denomCalcSumBadge" class="px-2 py-0.5 rounded font-mono font-bold text-xs bg-slate-200 text-slate-700">${I18n.t('agent.denomTotal')} ₹0</span>
+                <span class="font-bold text-[#202C24]">${I18n.t('agent.denomTitle')}</span>
+                <span id="denomCalcSumBadge" class="px-2 py-0.5 rounded font-mono font-bold text-xs bg-[#B6C9B2]/45 text-[#202C24]">${I18n.t('agent.denomTotal')} ₹0</span>
               </div>
-              <p class="text-[11px] text-amber-800">${I18n.t('agent.denomDesc')}</p>
+              <p class="text-[11px] text-[#496B50]">${I18n.t('agent.denomDesc')}</p>
 
               <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 text-xs">
                 ${[500, 200, 100, 50, 20, 10, 'coins'].map(d => `
                   <div>
-                    <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">₹${d}</label>
-                    <input type="number" min="0" value="0" id="denom_${d}" oninput="AgentPortal.calcDenoms(${loan.weeklyEmi})" class="w-full bg-white border border-slate-300 rounded-lg p-1.5 text-center font-bold text-slate-800 text-xs focus:ring-1 focus:ring-cyan-500">
+                    <label class="block text-[10px] font-bold text-[#496B50] uppercase mb-0.5">₹${d}</label>
+                    <input type="number" min="0" value="0" id="denom_${d}" oninput="AgentPortal.calcDenoms(${loan.weeklyEmi})" class="w-full bg-white border border-[#B6C9B2] rounded-lg p-1.5 text-center font-bold text-[#202C24] text-xs focus:ring-1 focus:ring-[#496B50]">
                   </div>
                 `).join('')}
               </div>
             </div>
 
             <!-- Online / UPI Transaction ID -->
-            <div id="upiSection" class="hidden p-4 bg-blue-50/60 rounded-xl border border-blue-200 space-y-2">
-              <label class="block font-bold text-blue-950">${I18n.t('agent.upiRefLabel')}</label>
-              <input type="text" id="upiTxnId" placeholder="${I18n.t('agent.upiRefPlaceholder')}" class="w-full bg-white border border-slate-300 rounded-lg p-2 font-mono text-slate-800 text-xs">
-              <p class="text-[10px] text-blue-800">${I18n.t('agent.upiRefDesc')}</p>
+            <div id="upiSection" class="hidden p-4 bg-[#E8EFE5] rounded-xl border border-[#B6C9B2] space-y-2">
+              <label class="block font-bold text-[#202C24]">${I18n.t('agent.upiRefLabel')}</label>
+              <input type="text" id="upiTxnId" class="w-full bg-white border border-[#B6C9B2] rounded-lg p-2 font-mono text-[#202C24] text-xs">
+              <p class="text-[10px] text-[#496B50]">${I18n.t('agent.upiRefDesc')}</p>
             </div>
 
             <!-- Mandatory Agent Acknowledgement (FR-12) -->
-            <div class="p-3 bg-slate-100 rounded-xl border border-slate-200">
+            <div class="p-3 bg-[#E8EFE5] rounded-xl border border-[#B6C9B2]">
               <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="agentAckCheck" required class="mt-0.5 text-cyan-600 rounded">
-                <span class="text-[11px] text-slate-700 font-medium">
+                <input type="checkbox" id="agentAckCheck" required class="mt-0.5 text-[#496B50] rounded">
+                <span class="text-[11px] text-[#202C24] font-medium">
                   <strong>${I18n.t('agent.mandatoryAck')}</strong>
                 </span>
               </label>
@@ -329,10 +393,10 @@ const AgentPortal = {
 
             <!-- Submit -->
             <div class="pt-2 flex items-center justify-end gap-3">
-              <button type="button" onclick="document.getElementById('collectModalBackdrop').remove()" class="px-4 py-2 border border-slate-300 rounded-xl text-slate-600 hover:bg-slate-100 font-semibold">
+              <button type="button" onclick="document.getElementById('collectModalBackdrop').remove()" class="px-4 py-2 border border-[#B6C9B2] rounded-xl text-[#496B50] font-semibold">
                 ${I18n.t('common.cancel')}
               </button>
-              <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold shadow transition-all flex items-center gap-1.5">
+              <button type="submit" class="px-5 py-2.5 bg-[#496B50] text-white rounded-xl font-bold shadow transition-all flex items-center gap-1.5">
                 <span>✓ ${I18n.t('agent.confirmIssueReceipt')}</span>
               </button>
             </div>
@@ -387,9 +451,9 @@ const AgentPortal = {
     if (badge) {
       badge.textContent = `${I18n.t('agent.denomTotal')} ₹${total}`;
       if (total === expectedEmi) {
-        badge.className = "px-2 py-0.5 rounded font-mono font-bold text-xs bg-emerald-100 text-emerald-800";
+        badge.className = "px-2 py-0.5 rounded font-mono font-bold text-xs bg-[#E8EFE5] text-[#496B50]";
       } else {
-        badge.className = "px-2 py-0.5 rounded font-mono font-bold text-xs bg-amber-200 text-amber-900";
+        badge.className = "px-2 py-0.5 rounded font-mono font-bold text-xs bg-[#B6C9B2]/50 text-[#496B50]";
       }
     }
     return total;
@@ -443,21 +507,21 @@ const AgentPortal = {
     const client = store.state.clients.find(c => c.id === loan.clientId) || { name: loan.clientName };
 
     const modalHtml = `
-      <div id="nonPaymentModalBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden my-6">
-          <div class="bg-rose-900 text-white px-6 py-4 flex items-center justify-between">
+      <div id="nonPaymentModalBackdrop" class="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-[#B6C9B2] overflow-hidden my-6">
+          <div class="bg-[#202C24] text-white px-6 py-4 flex items-center justify-between">
             <h3 class="text-base font-bold">${I18n.t('agent.recordNonPaymentTitle')}</h3>
-            <button onclick="document.getElementById('nonPaymentModalBackdrop').remove()" class="text-slate-400 hover:text-white">✕</button>
+            <button onclick="document.getElementById('nonPaymentModalBackdrop').remove()" class="text-[#496B50]">✕</button>
           </div>
 
           <form onsubmit="AgentPortal.submitNonPayment(event, '${loan.id}', ${weekNumber})" class="p-6 space-y-4 text-xs">
-            <p class="text-slate-600">
-              ${I18n.t('agent.thClient')}: <strong class="text-slate-900">${client.name}</strong> (Week ${weekNumber} - ₹${loan.weeklyEmi})
+            <p class="text-[#496B50]">
+              ${I18n.t('agent.thClient')}: <strong class="text-[#202C24]">${client.name}</strong> (Week ${weekNumber} - ₹${loan.weeklyEmi})
             </p>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.nonPaymentReasonLabel')}</label>
-              <select id="npReason" required class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs text-slate-800">
+              <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.nonPaymentReasonLabel')}</label>
+              <select id="npReason" required class="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-xs text-[#202C24]">
                 <option value="${I18n.t('agent.reasonEmergency')}">${I18n.t('agent.reasonEmergency')}</option>
                 <option value="${I18n.t('agent.reasonDelay')}">${I18n.t('agent.reasonDelay')}</option>
                 <option value="${I18n.t('agent.reasonOutTown')}">${I18n.t('agent.reasonOutTown')}</option>
@@ -467,20 +531,20 @@ const AgentPortal = {
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.rescheduleDateLabel')}</label>
-              <input type="date" id="npFollowUp" required value="${store.calculateNextWeeklyDate(new Date().toISOString().substring(0, 10), 3)}" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs text-slate-800">
+              <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.rescheduleDateLabel')}</label>
+              <input type="date" id="npFollowUp" required value="${store.calculateNextWeeklyDate(new Date().toISOString().substring(0, 10), 3)}" class="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-xs text-[#202C24]">
             </div>
 
             <div>
-              <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.fieldNotesLabel')}</label>
-              <textarea id="npRemarks" rows="2" placeholder="e.g. Client promised payment on coming market day." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs text-slate-800"></textarea>
+              <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.fieldNotesLabel')}</label>
+              <textarea id="npRemarks" rows="2" class="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-xs text-[#202C24]"></textarea>
             </div>
 
             <div class="pt-2 flex justify-end gap-3">
-              <button type="button" onclick="document.getElementById('nonPaymentModalBackdrop').remove()" class="px-4 py-2 border rounded-xl text-slate-600 hover:bg-slate-100 font-semibold">
+              <button type="button" onclick="document.getElementById('nonPaymentModalBackdrop').remove()" class="px-4 py-2 border rounded-xl text-[#496B50] font-semibold">
                 ${I18n.t('common.cancel')}
               </button>
-              <button type="submit" class="px-5 py-2.5 bg-rose-700 hover:bg-rose-800 text-white rounded-xl font-bold shadow">
+              <button type="submit" class="px-5 py-2.5 bg-[#B93822] text-white rounded-xl font-bold shadow">
                 ${I18n.t('agent.saveNonPayment')}
               </button>
             </div>
@@ -522,55 +586,51 @@ const AgentPortal = {
   // 4. New Loan Request Wizard (3-Steps: Primary Checklist + KYC + In-person Visit)
   renderNewLoanTab(agent) {
     return `
-      <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+      <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-[#B6C9B2]">
         <div class="max-w-3xl mx-auto">
           <div class="mb-6">
-            <span class="px-3 py-1 bg-cyan-100 text-cyan-900 rounded-full font-bold text-xs uppercase">
-              ${I18n.t('agent.newLoanWizardTitle')}
-            </span>
-            <h3 class="text-xl font-black text-slate-900 mt-2">${I18n.t('agent.tabNewLoan')}</h3>
-            <p class="text-xs text-slate-500">${I18n.t('agent.newLoanWizardDesc')}</p>
+            <h3 class="text-xl font-black text-[#202C24]">${I18n.t('agent.tabNewLoan')}</h3>
           </div>
 
           <form onsubmit="AgentPortal.submitNewLoanWizard(event)" class="space-y-6 text-xs">
             
             <!-- Step 1: Client & Checklist -->
-            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
-              <h4 class="text-sm font-bold text-cyan-950 flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-cyan-900 text-white text-xs flex items-center justify-center">1</span>
+            <div class="p-5 bg-[#E8EFE5]/70 rounded-2xl border border-[#B6C9B2] space-y-4">
+              <h4 class="text-sm font-bold text-[#202C24] flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#202C24] text-white text-xs flex items-center justify-center">1</span>
                 ${I18n.t('agent.step1Title')}
               </h4>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.applicantName')} *</label>
-                  <input type="text" id="wizName" required placeholder="e.g. Kasthuri Pandian" class="w-full bg-white border border-slate-300 rounded-xl p-2.5">
+                  <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.applicantName')} *</label>
+                  <input type="text" id="wizName" required class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.applicantMobile')} *</label>
-                  <input type="tel" id="wizMobile" required placeholder="10-digit mobile" value="9842" class="w-full bg-white border border-slate-300 rounded-xl p-2.5">
+                  <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.applicantMobile')} *</label>
+                  <input type="tel" id="wizMobile" required value="9842" class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.aadhaarNumber')} *</label>
-                  <input type="text" id="wizAadhaar" required placeholder="XXXX-XXXX-XXXX" value="7789-2210-4455" class="w-full bg-white border border-slate-300 rounded-xl p-2.5">
+                  <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.aadhaarNumber')} *</label>
+                  <input type="text" id="wizAadhaar" required value="7789-2210-4455" class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.assignedSector')} *</label>
-                  <select id="wizSector" required class="w-full bg-white border border-slate-300 rounded-xl p-2.5">
+                  <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.assignedSector')} *</label>
+                  <select id="wizSector" required class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
                     ${store.state.sectors.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
                   </select>
                 </div>
                 <div class="sm:col-span-2">
-                  <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.applicantAddress')} *</label>
-                  <input type="text" id="wizAddress" required placeholder="Door no, street, landmark" class="w-full bg-white border border-slate-300 rounded-xl p-2.5">
+                  <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.applicantAddress')} *</label>
+                  <input type="text" id="wizAddress" required class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.applicantOccupation')} *</label>
-                  <input type="text" id="wizOccupation" required placeholder="e.g. Dried Fish Processing / Net Work" class="w-full bg-white border border-slate-300 rounded-xl p-2.5">
+                  <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.applicantOccupation')} *</label>
+                  <input type="text" id="wizOccupation" required class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.loanCycle')} *</label>
-                  <select id="wizCycle" required class="w-full bg-white border border-slate-300 rounded-xl p-2.5">
+                  <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.loanCycle')} *</label>
+                  <select id="wizCycle" required class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
                     ${store.state.loanCycles.map(c => `
                       <option value="${c.id}">
                         ${c.name} - ₹${c.principal} (${c.tenureWeeks} wks @ ₹${c.weeklyEmi}/wk)
@@ -580,85 +640,91 @@ const AgentPortal = {
                 </div>
               </div>
 
-              <!-- Primary Checklist Criteria -->
-              <div class="pt-3 border-t border-slate-200">
-                <p class="font-bold text-slate-800 mb-2">Checklist Scoring Criteria:</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                  <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200">
-                    <input type="checkbox" id="chk_residence" checked class="text-cyan-600 rounded">
-                    <span>Resident of Rameswaram for > 3 years</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200">
-                    <input type="checkbox" id="chk_house" checked class="text-cyan-600 rounded">
-                    <span>Stable residence (Own or verified tenant)</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200">
-                    <input type="checkbox" id="chk_income" checked class="text-cyan-600 rounded">
-                    <span>Monthly household income > ₹14,000</span>
-                  </label>
-                  <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200">
-                    <input type="checkbox" id="chk_ref" checked class="text-cyan-600 rounded">
-                    <span>2 Local community references verified</span>
-                  </label>
+              <!-- Customer Loan Verification Questionnaire -->
+              <div class="pt-4 border-t border-[#B6C9B2] space-y-4">
+                <div class="text-center pb-2 border-b border-[#B6C9B2]">
+                  <h5 class="text-sm font-bold text-[#202C24] uppercase tracking-wide">Customer Loan Verification Questionnaire</h5>
+                  <p class="text-[11px] text-[#496B50] mt-0.5">Please provide complete and accurate information.</p>
+                </div>
+
+                <div class="space-y-4">
+                  ${this.QUESTIONNAIRE_SECTIONS.map(sec => `
+                    <div class="bg-white rounded-xl border border-[#B6C9B2] overflow-hidden">
+                      <div class="bg-[#E8EFE5] px-3 py-2 text-xs font-bold text-[#202C24] border-b border-[#B6C9B2]">
+                        ${sec.title}
+                      </div>
+                      <div class="divide-y divide-[#E8EFE5] text-xs">
+                        ${sec.questions.map(q => `
+                          <div class="p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <label for="chk_q_${q.id}" class="flex items-start gap-2 text-[#202C24] cursor-pointer flex-1">
+                              <input type="checkbox" id="chk_q_${q.id}" class="mt-0.5 text-[#496B50] rounded border-[#B6C9B2] shrink-0">
+                              <span>${q.text}</span>
+                            </label>
+                            <input type="text" id="ans_q_${q.id}" class="sm:w-56 bg-[#E8EFE5]/50 border border-[#B6C9B2] rounded-lg px-2.5 py-1 text-[11px] text-[#202C24] placeholder:text-[#496B50]/60 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#496B50]">
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
                 </div>
               </div>
             </div>
 
             <!-- Step 2: Online KYC Verification -->
-            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
-              <h4 class="text-sm font-bold text-cyan-950 flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-cyan-900 text-white text-xs flex items-center justify-center">2</span>
+            <div class="p-5 bg-[#E8EFE5]/70 rounded-2xl border border-[#B6C9B2] space-y-4">
+              <h4 class="text-sm font-bold text-[#202C24] flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#202C24] text-white text-xs flex items-center justify-center">2</span>
                 ${I18n.t('agent.step2Title')}
               </h4>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="p-3 bg-white rounded-xl border border-slate-200">
-                  <span class="font-bold text-slate-800 block">Identity Document:</span>
-                  <span class="text-emerald-700 font-semibold">✓ Aadhaar Card Verified</span>
-                  <p class="text-[10px] text-slate-400 mt-1">Biometric/UID Match online status active</p>
+                <div class="p-3 bg-white rounded-xl border border-[#B6C9B2]">
+                  <span class="font-bold text-[#202C24] block">Identity Document:</span>
+                  <span class="text-[#496B50] font-semibold">✓ Aadhaar Card Verified</span>
+                  <p class="text-[10px] text-[#496B50] mt-1">Biometric/UID Match online status active</p>
                 </div>
-                <div class="p-3 bg-white rounded-xl border border-slate-200">
-                  <span class="font-bold text-slate-800 block">Address Proof:</span>
-                  <span class="text-emerald-700 font-semibold">✓ TN Smart Ration Card Verified</span>
-                  <p class="text-[10px] text-slate-400 mt-1">Pamban/Mandapam Civil Supplies Record</p>
+                <div class="p-3 bg-white rounded-xl border border-[#B6C9B2]">
+                  <span class="font-bold text-[#202C24] block">Address Proof:</span>
+                  <span class="text-[#496B50] font-semibold">✓ TN Smart Ration Card Verified</span>
+                  <p class="text-[10px] text-[#496B50] mt-1">Pamban/Mandapam Civil Supplies Record</p>
                 </div>
               </div>
             </div>
 
             <!-- Step 3: In-Person Field Visit -->
-            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
-              <h4 class="text-sm font-bold text-cyan-950 flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-cyan-900 text-white text-xs flex items-center justify-center">3</span>
+            <div class="p-5 bg-[#E8EFE5]/70 rounded-2xl border border-[#B6C9B2] space-y-4">
+              <h4 class="text-sm font-bold text-[#202C24] flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#202C24] text-white text-xs flex items-center justify-center">3</span>
                 ${I18n.t('agent.step3Title')}
               </h4>
               
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">Field Visit Date *</label>
-                  <input type="date" id="wizVisitDate" required value="${new Date().toISOString().substring(0, 10)}" class="w-full bg-white border border-slate-300 rounded-xl p-2.5">
+                  <label class="block font-bold text-[#202C24] mb-1">Field Visit Date *</label>
+                  <input type="date" id="wizVisitDate" required value="${new Date().toISOString().substring(0, 10)}" class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">Derived Credit Eligibility Score</label>
-                  <input type="text" id="wizScore" readonly value="790 / 900 (Low Risk - Grade A)" class="w-full bg-slate-100 border border-slate-300 rounded-xl p-2.5 font-bold text-emerald-800">
+                  <label class="block font-bold text-[#202C24] mb-1">Derived Credit Eligibility Score</label>
+                  <input type="text" id="wizScore" readonly value="790 / 900 (Low Risk - Grade A)" class="w-full bg-[#E8EFE5] border border-[#B6C9B2] rounded-xl p-2.5 font-bold text-[#496B50]">
                 </div>
                 <div class="sm:col-span-2">
-                  <label class="block font-bold text-slate-700 mb-1">${I18n.t('agent.agentRecommendation')} *</label>
-                  <textarea id="wizNotes" rows="2" required placeholder="Describe physical home visit, livelihood check, family goodwill, and repayment capacity..." class="w-full bg-white border border-slate-300 rounded-xl p-2.5">Conducted physical residence inspection. Household livelihood verified with genuine daily cash flow. Recommended for approval.</textarea>
+                  <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.agentRecommendation')} *</label>
+                  <textarea id="wizNotes" rows="2" required class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">Conducted physical residence inspection. Household livelihood verified with genuine daily cash flow. Recommended for approval.</textarea>
                 </div>
               </div>
 
-              <div class="p-3 bg-cyan-50/70 rounded-xl border border-cyan-200">
+              <div class="p-3 bg-[#E8EFE5] rounded-xl border border-[#B6C9B2]">
                 <label class="flex items-center gap-2">
-                  <input type="checkbox" required checked class="text-cyan-600 rounded">
-                  <span class="text-[11px] text-cyan-950 font-semibold">
-                    I, ${agent.name} (${agent.id}), certify that I personally visited the borrower's home in Rameswaram and verified all details.
+                  <input type="checkbox" required checked class="text-[#496B50] rounded">
+                  <span class="text-[11px] text-[#202C24] font-semibold">
+                    I, ${agent.name}, certify that I personally visited the borrower's home in Rameswaram and verified all details.
                   </span>
                 </label>
               </div>
             </div>
 
             <div class="flex justify-end pt-3">
-              <button type="submit" class="px-6 py-3 bg-cyan-900 hover:bg-cyan-800 text-white rounded-xl font-bold shadow-lg text-xs flex items-center gap-2">
+              <button type="submit" class="px-6 py-3 bg-[#202C24] text-white rounded-xl font-bold shadow-lg text-xs flex items-center gap-2">
                 <span>${I18n.t('agent.submitApplication')}</span>
               </button>
             </div>
@@ -680,6 +746,12 @@ const AgentPortal = {
     const visitDate = document.getElementById('wizVisitDate').value;
     const notes = document.getElementById('wizNotes').value;
 
+    const allQuestions = this.QUESTIONNAIRE_SECTIONS.flatMap(s => s.questions);
+    const verifiedCount = allQuestions.filter(q => document.getElementById(`chk_q_${q.id}`)?.checked).length;
+    const residenceAnswer = document.getElementById('ans_q_1_4')?.value.trim() || 'Verified during field intake';
+    const incomeAnswer = document.getElementById('ans_q_3_3')?.value.trim() || '₹18,000 / month';
+    const guarantorAnswer = document.getElementById('ans_q_5_3')?.value.trim() || 'Guarantor contacts verified';
+
     try {
       const newReq = store.submitLoanRequest({
         clientData: {
@@ -694,13 +766,14 @@ const AgentPortal = {
           residenceYears: 5
         },
         checklist: {
-          residenceStability: "Confirmed (>3 years in locality)",
+          residenceStability: residenceAnswer,
           houseOwnership: "Verified Residential Premises",
           occupationStability: occupation,
-          householdIncome: "₹18,000 / month",
+          householdIncome: incomeAnswer,
           familySupport: "Confirmed by household visit",
-          communityReferences: "2 Local references verified",
+          communityReferences: guarantorAnswer,
           pastCreditRecord: "No default record",
+          questionnaireVerified: `${verifiedCount} / ${allQuestions.length} items verified`,
           creditScore: 790,
           riskRating: "Low Risk (Grade A)"
         },
@@ -730,56 +803,58 @@ const AgentPortal = {
 
   // 5. Active Clients Report (FR-09)
   renderActiveClientsTab(agent) {
-    const clientsData = store.getActiveClientsReport();
+    const activeClients = store.getActiveClientsReport().filter(item => Boolean(item.activeLoan));
 
     return `
-      <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div class="bg-white rounded-[12px] p-5 md:p-6 border border-[#B6C9B2]">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
-            <h3 class="text-lg font-bold text-slate-900">${I18n.t('agent.activeClientsReportTitle')}</h3>
-            <p class="text-xs text-slate-500">${I18n.t('agent.activeClientsReportDesc')}</p>
+            <h3 class="text-base font-semibold text-[#202C24]">${I18n.t('agent.activeClientsReportTitle')}</h3>
           </div>
-          <button onclick="window.print()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300">
-            ${I18n.t('agent.printRoster')}
-          </button>
+          <div class="text-xs text-[#496B50] tabular-nums">
+            <strong class="text-[#202C24] font-semibold">${activeClients.length}</strong> ${I18n.t('common.active').toLowerCase()}
+          </div>
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table class="w-full text-left text-xs tabular-nums">
             <thead>
-              <tr class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
-                <th class="py-3 px-3">${I18n.t('agent.thClient')}</th>
-                <th class="py-3 px-3">${I18n.t('common.sector')}</th>
-                <th class="py-3 px-3">${I18n.t('agent.thOccupation')}</th>
-                <th class="py-3 px-3">${I18n.t('agent.thActiveLoan')}</th>
-                <th class="py-3 px-3">${I18n.t('client.thWeeklyEmi')}</th>
-                <th class="py-3 px-3">${I18n.t('agent.thPaidTenure')}</th>
-                <th class="py-3 px-3">${I18n.t('agent.thOutstanding')}</th>
-                <th class="py-3 px-3">${I18n.t('common.status')}</th>
+              <tr class="bg-[#E8EFE5] text-[#202C24] uppercase text-[11px] tracking-wider">
+                <th scope="col" class="py-2.5 px-3 font-semibold rounded-l-[12px]">${I18n.t('agent.thClient')}</th>
+                <th scope="col" class="py-2.5 px-3 font-semibold">${I18n.t('common.sector')}</th>
+                <th scope="col" class="py-2.5 px-3 font-semibold">${I18n.t('agent.thOccupation')}</th>
+                <th scope="col" class="py-2.5 px-3 font-semibold">${I18n.t('agent.thActiveLoan')}</th>
+                <th scope="col" class="py-2.5 px-3 font-semibold text-right">${I18n.t('client.thWeeklyEmi')}</th>
+                <th scope="col" class="py-2.5 px-3 font-semibold">${I18n.t('agent.thPaidTenure')}</th>
+                <th scope="col" class="py-2.5 px-3 font-semibold text-right">${I18n.t('agent.thOutstanding')}</th>
+                <th scope="col" class="py-2.5 px-3 font-semibold rounded-r-[12px]">${I18n.t('common.status')}</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 font-medium">
-              ${clientsData.map(item => {
+            <tbody class="divide-y divide-[#E8EFE5] font-medium">
+              ${activeClients.map(item => {
                 const c = item.client;
                 const l = item.activeLoan;
                 return `
-                  <tr class="hover:bg-slate-50/80">
-                    <td class="py-3 px-3">
-                      <div class="font-bold text-slate-900">${c.name}</div>
-                      <div class="text-[10px] text-slate-400 font-mono">${c.mobile}</div>
+                  <tr class="hover:bg-[#E8EFE5]/45 transition-colors">
+                    <td class="py-2.5 px-3">
+                      <div class="font-semibold text-[#202C24]">${c.name}</div>
+                      <div class="text-[11px] text-[#496B50]">${c.mobile}</div>
                     </td>
-                    <td class="py-3 px-3 text-slate-600">${item.sectorName}</td>
-                    <td class="py-3 px-3 text-slate-600">${c.occupation}</td>
-                    <td class="py-3 px-3 font-mono ${l ? 'text-cyan-900 font-bold' : 'text-slate-400'}">
-                      ${l ? `${l.id} (${l.cycleName})` : 'No active loan'}
+                    <td class="py-2.5 px-3 text-[#496B50]">${item.sectorName}</td>
+                    <td class="py-2.5 px-3 text-[#496B50]">${c.occupation}</td>
+                    <td class="py-2.5 px-3">
+                      ${l ? `
+                        <div class="font-semibold text-[#202C24]">${l.cycleName.replace(/\s*\([^)]*\)/g, '')}</div>
+                        <div class="text-[11px] text-[#496B50] whitespace-nowrap">${I18n.t('common.principal')}: ₹${Number(l.principal).toLocaleString('en-IN')}</div>
+                      ` : `<span class="text-[#496B50]">No active loan</span>`}
                     </td>
-                    <td class="py-3 px-3 font-mono font-bold">${l ? `₹${l.weeklyEmi}` : '-'}</td>
-                    <td class="py-3 px-3">${l ? `${l.totalPaidWeeks} / ${l.tenureWeeks} wks` : '-'}</td>
-                    <td class="py-3 px-3 font-mono font-bold ${l ? 'text-rose-700' : 'text-slate-400'}">
-                      ${l ? `₹${l.totalOutstanding}` : '₹0'}
+                    <td class="py-2.5 px-3 text-right font-semibold text-[#202C24] whitespace-nowrap">${l ? `₹${Number(l.weeklyEmi).toLocaleString('en-IN')}` : '-'}</td>
+                    <td class="py-2.5 px-3 text-[#496B50] whitespace-nowrap">${l ? `${l.totalPaidWeeks} of ${l.tenureWeeks} wks` : '-'}</td>
+                    <td class="py-2.5 px-3 text-right font-semibold whitespace-nowrap ${l ? 'text-[#202C24]' : 'text-[#496B50]'}">
+                      ${l ? `₹${Number(l.totalOutstanding).toLocaleString('en-IN')}` : '₹0'}
                     </td>
-                    <td class="py-3 px-3">
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${l ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-[8px] text-[11px] font-semibold border ${l ? 'bg-[#E8EFE5] text-[#202C24] border-[#B6C9B2]' : 'bg-white text-[#496B50] border-[#B6C9B2]'}">
                         ${l ? I18n.t('common.active') : I18n.t('common.inactive')}
                       </span>
                     </td>
@@ -798,49 +873,38 @@ const AgentPortal = {
     const recon = store.getDailyCashReconciliation(agent.id);
 
     return `
-      <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 max-w-2xl mx-auto">
-        <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
+      <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-[#B6C9B2] max-w-2xl mx-auto">
+        <div class="flex items-center justify-between pb-4 border-b border-[#B6C9B2] mb-6">
           <div>
-            <h3 class="text-lg font-bold text-slate-900">${I18n.t('agent.cashReconTitle')}</h3>
-            <p class="text-xs text-slate-500">${agent.name} (${agent.id}) | ${I18n.t('agent.cashReconDesc')}</p>
+            <h3 class="text-lg font-bold text-[#202C24]">${I18n.t('agent.cashReconTitle')}</h3>
+            <p class="text-xs text-[#496B50]">${agent.name}</p>
           </div>
-          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 font-bold text-xs rounded-full">
-            Balanced
-          </span>
         </div>
 
         <div class="space-y-6 text-xs">
-          <div class="p-4 bg-slate-900 text-white rounded-2xl flex justify-between items-center">
+          <div class="p-4 bg-[#202C24] text-white rounded-2xl flex justify-between items-center">
             <div>
-              <p class="text-cyan-300 text-xs">${I18n.t('agent.totalCashCollected')}:</p>
-              <p class="text-3xl font-black font-mono mt-0.5 text-amber-400">₹${recon.totalCashAmount.toLocaleString()}</p>
+              <p class="text-[#B6C9B2] text-xs">${I18n.t('agent.totalCashCollected')}:</p>
+              <p class="text-3xl font-black font-mono mt-0.5 text-[#B6C9B2]">₹${recon.totalCashAmount.toLocaleString()}</p>
             </div>
             <div class="text-right">
-              <span class="text-slate-400">${I18n.t('client.thReceipt')}:</span>
+              <span class="text-[#496B50]">${I18n.t('client.thReceipt')}:</span>
               <p class="text-xl font-bold font-mono">${recon.receiptCount} Slips</p>
             </div>
           </div>
 
-          <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200">
-            <h4 class="font-bold text-amber-950 mb-3">${I18n.t('agent.denomSummary')}:</h4>
+          <div class="bg-[#E8EFE5] p-4 rounded-2xl border border-[#B6C9B2]">
+            <h4 class="font-bold text-[#202C24] mb-3">${I18n.t('agent.denomSummary')}:</h4>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               ${Object.entries(recon.denominationSummary).map(([denom, count]) => {
                 const subtotal = (denom === 'coins' ? 1 : Number(denom)) * count;
                 return `
-                  <div class="bg-white p-2.5 rounded-xl border border-amber-200 flex justify-between items-center">
-                    <span class="text-slate-600 font-bold">₹${denom}:</span>
-                    <span class="font-mono font-bold text-slate-900">${count} (${subtotal})</span>
+                  <div class="bg-white p-2.5 rounded-xl border border-[#B6C9B2] flex justify-between items-center">
+                    <span class="text-[#496B50] font-bold">₹${denom}:</span>
+                    <span class="font-mono font-bold text-[#202C24]">${count} (${subtotal})</span>
                   </div>
                 `;
               }).join('')}
-            </div>
-          </div>
-
-          <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 text-emerald-950 flex items-start gap-3">
-            <div class="p-2 bg-emerald-100 text-emerald-800 rounded-xl shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg></div>
-            <div>
-              <p class="font-bold">${I18n.t('agent.adminVerificationBadge')}</p>
-              <p class="text-[11px] mt-0.5">${I18n.t('agent.adminVerificationDesc')}</p>
             </div>
           </div>
         </div>
