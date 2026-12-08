@@ -3,8 +3,9 @@
 const AgentPortal = {
   currentAgentId: 'AGT-01', // Default Senthil Kumar
   activeSection: 'loans', // 'loans' | 'reports'
-  activeTab: 'collections', // 'collections' | 'new_loan' | 'active_clients' | 'cash_recon'
+  activeTab: 'collections', // 'collections' | 'new_loan' | 'active_clients' | 'referral_report' | 'cash_recon'
   selectedSectorId: 'ALL',
+  referralFilters: { status: 'All', centre: 'All' },
 
   QUESTIONNAIRE_SECTIONS: [
     {
@@ -158,6 +159,7 @@ const AgentPortal = {
         ]
       : [
           { id: 'active_clients', label: I18n.t('agent.tabActiveClients') },
+          { id: 'referral_report', label: 'My Referral Report' },
           { id: 'cash_recon', label: I18n.t('agent.tabCashRecon') }
         ];
     const tabsHtml = `
@@ -167,6 +169,11 @@ const AgentPortal = {
             <span>${t.label}</span>
           </button>
         `).join('')}
+        ${this.activeSection === 'loans' ? `
+          <button type="button" onclick="AgentPortal.openAddSectorModal()" class="px-4 py-2 rounded-[8px] text-xs font-semibold bg-[#202C24] text-white flex items-center gap-2">
+            <span>${I18n.t('admin.addSectorBtn')}</span>
+          </button>
+        ` : ''}
       </div>
     `;
 
@@ -177,6 +184,8 @@ const AgentPortal = {
       mainContentHtml = this.renderNewLoanTab(agent);
     } else if (this.activeTab === 'active_clients') {
       mainContentHtml = this.renderActiveClientsTab(agent);
+    } else if (this.activeTab === 'referral_report') {
+      mainContentHtml = this.renderReferralReportTab(agent);
     } else if (this.activeTab === 'cash_recon') {
       mainContentHtml = this.renderCashReconTab(agent);
     }
@@ -411,8 +420,10 @@ const AgentPortal = {
     document.body.appendChild(div.firstElementChild);
 
     // Initial denom preset for ease of testing
-    if (loan.weeklyEmi === 575) {
+    if (loan.weeklyEmi === 875) {
       document.getElementById('denom_500').value = 1;
+      document.getElementById('denom_200').value = 1;
+      document.getElementById('denom_100').value = 1;
       document.getElementById('denom_50').value = 1;
       document.getElementById('denom_20').value = 1;
       document.getElementById('denom_coins').value = 5;
@@ -609,8 +620,11 @@ const AgentPortal = {
                   <input type="tel" id="wizMobile" required value="9842" class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
                 </div>
                 <div>
-                  <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.aadhaarNumber')} *</label>
-                  <input type="text" id="wizAadhaar" required value="7789-2210-4455" class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
+                  <label class="block font-bold text-[#202C24] mb-1">Offline Verification Status *</label>
+                  <select id="wizVerificationStatus" required class="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5">
+                    <option value="Verified (Offline)">Verified (Offline)</option>
+                    <option value="Pending Offline Verification">Pending Offline Verification</option>
+                  </select>
                 </div>
                 <div>
                   <label class="block font-bold text-[#202C24] mb-1">${I18n.t('agent.assignedSector')} *</label>
@@ -667,32 +681,11 @@ const AgentPortal = {
               </div>
             </div>
 
-            <!-- Step 2: Online KYC Verification -->
+            <!-- Step 2: In-Person Field Visit -->
             <div class="p-5 bg-[#E8EFE5]/70 rounded-[12px] border border-[#B6C9B2] space-y-4">
               <h4 class="text-sm font-bold text-[#202C24] flex items-center gap-2">
                 <span class="w-6 h-6 rounded-full bg-[#202C24] text-white text-xs flex items-center justify-center">2</span>
-                ${I18n.t('agent.step2Title')}
-              </h4>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="p-3 bg-white rounded-xl border border-[#B6C9B2]">
-                  <span class="font-bold text-[#202C24] block">Identity Document:</span>
-                  <span class="text-[#496B50] font-semibold">✓ Aadhaar Card Verified</span>
-                  <p class="text-[10px] text-[#496B50] mt-1">Biometric/UID Match online status active</p>
-                </div>
-                <div class="p-3 bg-white rounded-xl border border-[#B6C9B2]">
-                  <span class="font-bold text-[#202C24] block">Address Proof:</span>
-                  <span class="text-[#496B50] font-semibold">✓ TN Smart Ration Card Verified</span>
-                  <p class="text-[10px] text-[#496B50] mt-1">Pamban/Mandapam Civil Supplies Record</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Step 3: In-Person Field Visit -->
-            <div class="p-5 bg-[#E8EFE5]/70 rounded-[12px] border border-[#B6C9B2] space-y-4">
-              <h4 class="text-sm font-bold text-[#202C24] flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-[#202C24] text-white text-xs flex items-center justify-center">3</span>
-                ${I18n.t('agent.step3Title')}
+                ${I18n.t('agent.step3Title').replace(/^Step\s*\d+:\s*/i, '')}
               </h4>
               
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -735,7 +728,7 @@ const AgentPortal = {
     event.preventDefault();
     const name = document.getElementById('wizName').value;
     const mobile = document.getElementById('wizMobile').value;
-    const aadhaar = document.getElementById('wizAadhaar').value;
+    const verificationStatus = document.getElementById('wizVerificationStatus').value;
     const sectorId = document.getElementById('wizSector').value;
     const address = document.getElementById('wizAddress').value;
     const occupation = document.getElementById('wizOccupation').value;
@@ -754,7 +747,6 @@ const AgentPortal = {
         clientData: {
           name,
           mobile,
-          aadhaarNo: aadhaar,
           sectorId,
           address,
           occupation,
@@ -775,9 +767,7 @@ const AgentPortal = {
           riskRating: "Low Risk (Grade A)"
         },
         kyc: {
-          aadhaarNumber: aadhaar,
-          rationCardNumber: "08/G/1129482",
-          documentStatus: "Verified Online with Central Records",
+          documentStatus: verificationStatus,
           verifiedAt: new Date().toISOString()
         },
         visit: {
@@ -793,6 +783,380 @@ const AgentPortal = {
 
       alert(`Loan Application ${newReq.id} for ${name} successfully submitted to Administrator!`);
       this.setTab('collections');
+    } catch (e) {
+      alert("Error: " + e.message);
+    }
+  },
+
+  setReferralFilter(key, value) {
+    this.referralFilters[key] = value;
+    this.render();
+  },
+
+  formatShortDate(dateStr) {
+    if (!dateStr || dateStr === '-') return '-';
+    const d = new Date(dateStr);
+    if (Number.isNaN(d.getTime())) return dateStr;
+    return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  },
+
+  formatMonthLabel(ym) {
+    if (!ym || !ym.includes('-')) return ym || '-';
+    const [y, m] = ym.split('-');
+    const date = new Date(Number(y), Number(m) - 1, 1);
+    return date.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+  },
+
+  renderReferralReportTab(agent) {
+    const rep = store.getAgentReferralReport(agent.id);
+    if (!rep) return '';
+
+    const { assignedCentreNames, kpis, borrowerRows, ageingBuckets, monthlyTrend, isAutoFlagged, flagReasons, fairness, queryLog } = rep;
+    const filters = this.referralFilters;
+
+    const filteredRows = borrowerRows.filter(r => {
+      if (filters.status !== 'All' && r.status !== filters.status) return false;
+      if (filters.centre !== 'All' && r.sectorName !== filters.centre) return false;
+      return true;
+    });
+
+    const uniqueCentres = [...new Set(borrowerRows.map(r => r.sectorName))];
+    const maxBucket = Math.max(1, ...Object.values(ageingBuckets));
+    const bucketEntries = [
+      { label: '0–7d', value: ageingBuckets['0-7'] },
+      { label: '8–30d', value: ageingBuckets['8-30'] },
+      { label: '31–60d', value: ageingBuckets['31-60'] },
+      { label: '60+d', value: ageingBuckets['60+'] }
+    ];
+
+    const linePts = monthlyTrend.length > 0 ? monthlyTrend : [{ month: '2026-12', onTimePct: kpis.onTimePct }];
+    const svgW = 340;
+    const svgH = 144;
+    const padX = 28;
+    const plotTop = 22;
+    const plotBottom = 116;
+    const stepX = linePts.length > 1 ? (svgW - padX * 2) / (linePts.length - 1) : 0;
+    const polyPoints = linePts.map((pt, idx) => {
+      const x = linePts.length > 1 ? padX + idx * stepX : svgW / 2;
+      const y = plotTop + ((100 - pt.onTimePct) / 100) * (plotBottom - plotTop);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+
+    const statusBadge = (status) => {
+      if (status === 'On track') return 'bg-[#E8EFE5] text-[#496B50]';
+      if (status === 'Late') return 'bg-[#E8EFE5] text-[#202C24]';
+      return 'bg-[#FEE2E2] text-[#991B1B]';
+    };
+
+    const queryStatusBadge = (st) => {
+      if (st === 'Resolved') return 'bg-[#E8EFE5] text-[#496B50]';
+      if (st === 'Escalated') return 'bg-[#FEE2E2] text-[#991B1B]';
+      return 'bg-[#E8EFE5] text-[#202C24]';
+    };
+
+    return `
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-semibold text-[#202C24]">Referral Performance &amp; Accountability Report</h3>
+          <button onclick="window.print()" class="px-3.5 py-2 bg-[#202C24] text-white text-xs font-semibold rounded-[8px]">
+            Print Report
+          </button>
+        </div>
+
+        <!-- Unified Header & KPI Strip -->
+        <div class="rounded-[20px] border border-[#B6C9B2] overflow-hidden bg-white">
+          <div class="bg-[#202C24] text-white px-6 py-5 flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h4 class="text-xl font-semibold text-white">${agent.name}</h4>
+                <span class="text-xs text-[#B6C9B2] tabular-nums">${agent.id}</span>
+                ${isAutoFlagged ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#B93822] text-white">Review Flagged</span>` : ''}
+              </div>
+              <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#B6C9B2]">
+                <span>Centres: <strong class="text-white font-medium">${assignedCentreNames.length > 0 ? assignedCentreNames.join(', ') : 'None'}</strong></span>
+                <span>Joined: <strong class="text-white font-medium tabular-nums">${this.formatShortDate(agent.joinedDate)}</strong></span>
+              </div>
+            </div>
+            <div class="text-left sm:text-right text-xs text-[#B6C9B2]">
+              <div>Centre Avg On-Time: <strong class="text-white tabular-nums">${fairness.centreAvgOnTimePct}%</strong></div>
+              ${isAutoFlagged ? `<div class="mt-1 text-[11px] text-[#B6C9B2]">${flagReasons[0]}</div>` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 divide-y sm:divide-y-0 sm:divide-x divide-[#E8EFE5]">
+            <div class="p-4">
+              <div class="text-[10px] font-medium uppercase tracking-[0.04em] text-[#496B50]">Referred</div>
+              <p class="text-xl font-semibold text-[#202C24] tabular-nums mt-1">${kpis.borrowersReferred}</p>
+            </div>
+            <div class="p-4">
+              <div class="text-[10px] font-medium uppercase tracking-[0.04em] text-[#496B50]">Active Loans</div>
+              <p class="text-xl font-semibold text-[#202C24] tabular-nums mt-1">${kpis.activeLoans}</p>
+            </div>
+            <div class="p-4">
+              <div class="text-[10px] font-medium uppercase tracking-[0.04em] text-[#496B50]">Disbursed</div>
+              <p class="text-xl font-semibold text-[#202C24] tabular-nums mt-1">₹${kpis.totalDisbursed.toLocaleString('en-IN')}</p>
+            </div>
+            <div class="p-4">
+              <div class="text-[10px] font-medium uppercase tracking-[0.04em] text-[#496B50]">On-Time EMI</div>
+              <p class="text-xl font-semibold text-[#496B50] tabular-nums mt-1">${kpis.onTimePct}%</p>
+            </div>
+            <div class="p-4">
+              <div class="text-[10px] font-medium uppercase tracking-[0.04em] text-[#496B50]">Overdue</div>
+              <p class="text-xl font-semibold text-[#202C24] tabular-nums mt-1">${kpis.overdueBorrowersCount}</p>
+              <p class="text-[11px] text-[#496B50] tabular-nums">₹${kpis.totalOverdueAmount.toLocaleString('en-IN')}</p>
+            </div>
+            <div class="p-4">
+              <div class="text-[10px] font-medium uppercase tracking-[0.04em] text-[#496B50]">PAR 30 / 60 / 90</div>
+              <p class="text-sm font-semibold text-[#202C24] tabular-nums mt-1.5">${kpis.par.par30Pct}% · ${kpis.par.par60Pct}% · ${kpis.par.par90Pct}%</p>
+            </div>
+            <div class="p-4">
+              <div class="text-[10px] font-medium uppercase tracking-[0.04em] text-[#496B50]">Defaulted</div>
+              <p class="text-xl font-semibold text-[#202C24] tabular-nums mt-1">${kpis.defaultedCount}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-[20px] border border-[#B6C9B2] p-5">
+            <h4 class="text-sm font-semibold text-[#202C24] mb-4">Overdue Ageing</h4>
+            <div class="space-y-3">
+              ${bucketEntries.map(b => {
+                const pct = Math.round((b.value / maxBucket) * 100);
+                return `
+                  <div class="grid grid-cols-12 items-center gap-3 text-xs">
+                    <span class="col-span-2 text-[#496B50] tabular-nums font-medium">${b.label}</span>
+                    <div class="col-span-7 h-2 bg-[#E8EFE5] rounded-full overflow-hidden">
+                      <div class="h-full bg-[#496B50] rounded-full" style="width: ${b.value > 0 ? Math.max(4, pct) : 0}%"></div>
+                    </div>
+                    <span class="col-span-3 text-right tabular-nums font-semibold text-[#202C24]">₹${b.value.toLocaleString('en-IN')}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-[20px] border border-[#B6C9B2] p-5">
+            <h4 class="text-sm font-semibold text-[#202C24] mb-2">Monthly On-Time Repayments</h4>
+            <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-36">
+              <line x1="${padX}" y1="${plotTop}" x2="${svgW - padX}" y2="${plotTop}" stroke="#E8EFE5" stroke-width="1" />
+              <line x1="${padX}" y1="${(plotTop + plotBottom) / 2}" x2="${svgW - padX}" y2="${(plotTop + plotBottom) / 2}" stroke="#E8EFE5" stroke-width="1" />
+              <line x1="${padX}" y1="${plotBottom}" x2="${svgW - padX}" y2="${plotBottom}" stroke="#E8EFE5" stroke-width="1" />
+              ${linePts.length > 1 ? `<polyline fill="none" stroke="#496B50" stroke-width="2" points="${polyPoints}" />` : ''}
+              ${linePts.map((pt, idx) => {
+                const x = linePts.length > 1 ? padX + idx * stepX : svgW / 2;
+                const y = plotTop + ((100 - pt.onTimePct) / 100) * (plotBottom - plotTop);
+                return `
+                  <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#202C24" />
+                  <text x="${x.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" font-size="10" fill="#496B50">${this.formatMonthLabel(pt.month).split(' ')[0]}</text>
+                  <text x="${x.toFixed(1)}" y="${Math.max(12, y - 8).toFixed(1)}" text-anchor="middle" font-size="10" fill="#202C24" font-weight="600">${pt.onTimePct}%</text>
+                `;
+              }).join('')}
+            </svg>
+          </div>
+        </div>
+
+        <!-- Referred Borrowers Table -->
+        <div class="bg-white rounded-[20px] border border-[#B6C9B2] overflow-hidden">
+          <div class="px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
+            <h4 class="text-sm font-semibold text-[#202C24]">Referred Borrowers (${filteredRows.length})</h4>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <select onchange="AgentPortal.setReferralFilter('status', this.value)" class="bg-white border border-[#B6C9B2] rounded-[8px] px-2.5 py-1.5 text-[#202C24]">
+                ${['All', 'On track', 'Late'].map(st => `<option value="${st}" ${filters.status === st ? 'selected' : ''}>Status: ${st}</option>`).join('')}
+              </select>
+              <select onchange="AgentPortal.setReferralFilter('centre', this.value)" class="bg-white border border-[#B6C9B2] rounded-[8px] px-2.5 py-1.5 text-[#202C24]">
+                <option value="All" ${filters.centre === 'All' ? 'selected' : ''}>Centre: All</option>
+                ${uniqueCentres.map(c => `<option value="${c}" ${filters.centre === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="bg-[#E8EFE5]/70 text-[#496B50] uppercase text-[10px] tracking-wider border-b border-[#E8EFE5]">
+                  <th class="py-3 pl-6 pr-3 text-left">Borrower</th>
+                  <th class="py-3 px-3 text-left">Loan ID</th>
+                  <th class="py-3 px-3 text-right">EMI</th>
+                  <th class="py-3 px-3 text-right">EMIs Paid</th>
+                  <th class="py-3 px-3 text-right">Days Overdue</th>
+                  <th class="py-3 px-3 text-right">Overdue</th>
+                  <th class="py-3 px-3 text-left">Status</th>
+                  <th class="py-3 pl-3 pr-6 text-left">Last Follow-Up</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E8EFE5]">
+                ${filteredRows.length === 0 ? `
+                  <tr><td colspan="8" class="py-8 text-center text-[#496B50]">No referred borrowers match the selected filters.</td></tr>
+                ` : filteredRows.map(r => `
+                  <tr>
+                    <td class="py-3.5 pl-6 pr-3 whitespace-nowrap">
+                      <div class="font-semibold text-[#202C24]">${r.borrowerName}</div>
+                      <div class="text-[11px] text-[#496B50]">${r.sectorName}</div>
+                    </td>
+                    <td class="py-3.5 px-3 whitespace-nowrap tabular-nums font-medium text-[#202C24]">${r.loanId}</td>
+                    <td class="py-3.5 px-3 text-right whitespace-nowrap tabular-nums text-[#202C24]">${r.weeklyEmi > 0 ? `₹${r.weeklyEmi.toLocaleString('en-IN')}` : '—'}</td>
+                    <td class="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-medium text-[#202C24]">${r.totalWeeks > 0 ? `${r.paidWeeks} / ${r.totalWeeks}` : '—'}</td>
+                    <td class="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-semibold ${r.daysOverdue > 0 ? 'text-[#B93822]' : 'text-[#202C24]'}">${r.daysOverdue}</td>
+                    <td class="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-semibold ${r.overdueAmount > 0 ? 'text-[#B93822]' : 'text-[#202C24]'}">₹${r.overdueAmount.toLocaleString('en-IN')}</td>
+                    <td class="py-3.5 px-3 whitespace-nowrap">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${statusBadge(r.status)}">${r.status}</span>
+                    </td>
+                    <td class="py-3.5 pl-3 pr-6 max-w-xs">
+                      <div class="tabular-nums font-medium text-[#202C24]">${this.formatShortDate(r.lastFollowUpDate)}</div>
+                      <div class="text-[11px] text-[#496B50] truncate">${r.lastFollowUpNote}</div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Agent Query Log -->
+        <div class="bg-white rounded-[20px] border border-[#B6C9B2] overflow-hidden">
+          <div class="px-6 py-4 border-b border-[#E8EFE5]">
+            <h4 class="text-sm font-semibold text-[#202C24]">Agent Query Log</h4>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="bg-[#E8EFE5]/70 text-[#496B50] uppercase text-[10px] tracking-wider border-b border-[#E8EFE5]">
+                  <th class="py-3 pl-6 pr-3 text-left">Date</th>
+                  <th class="py-3 px-3 text-left">Borrower</th>
+                  <th class="py-3 px-3 text-left">Issue</th>
+                  <th class="py-3 px-3 text-left">My Response</th>
+                  <th class="py-3 px-3 text-left">Admin Remark</th>
+                  <th class="py-3 px-3 text-left">Status</th>
+                  <th class="py-3 pl-3 pr-6 text-right"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E8EFE5]">
+                ${queryLog.length === 0 ? `
+                  <tr><td colspan="7" class="py-8 text-center text-[#496B50]">No queries raised against your account.</td></tr>
+                ` : queryLog.map(q => `
+                  <tr>
+                    <td class="py-3.5 pl-6 pr-3 whitespace-nowrap tabular-nums text-[#202C24]">
+                      <div>${this.formatShortDate(q.date)}</div>
+                      <div class="text-[10px] text-[#496B50]">Due: ${this.formatShortDate(q.deadlineDate)}</div>
+                    </td>
+                    <td class="py-3.5 px-3 whitespace-nowrap">
+                      <div class="font-semibold text-[#202C24]">${q.borrowerName}</div>
+                      <div class="text-[11px] text-[#496B50] tabular-nums">${q.loanId}</div>
+                    </td>
+                    <td class="py-3.5 px-3 text-[#202C24] max-w-xs">${q.issue}</td>
+                    <td class="py-3.5 px-3 text-[#496B50] max-w-xs">${q.agentResponse ? `${q.agentResponse}${q.actionPlan ? ` · ${q.actionPlan}` : ''}` : 'Awaiting response'}</td>
+                    <td class="py-3.5 px-3 text-[#496B50] max-w-xs">${q.adminRemark || '-'}</td>
+                    <td class="py-3.5 px-3 whitespace-nowrap">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${queryStatusBadge(q.status)}">${q.status}</span>
+                    </td>
+                    <td class="py-3.5 pl-3 pr-6 text-right whitespace-nowrap">
+                      ${q.status === 'Open' ? `
+                        <button onclick="AgentPortal.openRespondQueryModal('${q.id}')" class="px-2.5 py-1 bg-[#202C24] text-white rounded-[8px] text-[11px] font-medium">
+                          Respond
+                        </button>
+                      ` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  openRespondQueryModal(queryId) {
+    const q = (store.state.agentQueryLog || []).find(item => item.id === queryId);
+    if (!q) return;
+    const html = `
+      <div id="agentRespondModal" class="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-6 space-y-4 text-xs">
+          <div class="flex justify-between items-center pb-3 border-b border-[#E8EFE5]">
+            <h3 class="text-sm font-semibold text-[#202C24]">Respond to Query · ${q.borrowerName}</h3>
+            <button onclick="document.getElementById('agentRespondModal').remove()" class="text-[#496B50]">✕</button>
+          </div>
+          <form onsubmit="AgentPortal.submitRespondQuery(event, '${queryId}')" class="space-y-3">
+            <div>
+              <label class="block font-medium text-[#202C24] mb-1">Written Response *</label>
+              <textarea id="agRespText" required rows="3" class="w-full bg-white border border-[#B6C9B2] rounded-[8px] p-2" placeholder="Explain reason and follow-up details...">${q.agentResponse || ''}</textarea>
+            </div>
+            <div>
+              <label class="block font-medium text-[#202C24] mb-1">Action Plan *</label>
+              <input id="agRespPlan" type="text" required value="${q.actionPlan || ''}" class="w-full bg-white border border-[#B6C9B2] rounded-[8px] p-2" placeholder="e.g. Home visit & promise-to-pay date" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="document.getElementById('agentRespondModal').remove()" class="px-3.5 py-2 border border-[#B6C9B2] rounded-[8px] font-medium">Cancel</button>
+              <button type="submit" class="px-4 py-2 bg-[#496B50] text-white rounded-[8px] font-semibold">Submit Response</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', html);
+  },
+
+  submitRespondQuery(event, queryId) {
+    event.preventDefault();
+    store.updateAgentQuery({
+      queryId,
+      agentResponse: document.getElementById('agRespText').value,
+      actionPlan: document.getElementById('agRespPlan').value
+    });
+    document.getElementById('agentRespondModal').remove();
+    this.render();
+  },
+
+  openAddSectorModal() {
+    const modalHtml = `
+      <div id="addSectorModalBackdrop" class="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-6 space-y-4 text-xs">
+          <div class="flex justify-between items-center pb-3 border-b border-[#B6C9B2]">
+            <h3 class="text-base font-bold text-[#202C24]">${I18n.t('admin.addSectorBtn')}</h3>
+            <button onclick="document.getElementById('addSectorModalBackdrop').remove()" class="text-[#496B50]">✕</button>
+          </div>
+
+          <form onsubmit="AgentPortal.submitNewSector(event)" class="space-y-3">
+            <div>
+              <label class="block font-bold text-[#202C24] mb-1">Centre Name *</label>
+              <input type="text" id="newSecName" required placeholder="e.g. Olaikuda Beach Village" class="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-xs">
+            </div>
+            <div>
+              <label class="block font-bold text-[#202C24] mb-1">Locality Description</label>
+              <input type="text" id="newSecLocality" placeholder="e.g. North East Coastline" class="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-xs">
+            </div>
+            <div>
+              <label class="block font-bold text-[#202C24] mb-1">Default Field Agent</label>
+              <select id="newSecAgent" class="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-xs">
+                ${store.state.agents.filter(a => a.status === 'Active').map(a => `<option value="${a.id}" ${a.id === this.currentAgentId ? 'selected' : ''}>${a.name} (${a.id})</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="pt-3 flex justify-end gap-2">
+              <button type="button" onclick="document.getElementById('addSectorModalBackdrop').remove()" class="px-4 py-2 border border-[#B6C9B2] rounded-xl text-[#496B50]">${I18n.t('common.cancel')}</button>
+              <button type="submit" class="px-5 py-2 bg-[#202C24] text-white rounded-xl font-bold">${I18n.t('common.save')}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+    const div = document.createElement('div');
+    div.innerHTML = modalHtml;
+    document.body.appendChild(div.firstElementChild);
+  },
+
+  submitNewSector(event) {
+    event.preventDefault();
+    const name = document.getElementById('newSecName').value;
+    const locality = document.getElementById('newSecLocality').value;
+    const defaultAgentId = document.getElementById('newSecAgent').value;
+
+    try {
+      store.addSector({ name, locality, defaultAgentId });
+      document.getElementById('addSectorModalBackdrop').remove();
+      this.render();
+      alert(`Centre "${name}" added successfully!`);
     } catch (e) {
       alert("Error: " + e.message);
     }

@@ -2,7 +2,7 @@
 
 class StateManager {
   constructor() {
-    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V2';
+    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V3';
     this.state = this.loadState();
     this.subscribers = [];
     this.initSchedulesIfNeeded();
@@ -21,6 +21,18 @@ class StateManager {
         }
         if (parsed && Array.isArray(parsed.loanRequests)) {
           parsed.loanRequests.forEach(r => { if (r.sectorName === 'Pamban Fishing Village') r.sectorName = 'Pamban'; });
+        }
+        if (!Array.isArray(parsed.followUpLogs)) parsed.followUpLogs = JSON.parse(JSON.stringify(INITIAL_DATA.followUpLogs || []));
+        if (!Array.isArray(parsed.reassignmentHistory)) parsed.reassignmentHistory = JSON.parse(JSON.stringify(INITIAL_DATA.reassignmentHistory || []));
+        if (!Array.isArray(parsed.agentQueryLog)) parsed.agentQueryLog = JSON.parse(JSON.stringify(INITIAL_DATA.agentQueryLog || []));
+        if (Array.isArray(parsed.clients)) {
+          parsed.clients.forEach(c => {
+            if (!c.referredByAgentId) {
+              const initClient = (INITIAL_DATA.clients || []).find(ic => ic.id === c.id);
+              const loan = (parsed.loans || []).find(l => l.clientId === c.id);
+              c.referredByAgentId = initClient?.referredByAgentId || loan?.agentId || 'AGT-01';
+            }
+          });
         }
         return parsed;
       }
@@ -116,7 +128,7 @@ class StateManager {
   }
 
   recalculateLoan(loan) {
-    if (!loan.schedule) return;
+    if (!loan.schedule || loan.schedule.length === 0) return;
     
     let paidPrincipal = 0;
     let paidInterest = 0;
@@ -606,9 +618,289 @@ class StateManager {
     };
   }
 
-  // Monthly Financial Collection Report
-  getMonthlyFinancialReport() {
-    return this.getWeeklyFinancialReport(); // Expanded by month view
+  // Monthly & Overall Company Financial Report (Active + Closed Accounts)
+  getMonthlyFinancialReport(selectedMonth = null) {
+    return this.getCompanyFinancialReport(selectedMonth);
+  }
+
+  getCompanyFinancialReport(selectedMonth = null) {
+    const getLoanPaidMetrics = (loan) => {
+      if (loan.schedule && loan.schedule.length > 0) {
+        let p = 0;
+        let i = 0;
+        let paidWeeks = 0;
+        loan.schedule.forEach(inst => {
+          if (inst.status === 'Paid') {
+            p += Number(inst.principal || 0);
+            i += Number(inst.interest || 0);
+            paidWeeks++;
+          }
+        });
+        return {
+          principalCollected: p,
+          interestCollected: i,
+          totalCollected: p + i,
+          paidWeeks
+        };
+      }
+      const p = Number(loan.paidPrincipal || (loan.status === 'Closed' ? loan.principal : 0) || 0);
+      const i = Number(loan.paidInterest || (loan.status === 'Closed' ? loan.interest : 0) || 0);
+      return {
+        principalCollected: p,
+        interestCollected: i,
+        totalCollected: Number(loan.totalPaidAmount || (p + i)),
+        paidWeeks: Number(loan.totalPaidWeeks || (loan.status === 'Closed' ? loan.tenureWeeks : 0) || 0)
+      };
+    };
+
+    // 1. Overall Company Cycle-Wise Breakdown (Active + Closed)
+    const cyclesData = this.state.loanCycles.map(cycle => {
+      let principalCollected = 0;
+      let interestCollected = 0;
+      let totalEmiCollected = 0;
+      let activeCount = 0;
+      let closedCount = 0;
+      let totalDisbursed = 0;
+      let outstandingPrincipal = 0;
+      let outstandingInterest = 0;
+
+      this.state.loans.forEach(loan => {
+        if (loan.cycleId === cycle.id) {
+          if (loan.status === 'Active') activeCount++;
+          else if (loan.status === 'Closed') closedCount++;
+
+          totalDisbursed += Number(loan.principal || 0);
+          outstandingPrincipal += Number(loan.outstandingPrincipal || 0);
+          outstandingInterest += Number(loan.outstandingInterest || 0);
+
+          const paid = getLoanPaidMetrics(loan);
+          principalCollected += paid.principalCollected;
+          interestCollected += paid.interestCollected;
+          totalEmiCollected += paid.totalCollected;
+        }
+      });
+
+      return {
+        cycleId: cycle.id,
+        cycleName: cycle.name,
+        principalAmount: cycle.principal,
+        activeClients: activeCount,
+        closedClients: closedCount,
+        totalAccounts: activeCount + closedCount,
+        totalDisbursed,
+        principalCollected,
+        interestCollected,
+        totalEmiCollected,
+        outstandingPrincipal,
+        outstandingInterest,
+        totalOutstanding: outstandingPrincipal + outstandingInterest
+      };
+    });
+
+    const overall = {
+      activeLoansCount: this.state.loans.filter(l => l.status === 'Active').length,
+      closedLoansCount: this.state.loans.filter(l => l.status === 'Closed').length,
+      totalLoansCount: this.state.loans.length,
+      totalDisbursed: cyclesData.reduce((acc, c) => acc + c.totalDisbursed, 0),
+      totalPrincipal: cyclesData.reduce((acc, c) => acc + c.principalCollected, 0),
+      totalInterest: cyclesData.reduce((acc, c) => acc + c.interestCollected, 0),
+      totalCollected: cyclesData.reduce((acc, c) => acc + c.totalEmiCollected, 0),
+      totalOutstandingPrincipal: cyclesData.reduce((acc, c) => acc + c.outstandingPrincipal, 0),
+      totalOutstandingInterest: cyclesData.reduce((acc, c) => acc + c.outstandingInterest, 0),
+      grandTotalOutstanding: 0
+    };
+    overall.grandTotalOutstanding = overall.totalOutstandingPrincipal + overall.totalOutstandingInterest;
+
+    // 2. Closed Accounts Register (with client & centre metadata)
+    const closedAccounts = this.state.loans
+      .filter(l => l.status === 'Closed')
+      .map(loan => {
+        const client = this.state.clients.find(c => c.id === loan.clientId);
+        const sector = this.state.sectors.find(s => s.id === loan.sectorId);
+        const paid = getLoanPaidMetrics(loan);
+        return {
+          loanId: loan.id,
+          clientId: loan.clientId,
+          clientName: loan.clientName,
+          mobile: client ? client.mobile : '-',
+          sectorName: sector ? sector.name : 'Unassigned',
+          agentName: loan.agentName || '-',
+          cycleName: loan.cycleName,
+          principal: Number(loan.principal || 0),
+          interest: Number(loan.interest || 0),
+          paidPrincipal: paid.principalCollected,
+          paidInterest: paid.interestCollected,
+          totalPaidAmount: paid.totalCollected,
+          paidWeeks: paid.paidWeeks,
+          tenureWeeks: Number(loan.tenureWeeks || paid.paidWeeks || 0),
+          disbursedDate: loan.disbursedDate || '-',
+          closureDate: loan.closureDate || '-',
+          closureCertificateNo: loan.closureCertificateNo || '-',
+          settlementRemarks: loan.settlementRemarks || 'Loan settled in full.'
+        };
+      });
+
+    // 3. Monthly Breakdown (Active EMI schedules + Closed settlements + Disbursements)
+    const monthMap = {};
+    const ensureMonth = (ym) => {
+      if (!ym || ym.length < 7) return null;
+      const key = ym.slice(0, 7);
+      if (!monthMap[key]) {
+        monthMap[key] = {
+          month: key,
+          activePrincipal: 0,
+          activeInterest: 0,
+          closedPrincipal: 0,
+          closedInterest: 0,
+          totalPrincipal: 0,
+          totalInterest: 0,
+          totalCollected: 0,
+          installmentsCount: 0,
+          disbursedCount: 0,
+          disbursedAmount: 0,
+          closedCount: 0
+        };
+      }
+      return monthMap[key];
+    };
+
+    this.state.loans.forEach(loan => {
+      if (loan.disbursedDate) {
+        const dm = ensureMonth(loan.disbursedDate);
+        if (dm) {
+          dm.disbursedCount++;
+          dm.disbursedAmount += Number(loan.principal || 0);
+        }
+      }
+
+      if (loan.schedule && loan.schedule.length > 0) {
+        loan.schedule.forEach(inst => {
+          if (inst.status === 'Paid' && inst.paidDate) {
+            const m = ensureMonth(inst.paidDate);
+            if (m) {
+              const p = Number(inst.principal || 0);
+              const i = Number(inst.interest || 0);
+              if (loan.status === 'Closed') {
+                m.closedPrincipal += p;
+                m.closedInterest += i;
+              } else {
+                m.activePrincipal += p;
+                m.activeInterest += i;
+              }
+              m.totalPrincipal += p;
+              m.totalInterest += i;
+              m.totalCollected += p + i;
+              m.installmentsCount++;
+            }
+          }
+        });
+      } else if (loan.status === 'Closed') {
+        const cm = ensureMonth(loan.closureDate || loan.disbursedDate);
+        if (cm) {
+          const paid = getLoanPaidMetrics(loan);
+          cm.closedPrincipal += paid.principalCollected;
+          cm.closedInterest += paid.interestCollected;
+          cm.totalPrincipal += paid.principalCollected;
+          cm.totalInterest += paid.interestCollected;
+          cm.totalCollected += paid.totalCollected;
+          cm.installmentsCount += paid.paidWeeks;
+        }
+      }
+
+      if (loan.status === 'Closed' && loan.closureDate) {
+        const cm = ensureMonth(loan.closureDate);
+        if (cm) cm.closedCount++;
+      }
+    });
+
+    const monthlyHistory = Object.values(monthMap).sort((a, b) => b.month.localeCompare(a.month));
+    const availableMonths = monthlyHistory.map(m => m.month);
+    const activeMonthKey = (selectedMonth && monthMap[selectedMonth]) ? selectedMonth : (availableMonths[0] || new Date().toISOString().slice(0, 7));
+    const currentMonth = monthMap[activeMonthKey] || {
+      month: activeMonthKey,
+      activePrincipal: 0,
+      activeInterest: 0,
+      closedPrincipal: 0,
+      closedInterest: 0,
+      totalPrincipal: 0,
+      totalInterest: 0,
+      totalCollected: 0,
+      installmentsCount: 0,
+      disbursedCount: 0,
+      disbursedAmount: 0,
+      closedCount: 0
+    };
+
+    const currentMonthCycles = this.state.loanCycles.map(cycle => {
+      let activeBorrowers = 0;
+      let closedAccountsCount = 0;
+      let disbursedCount = 0;
+      let disbursedAmount = 0;
+      let principalCollected = 0;
+      let interestCollected = 0;
+      let installmentsCount = 0;
+
+      this.state.loans.forEach(loan => {
+        if (loan.cycleId !== cycle.id) return;
+
+        let hadMonthActivity = false;
+        if (loan.disbursedDate && loan.disbursedDate.slice(0, 7) === activeMonthKey) {
+          disbursedCount++;
+          disbursedAmount += Number(loan.principal || 0);
+          hadMonthActivity = true;
+        }
+
+        if (loan.schedule && loan.schedule.length > 0) {
+          loan.schedule.forEach(inst => {
+            if (inst.status === 'Paid' && inst.paidDate && inst.paidDate.slice(0, 7) === activeMonthKey) {
+              principalCollected += Number(inst.principal || 0);
+              interestCollected += Number(inst.interest || 0);
+              installmentsCount++;
+              hadMonthActivity = true;
+            }
+          });
+        } else if (loan.status === 'Closed') {
+          const refDate = loan.closureDate || loan.disbursedDate;
+          if (refDate && refDate.slice(0, 7) === activeMonthKey) {
+            const paid = getLoanPaidMetrics(loan);
+            principalCollected += paid.principalCollected;
+            interestCollected += paid.interestCollected;
+            installmentsCount += paid.paidWeeks;
+            hadMonthActivity = true;
+          }
+        }
+
+        if (loan.status === 'Closed' && loan.closureDate && loan.closureDate.slice(0, 7) === activeMonthKey) {
+          closedAccountsCount++;
+        } else if (loan.status === 'Active' && hadMonthActivity) {
+          activeBorrowers++;
+        }
+      });
+
+      return {
+        cycleId: cycle.id,
+        cycleName: cycle.name,
+        activeBorrowers,
+        closedAccounts: closedAccountsCount,
+        disbursedCount,
+        disbursedAmount,
+        principalCollected,
+        interestCollected,
+        totalCollected: principalCollected + interestCollected,
+        installmentsCount
+      };
+    });
+
+    return {
+      cyclesData,
+      summary: overall,
+      closedAccounts,
+      monthlyHistory,
+      availableMonths,
+      selectedMonth: activeMonthKey,
+      currentMonth,
+      currentMonthCycles
+    };
   }
 
   // Active Clients Report
@@ -676,6 +968,308 @@ class StateManager {
     if (this.state.auditLog.length > 150) {
       this.state.auditLog.pop();
     }
+  }
+
+  // Agent Referral Performance & Accountability Report
+  getAgentReferralReport(agentId) {
+    const agent = this.state.agents.find(a => a.id === agentId);
+    if (!agent) return null;
+
+    const refDateStr = '2026-12-08';
+    const refDate = new Date(refDateStr);
+    const msPerDay = 86400000;
+
+    const sectorMap = {};
+    (this.state.sectors || []).forEach(s => { sectorMap[s.id] = s.name; });
+
+    const assignedCentreNames = (agent.assignedSectors || []).map(id => sectorMap[id] || id);
+
+    // Permanent borrower-to-agent referral link
+    const referredClients = (this.state.clients || []).filter(c => {
+      if (c.referredByAgentId) return c.referredByAgentId === agentId;
+      const linkedLoan = (this.state.loans || []).find(l => l.clientId === c.id);
+      return linkedLoan ? linkedLoan.agentId === agentId : false;
+    });
+
+    const followUps = this.state.followUpLogs || [];
+    const borrowerRows = [];
+
+    let totalDisbursed = 0;
+    let activeLoansCount = 0;
+    let totalEmisDueOrPaid = 0;
+    let totalEmisOnTime = 0;
+    let overdueBorrowersCount = 0;
+    let totalOverdueAmount = 0;
+    let defaultedCount = 0;
+    let par30Amount = 0;
+    let par60Amount = 0;
+    let par90Amount = 0;
+
+    const ageingBuckets = { '0-7': 0, '8-30': 0, '31-60': 0, '60+': 0 };
+    const monthOnTimeMap = {};
+
+    referredClients.forEach(client => {
+      const clientLoans = (this.state.loans || []).filter(l => l.clientId === client.id);
+      const primaryLoan = clientLoans.find(l => l.status === 'Active') || clientLoans[0] || null;
+      const centreName = sectorMap[client.sectorId] || 'Unassigned';
+
+      if (!primaryLoan) {
+        borrowerRows.push({
+          clientId: client.id,
+          borrowerName: client.name,
+          mobile: client.mobile,
+          sectorId: client.sectorId,
+          sectorName: centreName,
+          loanId: client.pendingRequestId || 'Pending',
+          disbursedDate: '-',
+          weeklyEmi: 0,
+          paidWeeks: 0,
+          totalWeeks: 0,
+          daysOverdue: 0,
+          overdueAmount: 0,
+          outstandingPrincipal: 0,
+          status: 'On track',
+          reasonCode: 'None',
+          lastFollowUpDate: '-',
+          lastFollowUpNote: 'Pending approval'
+        });
+        return;
+      }
+
+      totalDisbursed += Number(primaryLoan.principal || 0);
+      if (primaryLoan.status === 'Active') activeLoansCount++;
+
+      let paidWeeks = Number(primaryLoan.totalPaidWeeks || 0);
+      const totalWeeks = Number(primaryLoan.tenureWeeks || paidWeeks || 0);
+      let daysOverdue = 0;
+      let overdueAmount = 0;
+
+      if (primaryLoan.schedule && primaryLoan.schedule.length > 0) {
+        paidWeeks = 0;
+        primaryLoan.schedule.forEach(inst => {
+          const due = new Date(inst.dueDate);
+          const ym = inst.dueDate ? inst.dueDate.slice(0, 7) : null;
+
+          if (inst.status === 'Paid') {
+            paidWeeks++;
+            totalEmisDueOrPaid++;
+            const paidDt = inst.paidDate ? new Date(inst.paidDate) : due;
+            const isOnTime = paidDt <= due;
+            if (isOnTime) totalEmisOnTime++;
+            if (ym) {
+              if (!monthOnTimeMap[ym]) monthOnTimeMap[ym] = { month: ym, total: 0, onTime: 0 };
+              monthOnTimeMap[ym].total++;
+              if (isOnTime) monthOnTimeMap[ym].onTime++;
+            }
+          } else if (inst.dueDate && due < refDate) {
+            const diffDays = Math.floor((refDate - due) / msPerDay);
+            if (diffDays > daysOverdue) daysOverdue = diffDays;
+            overdueAmount += Number(inst.emi || 0);
+            totalEmisDueOrPaid++;
+            if (ym) {
+              if (!monthOnTimeMap[ym]) monthOnTimeMap[ym] = { month: ym, total: 0, onTime: 0 };
+              monthOnTimeMap[ym].total++;
+            }
+          }
+        });
+      } else if (primaryLoan.status === 'Closed') {
+        totalEmisDueOrPaid += paidWeeks;
+        totalEmisOnTime += paidWeeks;
+        const cm = (primaryLoan.closureDate || primaryLoan.disbursedDate || '').slice(0, 7);
+        if (cm) {
+          if (!monthOnTimeMap[cm]) monthOnTimeMap[cm] = { month: cm, total: 0, onTime: 0 };
+          monthOnTimeMap[cm].total += paidWeeks;
+          monthOnTimeMap[cm].onTime += paidWeeks;
+        }
+      }
+
+      let status = 'On track';
+      if (primaryLoan.isDefaulted || daysOverdue > 90) {
+        status = 'NPA / Default';
+        defaultedCount++;
+      } else if (daysOverdue > 30) {
+        status = 'Serious';
+      } else if (daysOverdue >= 8) {
+        status = 'Overdue';
+      } else if (daysOverdue >= 1) {
+        status = 'Late';
+      }
+
+      if (daysOverdue > 0) {
+        overdueBorrowersCount++;
+        totalOverdueAmount += overdueAmount;
+        if (daysOverdue <= 7) ageingBuckets['0-7'] += overdueAmount;
+        else if (daysOverdue <= 30) ageingBuckets['8-30'] += overdueAmount;
+        else if (daysOverdue <= 60) ageingBuckets['31-60'] += overdueAmount;
+        else ageingBuckets['60+'] += overdueAmount;
+
+        const outP = Number(primaryLoan.outstandingPrincipal || 0);
+        if (daysOverdue >= 30) par30Amount += outP;
+        if (daysOverdue >= 60) par60Amount += outP;
+        if (daysOverdue >= 90) par90Amount += outP;
+      }
+
+      const clientFollowUps = followUps
+        .filter(f => f.clientId === client.id || f.loanId === primaryLoan.id)
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const latestFu = clientFollowUps[0];
+
+      borrowerRows.push({
+        clientId: client.id,
+        borrowerName: client.name,
+        mobile: client.mobile,
+        sectorId: client.sectorId,
+        sectorName: centreName,
+        loanId: primaryLoan.id,
+        loanStatus: primaryLoan.status,
+        disbursedDate: primaryLoan.disbursedDate || '-',
+        weeklyEmi: Number(primaryLoan.weeklyEmi || 0),
+        paidWeeks,
+        totalWeeks,
+        daysOverdue,
+        overdueAmount,
+        outstandingPrincipal: Number(primaryLoan.outstandingPrincipal || 0),
+        status,
+        reasonCode: latestFu?.reasonCode || 'None',
+        lastFollowUpDate: latestFu ? latestFu.date : '-',
+        lastFollowUpNote: latestFu ? `${latestFu.type}: ${latestFu.outcome}` : '-'
+      });
+    });
+
+    const onTimePct = totalEmisDueOrPaid > 0 ? Math.round((totalEmisOnTime / totalEmisDueOrPaid) * 100) : 100;
+    const overduePct = referredClients.length > 0 ? (overdueBorrowersCount / referredClients.length) * 100 : 0;
+    const totalActiveOutstandingPrincipal = borrowerRows.reduce((s, r) => s + r.outstandingPrincipal, 0);
+
+    const par = {
+      par30Pct: totalActiveOutstandingPrincipal > 0 ? Math.round((par30Amount / totalActiveOutstandingPrincipal) * 100) : 0,
+      par60Pct: totalActiveOutstandingPrincipal > 0 ? Math.round((par60Amount / totalActiveOutstandingPrincipal) * 100) : 0,
+      par90Pct: totalActiveOutstandingPrincipal > 0 ? Math.round((par90Amount / totalActiveOutstandingPrincipal) * 100) : 0,
+      par30Amount,
+      par60Amount,
+      par90Amount
+    };
+
+    const hasSeriousOverdue = borrowerRows.some(r => r.daysOverdue > 30);
+    const isAutoFlagged = overduePct > 15 || hasSeriousOverdue;
+    const flagReasons = [];
+    if (overduePct > 15) flagReasons.push(`Overdue borrowers (${overduePct.toFixed(0)}%) exceeds 15% threshold`);
+    if (hasSeriousOverdue) flagReasons.push('At least one referred EMI is 30+ days overdue');
+
+    // Fairness: Centre average comparison
+    const sameCentreClients = (this.state.clients || []).filter(c => (agent.assignedSectors || []).includes(c.sectorId));
+    let centreTotalEmis = 0;
+    let centreOnTimeEmis = 0;
+    sameCentreClients.forEach(c => {
+      const l = (this.state.loans || []).find(ln => ln.clientId === c.id);
+      if (l && l.schedule && l.schedule.length > 0) {
+        l.schedule.forEach(inst => {
+          const due = new Date(inst.dueDate);
+          if (inst.status === 'Paid') {
+            centreTotalEmis++;
+            if (!inst.paidDate || new Date(inst.paidDate) <= due) centreOnTimeEmis++;
+          } else if (inst.dueDate && due < refDate) {
+            centreTotalEmis++;
+          }
+        });
+      }
+    });
+    const centreAvgOnTimePct = centreTotalEmis > 0 ? Math.round((centreOnTimeEmis / centreTotalEmis) * 100) : 100;
+
+    const monthlyTrend = Object.values(monthOnTimeMap)
+      .sort((a, b) => a.month.localeCompare(b.month))
+      .map(m => ({
+        month: m.month,
+        onTimePct: m.total > 0 ? Math.round((m.onTime / m.total) * 100) : 100,
+        totalEmis: m.total
+      }));
+
+    const queryLog = (this.state.agentQueryLog || []).filter(q => q.agentId === agentId);
+    const reassignments = (this.state.reassignmentHistory || []).filter(r => r.fromAgentId === agentId || r.toAgentId === agentId);
+
+    return {
+      agent,
+      assignedCentreNames,
+      kpis: {
+        borrowersReferred: referredClients.length,
+        activeLoans: activeLoansCount,
+        totalDisbursed,
+        onTimePct,
+        overdueBorrowersCount,
+        totalOverdueAmount,
+        defaultedCount,
+        par
+      },
+      borrowerRows,
+      ageingBuckets,
+      monthlyTrend,
+      isAutoFlagged,
+      flagReasons,
+      fairness: {
+        sampleSize: referredClients.length,
+        belowMinSample: referredClients.length < 10,
+        centreAvgOnTimePct
+      },
+      queryLog,
+      reassignments
+    };
+  }
+
+  addFollowUpLog({ agentId, clientId, loanId, type, outcome, reasonCode }) {
+    if (!Array.isArray(this.state.followUpLogs)) this.state.followUpLogs = [];
+    const entry = {
+      id: `FU-2026-${String(this.state.followUpLogs.length + 1).padStart(3, '0')}`,
+      date: new Date().toISOString().slice(0, 10),
+      clientId,
+      loanId,
+      agentId,
+      type: type || 'Call',
+      outcome: outcome || 'Followed up with borrower.',
+      reasonCode: reasonCode || 'None'
+    };
+    this.state.followUpLogs.unshift(entry);
+    this.saveState();
+    return entry;
+  }
+
+  raiseAgentQuery({ agentId, clientId, loanId, borrowerName, issue, deadlineDays = 3 }) {
+    if (!Array.isArray(this.state.agentQueryLog)) this.state.agentQueryLog = [];
+    const deadline = new Date();
+    deadline.setDate(deadline.getDate() + Number(deadlineDays || 3));
+    const entry = {
+      id: `QRY-2026-${String(this.state.agentQueryLog.length + 1).padStart(3, '0')}`,
+      date: new Date().toISOString().slice(0, 10),
+      agentId,
+      clientId,
+      borrowerName,
+      loanId,
+      issue,
+      agentResponse: '',
+      actionPlan: '',
+      adminRemark: '',
+      status: 'Open',
+      deadlineDate: deadline.toISOString().slice(0, 10)
+    };
+    this.state.agentQueryLog.unshift(entry);
+    this.logAudit({
+      user: 'Administrator',
+      role: 'Administrator',
+      action: 'AGENT_QUERY_RAISED',
+      entity: `${agentId} / ${loanId}`,
+      details: issue
+    });
+    this.saveState();
+    return entry;
+  }
+
+  updateAgentQuery({ queryId, agentResponse, actionPlan, adminRemark, status }) {
+    const q = (this.state.agentQueryLog || []).find(item => item.id === queryId);
+    if (!q) throw new Error('Query record not found');
+    if (agentResponse !== undefined) q.agentResponse = agentResponse;
+    if (actionPlan !== undefined) q.actionPlan = actionPlan;
+    if (adminRemark !== undefined) q.adminRemark = adminRemark;
+    if (status) q.status = status;
+    this.saveState();
+    return q;
   }
 
   calculateNextWeeklyDate(dateStr, daysAhead = 7) {
