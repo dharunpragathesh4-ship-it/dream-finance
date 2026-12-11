@@ -103,29 +103,27 @@ const AdminPortal = {
       <div class="space-y-6">
         
         <!-- KPI Summary Bar -->
-        <div class="bg-[#202C24] text-white rounded-[20px] border border-[#496B50]/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-          <div class="p-5">
+        <div class="bg-[#202C24] text-white rounded-[20px] border border-[#496B50]/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 text-center">
+          <div class="p-5 flex flex-col items-center justify-center">
             <div class="text-[11px] font-medium uppercase tracking-[0.04em] text-[#B6C9B2]">${I18n.t('admin.totalActiveLoans')}</div>
             <p class="text-2xl font-semibold text-white tabular-nums mt-1.5">${activeLoans.length} Loans</p>
             <p class="text-xs text-[#B6C9B2] tabular-nums mt-1">${I18n.t('admin.disbursedCapital')}: ₹${totalDisbursed.toLocaleString('en-IN')}</p>
           </div>
 
-          <div class="p-5">
+          <div class="p-5 flex flex-col items-center justify-center">
             <div class="text-[11px] font-medium uppercase tracking-[0.04em] text-[#B6C9B2]">${I18n.t('admin.totalCollectionsToDate')}</div>
             <p class="text-2xl font-semibold text-white tabular-nums mt-1.5">₹${summary.totalCollected.toLocaleString('en-IN')}</p>
             <p class="text-xs text-[#B6C9B2] tabular-nums mt-1">${I18n.t('common.principal')}: ₹${summary.totalPrincipal.toLocaleString('en-IN')} · ${I18n.t('common.interest')}: ₹${summary.totalInterest.toLocaleString('en-IN')}</p>
           </div>
 
-          <div class="p-5">
+          <div class="p-5 flex flex-col items-center justify-center">
             <div class="text-[11px] font-medium uppercase tracking-[0.04em] text-[#B6C9B2]">${I18n.t('admin.outstandingPrincipal')}</div>
             <p class="text-2xl font-semibold text-white tabular-nums mt-1.5">₹${summary.totalOutstandingPrincipal.toLocaleString('en-IN')}</p>
-            <p class="text-xs text-[#B6C9B2] tabular-nums mt-1">${I18n.t('admin.recoverablePortfolio')}</p>
           </div>
 
-          <div class="p-5">
+          <div class="p-5 flex flex-col items-center justify-center">
             <div class="text-[11px] font-medium uppercase tracking-[0.04em] text-[#B6C9B2]">${I18n.t('admin.outstandingInterest')}</div>
             <p class="text-2xl font-semibold text-white tabular-nums mt-1.5">₹${summary.totalOutstandingInterest.toLocaleString('en-IN')}</p>
-            <p class="text-xs text-[#B6C9B2] tabular-nums mt-1">${I18n.t('admin.totalDue')}: ₹${summary.grandTotalOutstanding.toLocaleString('en-IN')}</p>
           </div>
         </div>
 
