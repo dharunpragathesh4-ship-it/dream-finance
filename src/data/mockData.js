@@ -1,6 +1,6 @@
 // Dream Finance System - Initial Seed Data for Rameswaram Micro-Finance
 
-const INITIAL_DATA = {
+export const INITIAL_DATA = {
   settings: {
     companyName: "Dream Finance Micro-Credit Co.",
     tagline: "Empowering Rameswaram Coastal & Rural Communities",
@@ -280,7 +280,7 @@ const INITIAL_DATA = {
       totalOutstanding: 12100,
       nextCollectionDate: "2026-11-27",
       currentWeekNumber: 15,
-      schedule: [] // Generated on init if empty
+      schedule: []
     },
     {
       id: "LN-2026-003",
@@ -450,12 +450,12 @@ const INITIAL_DATA = {
       requestDate: "2026-11-23",
       status: "Pending Approval",
       checklist: {
-        residenceStability: "Confirmed (6 years in Pamban)",
-        houseOwnership: "Own Ancestral Fisherman House",
+        residenceStability: "6 years in Pamban",
+        houseOwnership: "Own House",
         occupationStability: "Tailoring & Garment repairs (5 yrs active)",
-        householdIncome: "₹15,000 / month",
+        householdIncome: "₹15,000 / mo",
         familySupport: "Husband is deep sea net worker",
-        communityReferences: "1. Thiru. Kalimuthu (Pamban Panchayat), 2. Smt. Revathi",
+        communityReferences: "Kalimuthu, Revathi",
         pastCreditRecord: "Clean, no defaults in local chit/SHG",
         creditScore: 820,
         riskRating: "Low Risk (Grade A)"
@@ -463,7 +463,7 @@ const INITIAL_DATA = {
       kycVerification: {
         aadhaarNumber: "4432-8871-9012",
         rationCardNumber: "08/G/0458129",
-        documentStatus: "Verified Online with Original Physical Inspection",
+        documentStatus: "Verified (Offline)",
         verifiedAt: "2026-11-23 11:30 AM"
       },
       inPersonVisit: {
@@ -471,7 +471,7 @@ const INITIAL_DATA = {
         physicalLocationChecked: true,
         businessPremisesChecked: true,
         photographsAttached: ["residence_front.jpg", "tailoring_machine_work.jpg"],
-        agentRecommendation: "Client has steady daily custom tailoring income. High community goodwill. Highly recommended for Cycle A.",
+        agentRecommendation: "Steady daily tailoring income; recommended for Cycle A.",
         agentSignature: "Verified by Senthil Kumar (AGT-01)"
       }
     },
@@ -492,12 +492,12 @@ const INITIAL_DATA = {
       requestDate: "2026-11-24",
       status: "Pending Approval",
       checklist: {
-        residenceStability: "Confirmed (14 years in Mandapam)",
-        houseOwnership: "Leased Godown & Own Residence",
+        residenceStability: "14 years in Mandapam",
+        houseOwnership: "Leased Godown & Own House",
         occupationStability: "Ice Plant Operator & Fish Crating",
-        householdIncome: "₹34,000 / month",
+        householdIncome: "₹34,000 / mo",
         familySupport: "Adult son assists in fish sorting",
-        communityReferences: "1. Shri. N. Rajendran, 2. Shri. Paulraj (Mandapam Boat Owner)",
+        communityReferences: "N. Rajendran, Paulraj",
         pastCreditRecord: "Completed 2 prior micro-loans without late payments",
         creditScore: 785,
         riskRating: "Low Risk (Grade A)"
@@ -505,7 +505,7 @@ const INITIAL_DATA = {
       kycVerification: {
         aadhaarNumber: "7712-4409-3311",
         rationCardNumber: "08/G/0991823",
-        documentStatus: "Verified Online with Original Physical Inspection",
+        documentStatus: "Verified (Offline)",
         verifiedAt: "2026-11-24 04:15 PM"
       },
       inPersonVisit: {
@@ -513,7 +513,7 @@ const INITIAL_DATA = {
         physicalLocationChecked: true,
         businessPremisesChecked: true,
         photographsAttached: ["mandapam_cold_storage.jpg"],
-        agentRecommendation: "Good turnover, seeking capital for purchasing additional ice boxes for peak sardine season. Suitable for Cycle B.",
+        agentRecommendation: "Seeking capital for ice boxes in sardine season; suitable for Cycle B.",
         agentSignature: "Verified by Murugan Vel (AGT-02)"
       }
     }
@@ -642,8 +642,3 @@ const INITIAL_DATA = {
     }
   ]
 };
-
-// Expose or export
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { INITIAL_DATA };
-}

@@ -1,6 +1,7 @@
 // Dream Finance System - Central Reactive State Store & Business Logic
+import { INITIAL_DATA } from '../data/mockData.js';
 
-class StateManager {
+export class StateManager {
   constructor() {
     this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V3';
     this.state = this.loadState();
@@ -70,7 +71,6 @@ class StateManager {
     });
   }
 
-  // Populate empty schedules for remaining demo loans
   initSchedulesIfNeeded() {
     let modified = false;
     this.state.loans.forEach(loan => {
@@ -94,7 +94,7 @@ class StateManager {
       const d = new Date(baseDate);
       d.setDate(d.getDate() + (w * 7));
       const dateStr = d.toISOString().split('T')[0];
-      
+
       let status = "Upcoming";
       let paidDate = null;
       let receiptNo = null;
@@ -117,11 +117,11 @@ class StateManager {
         emi: loan.weeklyEmi,
         principal: loan.principalPerWeek,
         interest: loan.interestPerWeek,
-        status: status,
-        paidDate: paidDate,
-        receiptNo: receiptNo,
-        mode: mode,
-        refId: refId
+        status,
+        paidDate,
+        receiptNo,
+        mode,
+        refId
       });
     }
     return schedule;
@@ -129,7 +129,7 @@ class StateManager {
 
   recalculateLoan(loan) {
     if (!loan.schedule || loan.schedule.length === 0) return;
-    
+
     let paidPrincipal = 0;
     let paidInterest = 0;
     let totalPaidWeeks = 0;
@@ -146,8 +146,6 @@ class StateManager {
     loan.paidPrincipal = paidPrincipal;
     loan.paidInterest = paidInterest;
     loan.totalPaidAmount = paidPrincipal + paidInterest;
-
-    // Outstanding computed from schedule and recorded payments - immutable formula
     loan.outstandingPrincipal = Math.max(0, loan.principal - paidPrincipal);
     loan.outstandingInterest = Math.max(0, loan.interest - paidInterest);
     loan.totalOutstanding = loan.outstandingPrincipal + loan.outstandingInterest;
@@ -160,10 +158,7 @@ class StateManager {
     }
   }
 
-  // --- ACTIONS ---
-
-  // 1. Record EMI Collection by Agent
-  recordCollection({ loanId, weekNumber, mode, denominations, referenceId, agentId, notes }) {
+  recordCollection({ loanId, weekNumber, mode, denominations, referenceId, agentId }) {
     const loan = this.state.loans.find(l => l.id === loanId);
     if (!loan) throw new Error("Loan not found");
 
@@ -182,7 +177,6 @@ class StateManager {
     const receiptNumber = `DFC-REC-2026-${String(receiptSeq).padStart(4, '0')}`;
     const nowStr = new Date().toISOString().replace('T', ' ').substring(0, 19);
 
-    // Update schedule
     inst.status = 'Paid';
     inst.paidDate = nowStr.substring(0, 10);
     inst.receiptNo = receiptNumber;
@@ -190,12 +184,10 @@ class StateManager {
     inst.refId = referenceId || (mode === 'Cash' ? `CASH-${receiptSeq}` : `TXN-${receiptSeq}`);
     inst.denominations = mode === 'Cash' ? denominations : null;
 
-    // Recalculate loan
     this.recalculateLoan(loan);
 
-    // Create Receipt Record
     const receipt = {
-      receiptNumber: receiptNumber,
+      receiptNumber,
       loanId: loan.id,
       clientId: client.id,
       clientName: client.name,
@@ -206,7 +198,7 @@ class StateManager {
       principalPart: inst.principal,
       interestPart: inst.interest,
       paymentDate: nowStr,
-      mode: mode,
+      mode,
       denominations: mode === 'Cash' ? denominations : null,
       referenceId: inst.refId,
       agentId: agent.id,
@@ -216,11 +208,9 @@ class StateManager {
     };
     this.state.receipts.unshift(receipt);
 
-    // Update agent stats
     agent.totalCollections = (agent.totalCollections || 0) + inst.emi;
     agent.collectionsToday = (agent.collectionsToday || 0) + inst.emi;
 
-    // Audit Log
     this.logAudit({
       user: `${agent.name} (${agent.id})`,
       role: "Collection Agent",
@@ -233,7 +223,6 @@ class StateManager {
     return receipt;
   }
 
-  // 2. Record Non-Payment / Failure by Agent
   recordNonPayment({ loanId, weekNumber, reason, followUpDate, remarks, agentId }) {
     const loan = this.state.loans.find(l => l.id === loanId);
     if (!loan) throw new Error("Loan not found");
@@ -259,8 +248,8 @@ class StateManager {
       agentName: agent.name,
       sectorName: sector.name,
       expectedAmount: inst.emi,
-      reason: reason,
-      followUpDate: followUpDate,
+      reason,
+      followUpDate,
       remarks: remarks || "Client requested follow-up collection.",
       acknowledgedByAgent: true
     };
@@ -278,22 +267,21 @@ class StateManager {
     return npRecord;
   }
 
-  // 3. Submit New Loan Request by Agent (3-Step Checklist + KYC + Visit)
   submitLoanRequest({ clientData, checklist, kyc, visit, agentId }) {
     const agent = this.state.agents.find(a => a.id === agentId) || { name: "Collection Agent", id: agentId };
     const cycle = this.state.loanCycles.find(c => c.id === clientData.cycleId);
     const sector = this.state.sectors.find(s => s.id === clientData.sectorId);
 
-    // Create or find client
-    let client = this.state.clients.find(c => c.aadhaarNo === clientData.aadhaarNo || c.mobile === clientData.mobile);
+    let client = this.state.clients.find(c => (clientData.aadhaarNo && c.aadhaarNo === clientData.aadhaarNo) || c.mobile === clientData.mobile);
     if (!client) {
       client = {
         id: `CLI-${this.state.clients.length + 105}`,
         name: clientData.name,
         mobile: clientData.mobile,
-        aadhaarNo: clientData.aadhaarNo,
+        aadhaarNo: clientData.aadhaarNo || '',
         address: clientData.address,
         sectorId: clientData.sectorId,
+        referredByAgentId: agent.id,
         occupation: clientData.occupation,
         householdMonthlyIncome: Number(clientData.householdMonthlyIncome) || 18000,
         residenceYears: Number(clientData.residenceYears) || 5,
@@ -322,7 +310,7 @@ class StateManager {
       weeklyEmi: cycle.weeklyEmi,
       requestDate: new Date().toISOString().substring(0, 10),
       status: "Pending Approval",
-      checklist: checklist,
+      checklist,
       kycVerification: kyc,
       inPersonVisit: visit
     };
@@ -341,7 +329,6 @@ class StateManager {
     return newRequest;
   }
 
-  // 4. Approve Loan Request by Administrator
   approveLoanRequest(requestId, disbursementMode = "Direct Bank Transfer", disbursementRef = "NEFT-RMS-8921") {
     const reqIndex = this.state.pendingLoanRequests.findIndex(r => r.id === requestId);
     if (reqIndex === -1) throw new Error("Request not found");
@@ -365,8 +352,8 @@ class StateManager {
       principalPerWeek: cycle.principalPerWeek,
       interestPerWeek: cycle.interestPerWeek,
       disbursedDate: todayStr,
-      disbursementMode: disbursementMode,
-      disbursementRef: disbursementRef,
+      disbursementMode,
+      disbursementRef,
       sectorId: req.sectorId,
       agentId: req.agentId,
       agentName: req.agentName,
@@ -383,22 +370,18 @@ class StateManager {
       schedule: []
     };
 
-    // Generate schedule
     newLoan.schedule = this.generateScheduleForLoan(newLoan);
-    // Mark week 1 as Due Today
     if (newLoan.schedule[0]) {
       newLoan.schedule[0].status = "Due Today";
     }
 
     this.state.loans.unshift(newLoan);
 
-    // Update client
     const client = this.state.clients.find(c => c.id === req.clientId);
     if (client) {
       client.activeLoanId = newLoanId;
     }
 
-    // Remove or update request
     this.state.pendingLoanRequests.splice(reqIndex, 1);
 
     this.logAudit({
@@ -413,7 +396,6 @@ class StateManager {
     return newLoan;
   }
 
-  // 5. Reject Loan Request by Administrator
   rejectLoanRequest(requestId, reason) {
     const req = this.state.pendingLoanRequests.find(r => r.id === requestId);
     if (!req) throw new Error("Request not found");
@@ -434,7 +416,6 @@ class StateManager {
     return req;
   }
 
-  // 6. Add Collection Agent
   addAgent({ name, mobile, email, assignedSectors }) {
     const newAgent = {
       id: `AGT-${String(this.state.agents.length + 1).padStart(2, '0')}`,
@@ -463,7 +444,6 @@ class StateManager {
     return newAgent;
   }
 
-  // 7. Toggle Agent Deactivation / Activation (Preserving records)
   toggleAgentStatus(agentId, reason) {
     const agent = this.state.agents.find(a => a.id === agentId);
     if (!agent) throw new Error("Agent not found");
@@ -490,7 +470,6 @@ class StateManager {
     return agent;
   }
 
-  // 8. Add Sector
   addSector({ name, locality, collectionDays, defaultAgentId }) {
     const newSector = {
       id: `SEC-${String(this.state.sectors.length + 1).padStart(2, '0')}`,
@@ -515,15 +494,17 @@ class StateManager {
     return newSector;
   }
 
-  // 9. Add Loan Cycle
-  addLoanCycle({ name, principal, interest, tenureWeeks, description }) {
+  addLoanCycle({ name, principal, interest, tenureWeeks, weeklyEmi, description }) {
     const p = Number(principal);
     const i = Number(interest);
     const weeks = Number(tenureWeeks);
     const total = p + i;
-    const weeklyEmi = Math.round(total / weeks);
+    const emi = Number(weeklyEmi);
+    if (!emi || emi <= 0) {
+      throw new Error("Please enter a valid Weekly EMI amount.");
+    }
     const principalPerWeek = Math.round(p / weeks);
-    const interestPerWeek = Math.round(i / weeks);
+    const interestPerWeek = Math.max(0, emi - principalPerWeek);
 
     const newCycle = {
       id: `CYCLE-${String.fromCharCode(65 + this.state.loanCycles.length)}`,
@@ -532,7 +513,7 @@ class StateManager {
       interest: i,
       totalRepayable: total,
       tenureWeeks: weeks,
-      weeklyEmi,
+      weeklyEmi: emi,
       principalPerWeek,
       interestPerWeek,
       activeLoans: 0,
@@ -546,16 +527,13 @@ class StateManager {
       role: "Administrator",
       action: "LOAN_CYCLE_ADDED",
       entity: `Cycle ${newCycle.id}`,
-      details: `Created ${name} for ₹${p} over ${weeks} weeks (Weekly EMI ₹${weeklyEmi}).`
+      details: `Created ${name} for ₹${p} over ${weeks} weeks (Weekly EMI ₹${emi}).`
     });
 
     this.saveState();
     return newCycle;
   }
 
-  // --- REPORT GENERATION HELPERS ---
-
-  // Weekly Financial Collection Report (By Cycle) as mandated by Section 3.3
   getWeeklyFinancialReport() {
     const cyclesData = this.state.loanCycles.map(cycle => {
       let principalCollected = 0;
@@ -618,7 +596,6 @@ class StateManager {
     };
   }
 
-  // Monthly & Overall Company Financial Report (Active + Closed Accounts)
   getMonthlyFinancialReport(selectedMonth = null) {
     return this.getCompanyFinancialReport(selectedMonth);
   }
@@ -653,7 +630,6 @@ class StateManager {
       };
     };
 
-    // 1. Overall Company Cycle-Wise Breakdown (Active + Closed)
     const cyclesData = this.state.loanCycles.map(cycle => {
       let principalCollected = 0;
       let interestCollected = 0;
@@ -711,7 +687,6 @@ class StateManager {
     };
     overall.grandTotalOutstanding = overall.totalOutstandingPrincipal + overall.totalOutstandingInterest;
 
-    // 2. Closed Accounts Register (with client & centre metadata)
     const closedAccounts = this.state.loans
       .filter(l => l.status === 'Closed')
       .map(loan => {
@@ -740,7 +715,6 @@ class StateManager {
         };
       });
 
-    // 3. Monthly Breakdown (Active EMI schedules + Closed settlements + Disbursements)
     const monthMap = {};
     const ensureMonth = (ym) => {
       if (!ym || ym.length < 7) return null;
@@ -903,7 +877,6 @@ class StateManager {
     };
   }
 
-  // Active Clients Report
   getActiveClientsReport() {
     return this.state.clients.map(client => {
       const activeLoan = this.state.loans.find(l => l.id === client.activeLoanId && l.status === 'Active');
@@ -916,10 +889,9 @@ class StateManager {
     });
   }
 
-  // Daily Cash Reconciliation per Agent
   getDailyCashReconciliation(agentId) {
     const receiptsToday = this.state.receipts.filter(r => (!agentId || r.agentId === agentId) && r.mode === 'Cash');
-    
+
     const denominationSummary = {
       500: 0,
       200: 0,
@@ -952,7 +924,6 @@ class StateManager {
     };
   }
 
-  // Audit Logging helper
   logAudit({ user, role, action, entity, details }) {
     const entry = {
       id: `AUD-${Date.now().toString().slice(-4)}`,
@@ -964,13 +935,11 @@ class StateManager {
       details: details || ""
     };
     this.state.auditLog.unshift(entry);
-    // Keep max 150 entries
     if (this.state.auditLog.length > 150) {
       this.state.auditLog.pop();
     }
   }
 
-  // Agent Referral Performance & Accountability Report
   getAgentReferralReport(agentId) {
     const agent = this.state.agents.find(a => a.id === agentId);
     if (!agent) return null;
@@ -984,7 +953,6 @@ class StateManager {
 
     const assignedCentreNames = (agent.assignedSectors || []).map(id => sectorMap[id] || id);
 
-    // Permanent borrower-to-agent referral link
     const referredClients = (this.state.clients || []).filter(c => {
       if (c.referredByAgentId) return c.referredByAgentId === agentId;
       const linkedLoan = (this.state.loans || []).find(l => l.clientId === c.id);
@@ -1155,7 +1123,6 @@ class StateManager {
     if (overduePct > 15) flagReasons.push(`Overdue borrowers (${overduePct.toFixed(0)}%) exceeds 15% threshold`);
     if (hasSeriousOverdue) flagReasons.push('At least one referred EMI is 30+ days overdue');
 
-    // Fairness: Centre average comparison
     const sameCentreClients = (this.state.clients || []).filter(c => (agent.assignedSectors || []).includes(c.sectorId));
     let centreTotalEmis = 0;
     let centreOnTimeEmis = 0;
@@ -1279,5 +1246,4 @@ class StateManager {
   }
 }
 
-// Global state instance
-const store = new StateManager();
+export const store = new StateManager();

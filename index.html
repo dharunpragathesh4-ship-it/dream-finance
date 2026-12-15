@@ -28,89 +28,16 @@
     }
   </script>
 
-  <!-- Google Fonts & Custom Styles -->
+  <!-- Google Fonts & Favicon -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="assets/logo.png">
 </head>
 
 <body class="bg-[#E8EFE5] text-[#202C24] min-h-screen flex flex-col selection:bg-[#496B50] selection:text-white">
-
-  <!-- Floating Dynamic Island Header -->
-  <header id="appHeader" class="no-print sticky top-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-[646px] rounded-full bg-white/95 backdrop-blur-md border border-[#B6C9B2] shadow-lg shadow-[#202C24]/10 transition-[max-width] duration-200 ease-out hidden">
-    <div class="pl-5 pr-[5px]">
-      <div class="flex items-center justify-between h-12 gap-2">
-
-        <!-- Brand Identity -->
-        <div class="flex items-center">
-          <h1 class="text-sm sm:text-base font-extrabold text-[#202C24] leading-tight tracking-tight flex items-center gap-1.5 whitespace-nowrap">
-            <span>Dream Finance</span>
-          </h1>
-        </div>
-
-        <!-- Client Loan Tabs -->
-        <nav id="clientHeaderNav" aria-label="Loan views" class="hidden items-center gap-3 sm:gap-4 shrink-0">
-          <button id="headerTab_active" type="button" onclick="ClientPortal.setSubTab('active')" aria-pressed="true"
-            class="min-h-[38px] px-2 py-1.5 text-xs font-bold text-[#202C24] underline underline-offset-4 decoration-2 decoration-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center">
-            Active Loans
-          </button>
-          <button id="headerTab_closed" type="button" onclick="ClientPortal.setSubTab('closed')" aria-pressed="false"
-            class="min-h-[38px] px-2 py-1.5 text-xs font-medium text-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center">
-            Closed Loans
-          </button>
-        </nav>
-
-        <!-- Agent Section Tabs -->
-        <nav id="agentHeaderNav" aria-label="Agent sections" class="hidden items-center gap-3 sm:gap-4 shrink-0">
-          <button id="agentHeaderTab_loans" type="button" onclick="AgentPortal.setSection('loans')" aria-pressed="true"
-            class="min-h-[38px] px-2 py-1.5 text-xs font-bold text-[#202C24] underline underline-offset-4 decoration-2 decoration-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center">
-            Loans
-          </button>
-          <button id="agentHeaderTab_reports" type="button" onclick="AgentPortal.setSection('reports')" aria-pressed="false"
-            class="min-h-[38px] px-2 py-1.5 text-xs font-medium text-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center">
-            Reports
-          </button>
-        </nav>
-
-        <!-- Right Utilities (Logout) -->
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="logoutBtn" type="button" onclick="App.logout()" title="Sign Out"
-            class="min-h-[38px] px-3.5 py-1.5 bg-[#E8EFE5] text-[#202C24] rounded-full text-xs font-bold border border-[#B6C9B2] transition-colors whitespace-nowrap shrink-0 inline-flex items-center">
-            Logout
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </header>
-
-  <!-- Dynamic Main Portal View Container -->
-  <main id="portalContent" class="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-    <!-- Rendered dynamically by ClientPortal / AgentPortal / AdminPortal -->
-    <div class="flex items-center justify-center py-24">
-      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-[#202C24]"></div>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer id="appFooter" class="no-print bg-white border-t border-[#B6C9B2] py-6 text-center text-xs text-[#496B50] hidden">
-    <div class="max-w-7xl mx-auto px-4 space-y-2 flex flex-col items-center">
-      <p id="footerText" class="font-semibold text-[#202C24]">Dream Finance System &copy; 2026.</p>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="js/data.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/components/receiptModal.js"></script>
-  <script src="js/components/loginPage.js"></script>
-  <script src="js/components/clientPortal.js"></script>
-  <script src="js/components/agentPortal.js"></script>
-  <script src="js/components/adminPortal.js"></script>
-  <script src="js/app.js"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 
 </html>

@@ -1,0 +1,126 @@
+import React, { useState } from 'react';
+import { useApp } from '../context/AppContext.jsx';
+
+const CREDENTIALS = [
+  { role: 'client', username: 'client', password: 'client123', displayName: 'Demo Client' },
+  { role: 'agent', username: 'agent', password: 'agent123', displayName: 'Field Collection Agent' },
+  { role: 'admin', username: 'admin', password: 'admin123', displayName: 'Branch Administrator' }
+];
+
+export default function LoginPage() {
+  const { loginSuccess } = useApp();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const directLogin = () => {
+    const clean = username.trim().toLowerCase();
+    const matched = CREDENTIALS.find(c => c.username === clean);
+    setErrorMessage('');
+    loginSuccess(matched || CREDENTIALS[0]);
+  };
+
+  const handleSignUp = (event) => {
+    event.preventDefault();
+    const clean = username.trim().toLowerCase();
+    if (!clean || !password) {
+      setErrorMessage('Please enter both username and password.');
+      return;
+    }
+    const matched = CREDENTIALS.find(c => c.username === clean);
+    setErrorMessage('');
+    loginSuccess(matched || { role: 'client', username: clean, displayName: clean });
+  };
+
+  return (
+    <>
+      <div className="fixed inset-0 pointer-events-none select-none overflow-hidden z-0" aria-hidden="true">
+        <img
+          src="assets/images/rupee-symbol.png"
+          alt=""
+          className="absolute top-[4%] -right-[4%] sm:-right-[2%] w-28 sm:w-44 md:w-52 lg:w-60 -rotate-[14deg]"
+        />
+        <img
+          src="assets/images/percent-symbol.png"
+          alt=""
+          className="absolute bottom-[6%] -left-[4%] sm:-left-[2%] w-28 sm:w-44 md:w-52 lg:w-60 rotate-[14deg]"
+        />
+      </div>
+
+      <div className="relative z-10 min-h-[calc(100vh-4rem)] flex items-center justify-center py-6 px-4 animate-fadeIn">
+        <div className="w-full max-w-sm">
+          <div className="text-center mb-6">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#202C24] tracking-tight leading-tight">
+              Dream Finance
+            </h1>
+            <p className="text-sm italic text-[#496B50] mt-5">
+              Your loan, under your control.
+              <br />
+              Track your dues, EMI, and progress to zero.
+            </p>
+          </div>
+
+          {errorMessage && (
+            <div
+              id="loginError"
+              role="alert"
+              className="mb-4 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"
+            >
+              {errorMessage}
+            </div>
+          )}
+
+          <form id="loginForm" onSubmit={handleSignUp} className="max-w-[260px] mx-auto space-y-3">
+            <div>
+              <label htmlFor="loginUsername" className="block text-xs font-semibold text-[#202C24] mb-1">
+                Username
+              </label>
+              <input
+                id="loginUsername"
+                name="username"
+                type="text"
+                autoComplete="username"
+                required
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="w-full h-9 px-3 rounded-lg border border-[#B6C9B2] bg-white text-xs text-[#202C24] focus:outline-none focus:ring-2 focus:ring-[#496B50]/25 focus:border-[#496B50] transition-all"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="loginPassword" className="block text-xs font-semibold text-[#202C24] mb-1">
+                Password
+              </label>
+              <input
+                id="loginPassword"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full h-9 px-3 rounded-lg border border-[#B6C9B2] bg-white text-xs text-[#202C24] focus:outline-none focus:ring-2 focus:ring-[#496B50]/25 focus:border-[#496B50] transition-all"
+              />
+            </div>
+
+            <div className="flex items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={directLogin}
+                className="flex-1 h-9 rounded-lg bg-[#202C24] active:scale-[0.99] text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+              >
+                Log In
+              </button>
+              <button
+                type="submit"
+                className="flex-1 h-9 rounded-lg border border-[#496B50] bg-white text-[#202C24] active:scale-[0.99] text-xs font-bold transition-all cursor-pointer"
+              >
+                Sign Up
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </>
+  );
+}
