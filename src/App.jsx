@@ -4,9 +4,10 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import LoginPage from './components/LoginPage.jsx';
 import ClientPortal from './components/ClientPortal.jsx';
-import AgentPortal from './components/AgentPortal.jsx';
-import AdminPortal from './components/AdminPortal.jsx';
+import AgentPortal from './pages/AgentPortal.jsx';
+import AdminPortal from './pages/AdminPortal.jsx';
 import { ReceiptModal, ClosureModal } from './components/ReceiptModal.jsx';
+import ToastContainer from './components/ToastContainer.jsx';
 
 function PortalShell() {
   const { isAuthenticated, currentRole } = useApp();
@@ -30,6 +31,7 @@ function PortalShell() {
       <Footer />
       <ReceiptModal />
       <ClosureModal />
+      <ToastContainer />
     </div>
   );
 }

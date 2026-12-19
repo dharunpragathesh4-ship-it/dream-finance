@@ -37,6 +37,7 @@ const loanSchema = new mongoose.Schema(
     principalRecovered: { type: Number, default: 0 },
     interestEarned: { type: Number, default: 0 },
     status: { type: String, enum: ['Active', 'Closed'], default: 'Active', index: true },
+    closureCertificateNo: { type: String, unique: true, sparse: true },
     schedule: [installmentSchema],
   },
   { timestamps: true }

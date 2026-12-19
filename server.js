@@ -12,6 +12,7 @@ const authRoutes = require('./backend/routes/authRoutes');
 const loanRoutes = require('./backend/routes/loanRoutes');
 const adminRoutes = require('./backend/routes/adminRoutes');
 const agentRoutes = require('./backend/routes/agentRoutes');
+const stateRoutes = require('./backend/routes/stateRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -52,6 +53,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/loans', loanRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/agent', agentRoutes);
+app.use('/api/state', stateRoutes);
 
 // Serve built React static frontend files
 app.use(express.static(distDir));

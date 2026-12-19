@@ -33,7 +33,7 @@ function formatCurrency(amount) {
 
 export default function ClientPortal() {
   const { state, clientSubTab, openReceiptModal, openClosureModal } = useApp();
-  const [currentClientId] = useState('CLI-101');
+  const [currentClientId] = useState(() => state.clients?.[0]?.id || 'CLI-001');
   const [paidWeeksExpanded, setPaidWeeksExpanded] = useState(false);
   const [ledgerLoanId, setLedgerLoanId] = useState(null);
 
@@ -43,7 +43,7 @@ export default function ClientPortal() {
   const client = state.clients.find(c => c.id === currentClientId) || state.clients[0];
   const activeLoan = state.loans.find(l => l.id === client.activeLoanId && l.status === 'Active');
   const closedLoans = state.loans.filter(l => l.clientId === client.id && l.status === 'Closed');
-  const sector = state.sectors.find(s => s.id === client.sectorId) || { name: 'Pamban' };
+  const sector = state.sectors.find(s => s.id === client.sectorId) || { name: '—' };
 
   const getDueStatusBadge = (dueDateStr) => {
     const match = String(dueDateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);

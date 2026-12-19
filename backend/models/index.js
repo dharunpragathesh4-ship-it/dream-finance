@@ -6,7 +6,14 @@ const Client = require('./Client');
 const LoanRequest = require('./LoanRequest');
 const Loan = require('./Loan');
 const Receipt = require('./Receipt');
-const { FollowUpLog, AgentQuery, AuditLog } = require('./Operations');
+const {
+  FollowUpLog,
+  AgentQuery,
+  AuditLog,
+  AppSetting,
+  NonPayment,
+  ReassignmentHistory,
+} = require('./Operations');
 
 module.exports = {
   User,
@@ -20,4 +27,7 @@ module.exports = {
   FollowUpLog,
   AgentQuery,
   AuditLog,
+  AppSetting,
+  NonPayment,
+  ReassignmentHistory,
 };

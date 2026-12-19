@@ -3,7 +3,7 @@ import { INITIAL_DATA } from '../data/mockData.js';
 
 export class StateManager {
   constructor() {
-    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V3';
+    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V4';
     this.state = this.loadState();
     this.subscribers = [];
     this.initSchedulesIfNeeded();
@@ -14,15 +14,6 @@ export class StateManager {
       const saved = localStorage.getItem(this.STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && Array.isArray(parsed.sectors)) {
-          parsed.sectors.forEach(s => { if (s.name === 'Pamban Fishing Village') s.name = 'Pamban'; });
-        }
-        if (parsed && Array.isArray(parsed.receipts)) {
-          parsed.receipts.forEach(r => { if (r.sectorName === 'Pamban Fishing Village') r.sectorName = 'Pamban'; });
-        }
-        if (parsed && Array.isArray(parsed.loanRequests)) {
-          parsed.loanRequests.forEach(r => { if (r.sectorName === 'Pamban Fishing Village') r.sectorName = 'Pamban'; });
-        }
         if (!Array.isArray(parsed.followUpLogs)) parsed.followUpLogs = JSON.parse(JSON.stringify(INITIAL_DATA.followUpLogs || []));
         if (!Array.isArray(parsed.reassignmentHistory)) parsed.reassignmentHistory = JSON.parse(JSON.stringify(INITIAL_DATA.reassignmentHistory || []));
         if (!Array.isArray(parsed.agentQueryLog)) parsed.agentQueryLog = JSON.parse(JSON.stringify(INITIAL_DATA.agentQueryLog || []));
@@ -153,7 +144,17 @@ export class StateManager {
     if (loan.totalPaidWeeks >= loan.tenureWeeks && loan.totalOutstanding === 0) {
       loan.status = 'Closed';
       if (!loan.closureCertificateNo) {
-        loan.closureCertificateNo = `DFC-CLS-2026-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+        const year = new Date().getFullYear();
+        const existing = new Set(
+          (this.state.loans || []).map(l => l.closureCertificateNo).filter(Boolean)
+        );
+        let seq = existing.size + 1;
+        let candidate = `DFC-CLS-${year}-${String(seq).padStart(4, '0')}`;
+        while (existing.has(candidate)) {
+          seq += 1;
+          candidate = `DFC-CLS-${year}-${String(seq).padStart(4, '0')}`;
+        }
+        loan.closureCertificateNo = candidate;
       }
     }
   }

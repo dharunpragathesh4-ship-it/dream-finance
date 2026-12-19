@@ -40,6 +40,21 @@ export function AppProvider({ children }) {
   const [receiptModalNumber, setReceiptModalNumber] = useState(null);
   const [closureModalLoanId, setClosureModalLoanId] = useState(null);
 
+  // Accessible toast notifications (replaces window.alert)
+  const [toasts, setToasts] = useState([]);
+
+  const dismissToast = useCallback((id) => {
+    setToasts(prev => prev.filter(t => t.id !== id));
+  }, []);
+
+  const showToast = useCallback((message, type = 'info') => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    setToasts(prev => [...prev, { id, message, type }]);
+    setTimeout(() => {
+      setToasts(prev => prev.filter(t => t.id !== id));
+    }, 5000);
+  }, []);
+
   useEffect(() => {
     const unsubscribe = store.subscribe(() => {
       setStoreVersion(v => v + 1);
@@ -109,11 +124,11 @@ export function AppProvider({ children }) {
   const openReceiptModal = useCallback((receiptNumber) => {
     const receipt = store.state.receipts.find(r => r.receiptNumber === receiptNumber);
     if (!receipt) {
-      alert('Receipt not found');
+      showToast('Receipt not found', 'error');
       return;
     }
     setReceiptModalNumber(receiptNumber);
-  }, []);
+  }, [showToast]);
 
   const closeReceiptModal = useCallback(() => {
     setReceiptModalNumber(null);
@@ -122,11 +137,11 @@ export function AppProvider({ children }) {
   const openClosureModal = useCallback((loanId) => {
     const loan = store.state.loans.find(l => l.id === loanId);
     if (!loan) {
-      alert('Loan not found');
+      showToast('Loan not found', 'error');
       return;
     }
     setClosureModalLoanId(loanId);
-  }, []);
+  }, [showToast]);
 
   const closeClosureModal = useCallback(() => {
     setClosureModalLoanId(null);
@@ -152,7 +167,10 @@ export function AppProvider({ children }) {
     closeReceiptModal,
     closureModalLoanId,
     openClosureModal,
-    closeClosureModal
+    closeClosureModal,
+    toasts,
+    showToast,
+    dismissToast
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

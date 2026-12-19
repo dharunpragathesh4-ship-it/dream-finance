@@ -13,6 +13,7 @@ async function connectDB() {
 
   await mongoose.connect(uri, {
     autoIndex: true,
+    serverSelectionTimeoutMS: 5000,
   });
 
   isConnected = true;
