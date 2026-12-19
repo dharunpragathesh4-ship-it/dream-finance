@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { formatMonthLabel, formatShortDate } from '../../utils/formatters.js';
 
 export default function AdminAgentsTab({
@@ -14,6 +14,8 @@ export default function AdminAgentsTab({
   onOpenRaiseQueryModal,
   onOpenUpdateQueryModal,
 }) {
+  const [expandedAgentCentres, setExpandedAgentCentres] = useState({});
+
   if (selectedAgentReportId) {
     const rep = store.getAgentReferralReport(selectedAgentReportId);
     if (!rep) return null;
@@ -427,45 +429,64 @@ export default function AdminAgentsTab({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 divide-x divide-[#E8EFE5] border-y border-[#E8EFE5]">
-                  <div className="px-5 py-3.5">
-                    <div className="text-sm text-[#496B50]">On-time EMI</div>
-                    <p className={`text-sm font-semibold tabular-nums mt-1 ${onTimeTone}`}>{onTimePct}%</p>
+                <div className="grid grid-cols-2 divide-x divide-[#E8EFE5] border-t border-[#E8EFE5]">
+                  <div className="px-5 py-3">
+                    <div className="text-xs text-[#496B50]">On-time EMI</div>
+                    <p className={`text-sm font-semibold tabular-nums mt-0.5 ${onTimeTone}`}>{onTimePct}%</p>
                   </div>
-                  <div className="px-5 py-3.5">
-                    <div className="text-sm text-[#496B50]">Overdue</div>
-                    <p className={`text-sm font-semibold tabular-nums mt-1 ${overdueTone}`}>
+                  <div className="px-5 py-3">
+                    <div className="text-xs text-[#496B50]">Overdue</div>
+                    <p className={`text-sm font-semibold tabular-nums mt-0.5 ${overdueTone}`}>
                       {overdueCount} {overdueCount === 1 ? 'borrower' : 'borrowers'}
                     </p>
                   </div>
-                  <div className="px-5 py-3.5">
-                    <div className="text-sm text-[#496B50]">Assigned Centres</div>
-                    <div className="flex items-baseline gap-1.5 mt-1">
-                      <span className="text-sm font-semibold text-[#202C24] tabular-nums">
+                </div>
+
+                <div className="px-5 pb-4 pt-2 border-b border-[#E8EFE5]">
+                  <div className="bg-[#202C24] rounded-[14px] p-4">
+                    <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#B6C9B2]">
+                      Assigned Centres
+                    </div>
+                    <div className="flex items-baseline gap-2 mt-1.5">
+                      <span className="text-2xl font-semibold text-white tabular-nums leading-none">
                         {agent.assignedSectors.length}
                       </span>
-                      <span className="text-xs text-[#496B50]">
+                      <span className="text-xs text-[#B6C9B2]">
                         {agent.assignedSectors.length === 1 ? 'centre' : 'centres'}
                       </span>
                     </div>
                     {agent.assignedSectors.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1 mt-1.5">
-                        {agent.assignedSectors.slice(0, 4).map(secId => {
+                      <div className="flex flex-wrap items-center gap-1.5 mt-3">
+                        {(expandedAgentCentres[agent.id]
+                          ? agent.assignedSectors
+                          : agent.assignedSectors.slice(0, 4)
+                        ).map(secId => {
                           const sec = state.sectors.find(s => s.id === secId);
                           return (
                             <span
                               key={secId}
                               title={sec ? `${secId}: ${sec.name}` : secId}
-                              className="px-1.5 py-0.5 rounded bg-[#E8EFE5] text-[#202C24] text-[11px] font-medium tabular-nums"
+                              className="px-2.5 py-1 rounded-[7px] bg-white/10 text-white text-xs font-medium tabular-nums"
                             >
                               {secId.replace(/^SEC-/, '')}
                             </span>
                           );
                         })}
                         {agent.assignedSectors.length > 4 && (
-                          <span className="px-1.5 py-0.5 rounded border border-[#B6C9B2] text-[#496B50] text-[11px] font-medium tabular-nums">
-                            +{agent.assignedSectors.length - 4}
-                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedAgentCentres(prev => ({
+                                ...prev,
+                                [agent.id]: !prev[agent.id],
+                              }))
+                            }
+                            className="px-2.5 py-1 rounded-[7px] border border-white/25 text-[#B6C9B2] hover:text-white hover:border-white/50 text-xs font-medium tabular-nums transition-colors cursor-pointer"
+                          >
+                            {expandedAgentCentres[agent.id]
+                              ? 'Less'
+                              : `+${agent.assignedSectors.length - 4}`}
+                          </button>
                         )}
                       </div>
                     )}
