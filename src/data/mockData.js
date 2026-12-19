@@ -1810,7 +1810,7 @@ export const INITIAL_DATA = {
     },
     {
       "id": "CLI-106",
-      "name": "KALIMUTH",
+      "name": "KALIMUTHU",
       "mobile": "8838871470",
       "address": "VARAVANI",
       "sectorId": "SEC-23",
@@ -31538,7 +31538,7 @@ export const INITIAL_DATA = {
     {
       "id": "LN-2026-106",
       "clientId": "CLI-106",
-      "clientName": "KALIMUTH",
+      "clientName": "KALIMUTHU",
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,

@@ -3,7 +3,7 @@ import { INITIAL_DATA } from '../data/mockData.js';
 
 export class StateManager {
   constructor() {
-    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V4';
+    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V5';
     this.state = this.loadState();
     this.subscribers = [];
     this.initSchedulesIfNeeded();
