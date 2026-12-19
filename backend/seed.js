@@ -1,4 +1,4 @@
-// Initialize all MongoDB collections and seed starter data from src/data/mockData.js
+// Initialize all MongoDB collections and seed data from src/data/excelData.js
 // Run: node backend/seed.js
 require('dotenv').config();
 const fs = require('fs');
@@ -35,7 +35,7 @@ async function seed() {
   await initCollections();
 
   const mockSource = fs
-    .readFileSync(path.join(__dirname, '..', 'src', 'data', 'mockData.js'), 'utf8')
+    .readFileSync(path.join(__dirname, '..', 'src', 'data', 'excelData.js'), 'utf8')
     .replace(/\bexport\s+const\s+INITIAL_DATA\b/, 'var INITIAL_DATA');
   const sandbox = {};
   vm.runInNewContext(mockSource, sandbox);

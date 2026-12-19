@@ -1,5 +1,5 @@
 // Dream Finance System - Central Reactive State Store & Business Logic
-import { INITIAL_DATA } from '../data/mockData.js';
+import { INITIAL_DATA } from '../data/excelData.js';
 
 export class StateManager {
   constructor() {
