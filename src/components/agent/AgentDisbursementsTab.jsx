@@ -86,8 +86,8 @@ export default function AgentDisbursementsTab({ state, agent, onConfirmDisbursem
                     className="space-y-3 pt-2 border-t border-[#E8EFE5]"
                   >
                     <div>
-                      <label className="block text-xs font-medium text-[#202C24] mb-1">
-                        Disbursement Date *
+                      <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">
+                        Disbursement Date
                       </label>
                       <input
                         type="date"

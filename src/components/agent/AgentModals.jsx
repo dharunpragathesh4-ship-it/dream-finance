@@ -253,7 +253,7 @@ export default function AgentModals({
             </div>
             <form onSubmit={handleRespondQuerySubmit} className="space-y-3">
               <div>
-                <label className="block text-sm font-medium text-[#202C24] mb-1">Written Response *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Written Response</label>
                 <textarea
                   required
                   rows={3}
@@ -264,7 +264,7 @@ export default function AgentModals({
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#202C24] mb-1">Action Plan *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Action Plan</label>
                 <input
                   type="text"
                   required
@@ -301,7 +301,7 @@ export default function AgentModals({
 
             <form onSubmit={handleNewSectorSubmit} className="space-y-3">
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Centre Name *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Centre Name</label>
                 <input
                   type="text"
                   required

@@ -106,7 +106,7 @@ export default function AgentNewLoanTab({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Applicant Full Name: *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">Applicant Full Name</label>
                 <input
                   type="text"
                   required
@@ -116,7 +116,7 @@ export default function AgentNewLoanTab({
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Mobile Number: *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">Mobile Number</label>
                 <input
                   type="tel"
                   required
@@ -126,7 +126,7 @@ export default function AgentNewLoanTab({
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Offline Verification Status *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">Offline Verification Status</label>
                 <select
                   required
                   value={wizVerificationStatus}
@@ -138,7 +138,7 @@ export default function AgentNewLoanTab({
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Assigned Centre: *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">Assigned Centre</label>
                 <select
                   required
                   value={wizSector}
@@ -151,7 +151,7 @@ export default function AgentNewLoanTab({
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Residential Address: *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">Residential Address</label>
                 <input
                   type="text"
                   required
@@ -161,7 +161,7 @@ export default function AgentNewLoanTab({
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Primary Occupation / Trade: *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">Primary Occupation / Trade</label>
                 <input
                   type="text"
                   required
@@ -171,7 +171,7 @@ export default function AgentNewLoanTab({
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Loan Cycle Selection: *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">Loan Cycle Selection</label>
                 <select
                   required
                   value={wizCycle}
@@ -187,8 +187,8 @@ export default function AgentNewLoanTab({
               </div>
               {wizCycle === 'CYCLE-A' && (
                 <div>
-                  <label className="block text-sm font-bold text-[#202C24] mb-1">
-                    Cycle A Initial Amount: *
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">
+                    Cycle A Initial Amount
                   </label>
                   <select
                     required
@@ -253,7 +253,7 @@ export default function AgentNewLoanTab({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Field Visit Date *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">Field Visit Date</label>
                 <input
                   type="date"
                   required
@@ -272,7 +272,7 @@ export default function AgentNewLoanTab({
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Agent Field Assessment &amp; Recommendation: *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1.5">Agent Field Assessment &amp; Recommendation</label>
                 <textarea
                   rows={2}
                   required

@@ -99,7 +99,7 @@ export default function AdminModals({
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#202C24] mb-1">Outcome / Notes *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Outcome / Notes</label>
                 <textarea
                   required
                   rows={3}
@@ -148,7 +148,7 @@ export default function AdminModals({
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#202C24] mb-1">Issue Details *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Issue Details</label>
                 <textarea
                   required
                   rows={3}
@@ -246,7 +246,7 @@ export default function AdminModals({
 
             <form onSubmit={submitNewAgent} className="space-y-3">
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Agent Full Name *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Agent Full Name</label>
                 <input
                   type="text"
                   required
@@ -257,7 +257,7 @@ export default function AdminModals({
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Mobile Number (Login ID) *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Mobile Number (Login ID)</label>
                 <input
                   type="tel"
                   required
@@ -268,7 +268,7 @@ export default function AdminModals({
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Initial Password *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Initial Password</label>
                 <input
                   type="password"
                   required
@@ -324,7 +324,7 @@ export default function AdminModals({
 
             <form onSubmit={submitNewSector} className="space-y-3">
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Centre Name *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Centre Name</label>
                 <input
                   type="text"
                   required
@@ -386,7 +386,7 @@ export default function AdminModals({
 
             <form onSubmit={submitNewCycle} className="space-y-3">
               <div>
-                <label className="block text-sm font-bold text-[#202C24] mb-1">Cycle Name *</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Cycle Name</label>
                 <input
                   type="text"
                   required
@@ -397,7 +397,7 @@ export default function AdminModals({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-sm font-bold text-[#202C24] mb-1">Principal (₹) *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Principal (₹)</label>
                   <input
                     type="number"
                     required
@@ -408,7 +408,7 @@ export default function AdminModals({
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-[#202C24] mb-1">Interest (₹) *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Interest (₹)</label>
                   <input
                     type="number"
                     required
@@ -421,7 +421,7 @@ export default function AdminModals({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-sm font-bold text-[#202C24] mb-1">Tenure (weeks) *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Tenure (weeks)</label>
                   <input
                     type="number"
                     required
@@ -432,7 +432,7 @@ export default function AdminModals({
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-[#202C24] mb-1">Weekly EMI (₹) *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">Weekly EMI (₹)</label>
                   <input
                     type="number"
                     required
