@@ -18,10 +18,11 @@ export default function AgentPendingReportTab({ state, agent }) {
 
     const client = state.clients.find(c => c.id === loan.clientId) || { name: loan.clientName, mobile: '—' };
     const sector = state.sectors.find(s => s.id === loan.sectorId) || { name: loan.sectorId };
-    const pendingAmount = overdueInsts.reduce(
-      (sum, inst) => sum + Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0),
-      0
-    );
+    const pendingAmount = overdueInsts.reduce((sum, inst) => {
+      const emiTotal = Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0);
+      const paid = Number(inst.paidAmount || 0);
+      return sum + Math.max(0, emiTotal - paid);
+    }, 0);
 
     pendingRows.push({
       loanId: loan.id,

@@ -71,7 +71,7 @@ export class StateManager {
         modified = true;
       } else {
         loan.schedule.forEach(inst => {
-          if (inst.status !== 'Paid' && inst.status !== 'Missed' && inst.dueDate && inst.dueDate < todayStr) {
+          if (inst.status !== 'Paid' && inst.status !== 'Missed' && inst.status !== 'Partial' && inst.dueDate && inst.dueDate < todayStr) {
             inst.status = 'Missed';
             if (!inst.missedReason) inst.missedReason = 'Overdue payment';
             modified = true;
@@ -135,10 +135,20 @@ export class StateManager {
     let totalPaidWeeks = 0;
 
     loan.schedule.forEach(inst => {
+      const emiTotal = Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0);
+      const instP = Number(inst.principal ?? loan.principalPerWeek ?? 0);
+      const instI = Number(inst.interest ?? loan.interestPerWeek ?? Math.max(0, emiTotal - instP));
+
       if (inst.status === 'Paid') {
-        paidPrincipal += Number(inst.principal);
-        paidInterest += Number(inst.interest);
+        paidPrincipal += instP;
+        paidInterest += instI;
         totalPaidWeeks++;
+      } else if (Number(inst.paidAmount || 0) > 0 && emiTotal > 0) {
+        const partialAmt = Math.min(emiTotal, Number(inst.paidAmount));
+        const pPart = Math.round((partialAmt * instP) / emiTotal);
+        const iPart = Math.max(0, partialAmt - pPart);
+        paidPrincipal += pPart;
+        paidInterest += iPart;
       }
     });
 
@@ -168,7 +178,7 @@ export class StateManager {
     }
   }
 
-  recordCollection({ loanId, weekNumber, mode, denominations, referenceId, agentId }) {
+  recordCollection({ loanId, weekNumber, mode, denominations, referenceId, agentId, amount }) {
     const loan = this.state.loans.find(l => l.id === loanId);
     if (!loan) throw new Error("Loan not found");
 
@@ -179,6 +189,18 @@ export class StateManager {
       throw new Error("This EMI installment has already been paid and acknowledged.");
     }
 
+    const emiTotal = Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0);
+    const alreadyPaid = Number(inst.paidAmount || 0);
+    const remainingDue = Math.max(0, emiTotal - alreadyPaid);
+    if (remainingDue <= 0) {
+      throw new Error("No remaining balance on this installment.");
+    }
+
+    const collectAmt = amount != null ? Number(amount) : remainingDue;
+    if (!Number.isFinite(collectAmt) || collectAmt <= 0 || collectAmt > remainingDue) {
+      throw new Error(`Collection amount must be between ₹1 and ₹${remainingDue}.`);
+    }
+
     const client = this.state.clients.find(c => c.id === loan.clientId) || { name: loan.clientName, mobile: "9876543210" };
     const agent = this.state.agents.find(a => a.id === agentId) || { name: "Collection Agent", id: agentId };
     const sector = this.state.sectors.find(s => s.id === loan.sectorId) || { name: "Rameswaram Centre" };
@@ -187,7 +209,13 @@ export class StateManager {
     const receiptNumber = `DFC-REC-2026-${String(receiptSeq).padStart(4, '0')}`;
     const nowStr = new Date().toISOString().replace('T', ' ').substring(0, 19);
 
-    inst.status = 'Paid';
+    const instPrincipal = Number(inst.principal ?? loan.principalPerWeek ?? 0);
+    const principalPart = emiTotal > 0 ? Math.round((collectAmt * instPrincipal) / emiTotal) : 0;
+    const interestPart = Math.max(0, collectAmt - principalPart);
+
+    const newPaidAmount = alreadyPaid + collectAmt;
+    inst.paidAmount = newPaidAmount;
+    inst.status = newPaidAmount >= emiTotal ? 'Paid' : 'Partial';
     inst.paidDate = nowStr.substring(0, 10);
     inst.receiptNo = receiptNumber;
     inst.mode = mode;
@@ -204,9 +232,9 @@ export class StateManager {
       clientMobile: client.mobile,
       sectorName: sector.name,
       weekNumber: inst.week,
-      amount: inst.emi,
-      principalPart: inst.principal,
-      interestPart: inst.interest,
+      amount: collectAmt,
+      principalPart,
+      interestPart,
       paymentDate: nowStr,
       mode,
       denominations: mode === 'Cash' ? denominations : null,
@@ -617,23 +645,25 @@ export class StateManager {
 
           if (loan.schedule) {
             loan.schedule.forEach(inst => {
-              if (inst.status === 'Paid') {
-                const emiVal = Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0);
-                const pVal = inst.principal != null
+              const emiVal = Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0);
+              const collectedAmt = inst.status === 'Paid' ? emiVal : Number(inst.paidAmount || 0);
+              if (collectedAmt > 0) {
+                const instP = inst.principal != null
                   ? Number(inst.principal)
                   : loan.principalPerWeek != null
                     ? Number(loan.principalPerWeek)
                     : loan.totalRepayable > 0
                       ? Math.round((emiVal * loan.principal) / loan.totalRepayable)
                       : 0;
-                const iVal = inst.interest != null
-                  ? Number(inst.interest)
-                  : loan.interestPerWeek != null
-                    ? Number(loan.interestPerWeek)
-                    : Math.max(0, emiVal - pVal);
+                const pVal = inst.status === 'Paid'
+                  ? instP
+                  : emiVal > 0
+                    ? Math.round((collectedAmt * instP) / emiVal)
+                    : 0;
+                const iVal = Math.max(0, collectedAmt - pVal);
                 principalCollected += Number.isFinite(pVal) ? pVal : 0;
                 interestCollected += Number.isFinite(iVal) ? iVal : 0;
-                totalEmiCollected += Number.isFinite(emiVal) ? emiVal : 0;
+                totalEmiCollected += Number.isFinite(collectedAmt) ? collectedAmt : 0;
               }
             });
           }

@@ -3,6 +3,9 @@ import React from 'react';
 export default function AgentModals({
   state,
   collectTarget,
+  collectAmount,
+  setCollectAmount,
+  collectMaxAmount,
   collectLoan,
   collectClient,
   setCollectTarget,
@@ -62,14 +65,35 @@ export default function AgentModals({
             </div>
 
             <form onSubmit={handleCollectionSubmit} className="p-6 space-y-4 text-sm">
-              <div className="p-3 bg-[#E8EFE5] rounded-xl border border-[#B6C9B2] flex justify-between items-center">
-                <div>
-                  <p className="text-[#496B50] font-semibold">Weekly EMI:</p>
-                  <p className="text-xs text-[#496B50]">
-                    Principal: ₹{collectLoan.principalPerWeek} | Interest: ₹{collectLoan.interestPerWeek}
-                  </p>
+              <div className="p-3 bg-[#E8EFE5] rounded-xl border border-[#B6C9B2] space-y-2.5">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <p className="text-[#496B50] font-semibold">Amount Due (Week {collectTarget.weekNumber}):</p>
+                    <p className="text-xs text-[#496B50]">
+                      Weekly EMI: ₹{collectLoan.weeklyEmi} · Max Collectible: ₹{collectMaxAmount}
+                    </p>
+                  </div>
+                  <p className="text-2xl font-semibold text-[#202C24] tabular-nums">₹{collectAmount}</p>
                 </div>
-                <p className="text-2xl font-semibold text-[#202C24] tabular-nums">₹{collectLoan.weeklyEmi}</p>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">
+                    Amount Paying Now (Partial Allowed)
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max={collectMaxAmount}
+                    required
+                    value={collectAmount}
+                    onChange={e => setCollectAmount(Math.min(collectMaxAmount, Math.max(0, Number(e.target.value || 0))))}
+                    className="w-full bg-white border border-[#B6C9B2] rounded-lg px-3 py-2 font-bold text-[#202C24] tabular-nums"
+                  />
+                  {collectAmount > 0 && collectAmount < collectMaxAmount && (
+                    <p className="text-xs text-[#B93822] font-medium mt-1 tabular-nums">
+                      Partial payment: ₹{(collectMaxAmount - collectAmount).toLocaleString('en-IN')} will remain overdue on Week {collectTarget.weekNumber}.
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div>

@@ -13,9 +13,10 @@ export default function AgentDayByDayReportTab({ state, agent }) {
     const sectorName = sector ? sector.name : loan.sectorId;
 
     for (const inst of loan.schedule || []) {
-      if (inst.status !== 'Paid' || !inst.paidDate) continue;
+      const emiTotal = Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0);
+      const amount = inst.status === 'Paid' ? emiTotal : Number(inst.paidAmount || 0);
+      if (amount <= 0 || !inst.paidDate) continue;
       const dateStr = String(inst.paidDate).slice(0, 10);
-      const amount = Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0);
 
       if (!dateMap.has(dateStr)) {
         dateMap.set(dateStr, {

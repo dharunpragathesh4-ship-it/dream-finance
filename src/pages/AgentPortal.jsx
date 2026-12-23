@@ -43,6 +43,8 @@ export default function AgentPortal() {
   const [referralFilters, setReferralFilters] = useState({ status: 'All', centre: 'All' });
 
   const [collectTarget, setCollectTarget] = useState(null);
+  const [collectAmount, setCollectAmount] = useState(0);
+  const [collectMaxAmount, setCollectMaxAmount] = useState(0);
   const [paymentMode, setPaymentMode] = useState('Cash');
   const [denoms, setDenoms] = useState(getInitialDenoms(875));
   const [upiTxnId, setUpiTxnId] = useState('');
@@ -84,9 +86,16 @@ export default function AgentPortal() {
       showToast('Loan not found', 'error');
       return;
     }
+    const inst = (loan.schedule || []).find(s => s.week === Number(weekNumber));
+    const emiTotal = Number(inst?.emi ?? inst?.amount ?? loan.weeklyEmi ?? 0);
+    const alreadyPaid = inst?.status === 'Paid' ? emiTotal : Number(inst?.paidAmount || 0);
+    const remainingDue = Math.max(0, emiTotal - alreadyPaid);
+
     setCollectTarget({ loanId, weekNumber });
+    setCollectAmount(remainingDue);
+    setCollectMaxAmount(remainingDue);
     setPaymentMode('Cash');
-    setDenoms(getInitialDenoms(loan.weeklyEmi));
+    setDenoms(getInitialDenoms(remainingDue));
     setUpiTxnId('');
     setAgentAck(false);
   };
@@ -140,6 +149,7 @@ export default function AgentPortal() {
         denominations: paymentMode === 'Cash' ? denoms : null,
         referenceId: refId,
         agentId: currentAgentId,
+        amount: Number(collectAmount),
       });
       setCollectTarget(null);
       openReceiptModal(receipt.receiptNumber);
@@ -469,6 +479,9 @@ export default function AgentPortal() {
       <AgentModals
         state={state}
         collectTarget={collectTarget}
+        collectAmount={collectAmount}
+        setCollectAmount={setCollectAmount}
+        collectMaxAmount={collectMaxAmount}
         collectLoan={collectLoan}
         collectClient={collectClient}
         setCollectTarget={setCollectTarget}
