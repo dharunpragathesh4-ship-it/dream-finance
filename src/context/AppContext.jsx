@@ -102,13 +102,16 @@ export function AppProvider({ children }) {
     window.scrollTo(0, 0);
   }, []);
 
+  const LOAN_TABS = ['collections', 'overdue', 'disbursements', 'new_loan'];
+  const REPORT_TABS = ['active_clients', 'day_by_day_report', 'pending_report', 'referral_report', 'cash_recon'];
+
   const setAgentSection = useCallback((section) => {
     setAgentSectionState(section);
     setAgentTabState(prev => {
-      if (section === 'loans' && !['collections', 'new_loan'].includes(prev)) {
+      if (section === 'loans' && !LOAN_TABS.includes(prev)) {
         return 'collections';
       }
-      if (section === 'reports' && !['active_clients', 'referral_report', 'cash_recon'].includes(prev)) {
+      if (section === 'reports' && !REPORT_TABS.includes(prev)) {
         return 'active_clients';
       }
       return prev;
@@ -118,7 +121,7 @@ export function AppProvider({ children }) {
 
   const setAgentTab = useCallback((tab) => {
     setAgentTabState(tab);
-    setAgentSectionState(['collections', 'new_loan'].includes(tab) ? 'loans' : 'reports');
+    setAgentSectionState(LOAN_TABS.includes(tab) ? 'loans' : 'reports');
   }, []);
 
   const openReceiptModal = useCallback((receiptNumber) => {
