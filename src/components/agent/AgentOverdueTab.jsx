@@ -107,7 +107,7 @@ export default function AgentOverdueTab({ state, agent, onOpenCollectModal }) {
                     <h4 className="text-sm font-semibold text-[#202C24] truncate">{client.name}</h4>
                     <p className="text-xs text-[#496B50] mt-0.5 truncate">{sector.name}</p>
                   </div>
-                  <span className="text-xs font-bold text-[#B93822] shrink-0 tabular-nums">
+                  <span className="text-xs font-bold text-black shrink-0 tabular-nums">
                     {overdueInsts.length} {overdueInsts.length === 1 ? 'EMI' : 'EMIs'}
                   </span>
                 </div>
