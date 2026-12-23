@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { formatMonthLabel, formatShortDate } from '../../utils/formatters.js';
 
 export default function AgentReferralReportTab({
@@ -8,6 +8,7 @@ export default function AgentReferralReportTab({
   setReferralFilters,
   onOpenRespondQueryModal,
 }) {
+  const [showAllCentres, setShowAllCentres] = useState(false);
   const rep = store.getAgentReferralReport(agent.id);
   if (!rep) return null;
 
@@ -64,32 +65,54 @@ export default function AgentReferralReportTab({
       </div>
 
       <div className="rounded-[20px] border border-[#B6C9B2] overflow-hidden bg-white">
-        <div className="bg-[#202C24] text-white px-6 py-5 flex flex-wrap items-start justify-between gap-4">
-          <div>
+        <div className="bg-[#202C24] text-white px-6 py-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <h4 className="text-xl font-semibold text-white">{agent.name}</h4>
-              <span className="text-sm text-[#B6C9B2] tabular-nums">{agent.id}</span>
+              <span className="text-xs text-[#B6C9B2] tabular-nums">{agent.id}</span>
               {isAutoFlagged && (
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#B93822] text-white">Review Flagged</span>
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#B93822] text-white">
+                  Review Flagged
+                </span>
               )}
             </div>
-            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#B6C9B2]">
+            <div className="flex items-center gap-4 text-xs text-[#B6C9B2]">
               <span>
-                Centres:{' '}
-                <strong className="text-white font-medium">
-                  {assignedCentreNames.length > 0 ? assignedCentreNames.join(', ') : 'None'}
-                </strong>
+                Joined <strong className="text-white font-medium tabular-nums">{formatShortDate(agent.joinedDate)}</strong>
               </span>
               <span>
-                Joined: <strong className="text-white font-medium tabular-nums">{formatShortDate(agent.joinedDate)}</strong>
+                Avg On-Time <strong className="text-white font-semibold tabular-nums">{fairness.centreAvgOnTimePct}%</strong>
               </span>
             </div>
           </div>
-          <div className="text-left sm:text-right text-sm text-[#B6C9B2]">
-            <div>
-              Centre Avg On-Time: <strong className="text-white tabular-nums">{fairness.centreAvgOnTimePct}%</strong>
-            </div>
-            {isAutoFlagged && <div className="mt-1 text-xs text-[#B6C9B2]">{flagReasons[0]}</div>}
+
+          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            <span className="text-xs text-[#B6C9B2] mr-1">
+              Centres ({assignedCentreNames.length}):
+            </span>
+            {assignedCentreNames.length === 0 ? (
+              <span className="text-xs text-white/80">None</span>
+            ) : (
+              <>
+                {(showAllCentres ? assignedCentreNames : assignedCentreNames.slice(0, 3)).map(name => (
+                  <span
+                    key={name}
+                    className="px-2.5 py-0.5 rounded-full bg-white/10 text-white text-[11px] font-medium"
+                  >
+                    {name}
+                  </span>
+                ))}
+                {assignedCentreNames.length > 3 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllCentres(prev => !prev)}
+                    className="px-2.5 py-0.5 rounded-full border border-white/25 text-[#B6C9B2] hover:text-white hover:border-white/50 text-[11px] font-medium transition-colors cursor-pointer"
+                  >
+                    {showAllCentres ? 'Show less' : `+${assignedCentreNames.length - 3} View more`}
+                  </button>
+                )}
+              </>
+            )}
           </div>
         </div>
 
