@@ -64,10 +64,19 @@ export class StateManager {
 
   initSchedulesIfNeeded() {
     let modified = false;
+    const todayStr = new Date().toISOString().slice(0, 10);
     this.state.loans.forEach(loan => {
       if (!loan.schedule || loan.schedule.length === 0) {
         loan.schedule = this.generateScheduleForLoan(loan);
         modified = true;
+      } else {
+        loan.schedule.forEach(inst => {
+          if (inst.status !== 'Paid' && inst.status !== 'Missed' && inst.dueDate && inst.dueDate < todayStr) {
+            inst.status = 'Missed';
+            if (!inst.missedReason) inst.missedReason = 'Overdue payment';
+            modified = true;
+          }
+        });
       }
       this.recalculateLoan(loan);
     });

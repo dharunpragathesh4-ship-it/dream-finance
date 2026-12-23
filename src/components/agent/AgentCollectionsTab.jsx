@@ -9,6 +9,7 @@ export default function AgentCollectionsTab({
   onOpenNonPaymentModal,
   onOpenReceiptModal,
 }) {
+  const todayStr = new Date().toISOString().slice(0, 10);
   const todayDayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
   const isCollectionDay = (sector) =>
     Array.isArray(sector?.collectionDays) &&
@@ -21,11 +22,17 @@ export default function AgentCollectionsTab({
   const activeSectorFilter =
     selectedSectorId !== 'ALL' && todaySectorIds.has(selectedSectorId) ? selectedSectorId : 'ALL';
 
+  const getCurrentDayInstalment = (loan) =>
+    (loan.schedule || []).find(
+      s => s.status !== 'Paid' && s.status !== 'Missed' && s.dueDate >= todayStr
+    ) || (loan.schedule || []).find(s => s.status === 'Paid' && s.paidDate === todayStr);
+
   const eligibleLoans = state.loans.filter(l => {
     if (l.status !== 'Active') return false;
     if (!todaySectorIds.has(l.sectorId)) return false;
     if (activeSectorFilter !== 'ALL' && l.sectorId !== activeSectorFilter) return false;
-    return agent.assignedSectors.includes(l.sectorId) || l.agentId === agent.id;
+    if (!(agent.assignedSectors.includes(l.sectorId) || l.agentId === agent.id)) return false;
+    return Boolean(getCurrentDayInstalment(l));
   });
 
   const allAgentLoansCount = state.loans.filter(
@@ -85,10 +92,7 @@ export default function AgentCollectionsTab({
           {eligibleLoans.map(loan => {
             const client = state.clients.find(c => c.id === loan.clientId) || { name: loan.clientName, mobile: '—' };
             const sector = state.sectors.find(s => s.id === loan.sectorId) || { name: '—' };
-            const currentInstalment =
-              loan.schedule.find(s => s.status === 'Due Today' || s.week === loan.totalPaidWeeks + 1) ||
-              loan.schedule[loan.totalPaidWeeks] ||
-              loan.schedule[0];
+            const currentInstalment = getCurrentDayInstalment(loan) || loan.schedule[0];
             const isPaid = currentInstalment && currentInstalment.status === 'Paid';
             const isMissed = currentInstalment && currentInstalment.status === 'Missed';
 

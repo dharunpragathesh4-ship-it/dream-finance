@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext.jsx';
 import AgentCollectionsTab from '../components/agent/AgentCollectionsTab.jsx';
+import AgentOverdueTab from '../components/agent/AgentOverdueTab.jsx';
 import AgentNewLoanTab, { QUESTIONNAIRE_SECTIONS } from '../components/agent/AgentNewLoanTab.jsx';
 import AgentActiveClientsTab from '../components/agent/AgentActiveClientsTab.jsx';
 import AgentReferralReportTab from '../components/agent/AgentReferralReportTab.jsx';
@@ -245,10 +246,20 @@ export default function AgentPortal() {
 
   const activeTabCls = 'bg-[#496B50] text-white border border-[#496B50]';
   const inactiveTabCls = 'bg-white text-[#202C24] border border-[#B6C9B2]';
+  const overdueLoansCount = state.loans.filter(l => {
+    if (l.status !== 'Active') return false;
+    if (!(agent.assignedSectors.includes(l.sectorId) || l.agentId === agent.id)) return false;
+    const todayStr = new Date().toISOString().slice(0, 10);
+    return (l.schedule || []).some(
+      s => s.status !== 'Paid' && (s.status === 'Missed' || (s.dueDate && s.dueDate < todayStr))
+    );
+  }).length;
+
   const sectionTabs =
     agentSection === 'loans'
       ? [
           { id: 'collections', label: "Today's Collections & Centres" },
+          { id: 'overdue', label: overdueLoansCount > 0 ? `Overdue (${overdueLoansCount})` : 'Overdue' },
           { id: 'new_loan', label: 'New Loan Request' },
         ]
       : [
@@ -363,6 +374,13 @@ export default function AgentPortal() {
             onOpenCollectModal={openCollectModal}
             onOpenNonPaymentModal={openNonPaymentModal}
             onOpenReceiptModal={openReceiptModal}
+          />
+        )}
+        {agentTab === 'overdue' && (
+          <AgentOverdueTab
+            state={state}
+            agent={agent}
+            onOpenCollectModal={openCollectModal}
           />
         )}
         {agentTab === 'new_loan' && (
