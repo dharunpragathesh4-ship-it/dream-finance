@@ -52,8 +52,8 @@ export default function AgentActiveClientsTab({ store }) {
                   <td className="py-2.5 px-3 text-right font-semibold text-[#202C24] whitespace-nowrap">
                     {l ? `₹${Number(l.weeklyEmi).toLocaleString('en-IN')}` : '-'}
                   </td>
-                  <td className="py-2.5 px-3 text-[#496B50] whitespace-nowrap">
-                    {l ? `${l.totalPaidWeeks} of ${l.tenureWeeks} wks` : '-'}
+                  <td className="py-2.5 px-3 font-bold text-[#202C24] whitespace-nowrap">
+                    {l ? `${l.totalPaidWeeks}/${l.tenureWeeks}` : '-'}
                   </td>
                   <td className={`py-2.5 px-3 text-right font-semibold whitespace-nowrap ${l ? 'text-[#202C24]' : 'text-[#496B50]'}`}>
                     {l ? `₹${Number(l.totalOutstanding).toLocaleString('en-IN')}` : '₹0'}
