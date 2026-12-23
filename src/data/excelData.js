@@ -3242,8 +3242,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-01",
@@ -3253,11 +3253,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 15,
       "totalPaidAmount": 13125,
-      "paidPrincipal": 8808,
-      "paidInterest": 4317,
-      "outstandingPrincipal": 1392,
-      "outstandingInterest": 683,
-      "totalOutstanding": 2075,
+      "paidPrincipal": 7650,
+      "paidInterest": 5475,
+      "outstandingPrincipal": 2550,
+      "outstandingInterest": 1825,
+      "totalOutstanding": 4375,
       "nextCollectionDate": "2026-12-22",
       "currentWeekNumber": 16,
       "schedule": [
@@ -3271,8 +3271,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -3284,8 +3284,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -3297,8 +3297,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -3310,8 +3310,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -3323,8 +3323,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -3336,8 +3336,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -3349,8 +3349,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -3362,8 +3362,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -3375,8 +3375,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -3388,8 +3388,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -3401,8 +3401,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -3414,8 +3414,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -3427,8 +3427,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -3440,8 +3440,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -3453,8 +3453,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -3466,8 +3466,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -3479,8 +3479,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -3492,8 +3492,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -3505,8 +3505,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -3518,12 +3518,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-004",
@@ -3532,8 +3532,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-01",
@@ -3543,11 +3543,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 15,
       "totalPaidAmount": 13125,
-      "paidPrincipal": 8808,
-      "paidInterest": 4317,
-      "outstandingPrincipal": 1392,
-      "outstandingInterest": 683,
-      "totalOutstanding": 2075,
+      "paidPrincipal": 7650,
+      "paidInterest": 5475,
+      "outstandingPrincipal": 2550,
+      "outstandingInterest": 1825,
+      "totalOutstanding": 4375,
       "nextCollectionDate": "2026-12-22",
       "currentWeekNumber": 16,
       "schedule": [
@@ -3561,8 +3561,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -3574,8 +3574,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -3587,8 +3587,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -3600,8 +3600,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -3613,8 +3613,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -3626,8 +3626,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -3639,8 +3639,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -3652,8 +3652,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -3665,8 +3665,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -3678,8 +3678,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -3691,8 +3691,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -3704,8 +3704,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -3717,8 +3717,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -3730,8 +3730,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -3743,8 +3743,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -3756,8 +3756,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -3769,8 +3769,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -3782,8 +3782,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -3795,8 +3795,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -3808,12 +3808,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-005",
@@ -3822,8 +3822,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-01",
@@ -3833,11 +3833,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 15,
       "totalPaidAmount": 13125,
-      "paidPrincipal": 8808,
-      "paidInterest": 4317,
-      "outstandingPrincipal": 1392,
-      "outstandingInterest": 683,
-      "totalOutstanding": 2075,
+      "paidPrincipal": 7650,
+      "paidInterest": 5475,
+      "outstandingPrincipal": 2550,
+      "outstandingInterest": 1825,
+      "totalOutstanding": 4375,
       "nextCollectionDate": "2026-12-22",
       "currentWeekNumber": 16,
       "schedule": [
@@ -3851,8 +3851,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -3864,8 +3864,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -3877,8 +3877,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -3890,8 +3890,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -3903,8 +3903,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -3916,8 +3916,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -3929,8 +3929,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -3942,8 +3942,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -3955,8 +3955,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -3968,8 +3968,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -3981,8 +3981,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -3994,8 +3994,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -4007,8 +4007,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -4020,8 +4020,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -4033,8 +4033,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -4046,8 +4046,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -4059,8 +4059,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -4072,8 +4072,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -4085,8 +4085,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -4098,12 +4098,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-006",
@@ -4112,8 +4112,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-01",
@@ -4123,11 +4123,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 15,
       "totalPaidAmount": 13125,
-      "paidPrincipal": 8808,
-      "paidInterest": 4317,
-      "outstandingPrincipal": 1392,
-      "outstandingInterest": 683,
-      "totalOutstanding": 2075,
+      "paidPrincipal": 7650,
+      "paidInterest": 5475,
+      "outstandingPrincipal": 2550,
+      "outstandingInterest": 1825,
+      "totalOutstanding": 4375,
       "nextCollectionDate": "2026-12-22",
       "currentWeekNumber": 16,
       "schedule": [
@@ -4141,8 +4141,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -4154,8 +4154,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -4167,8 +4167,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -4180,8 +4180,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -4193,8 +4193,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -4206,8 +4206,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -4219,8 +4219,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -4232,8 +4232,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -4245,8 +4245,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -4258,8 +4258,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -4271,8 +4271,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -4284,8 +4284,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -4297,8 +4297,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -4310,8 +4310,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -4323,8 +4323,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -4336,8 +4336,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -4349,8 +4349,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -4362,8 +4362,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -4375,8 +4375,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -4388,12 +4388,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-007",
@@ -7952,8 +7952,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-09",
@@ -7963,11 +7963,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 14,
       "totalPaidAmount": 12250,
-      "paidPrincipal": 8220,
-      "paidInterest": 4030,
-      "outstandingPrincipal": 1980,
-      "outstandingInterest": 970,
-      "totalOutstanding": 2950,
+      "paidPrincipal": 7140,
+      "paidInterest": 5110,
+      "outstandingPrincipal": 3060,
+      "outstandingInterest": 2190,
+      "totalOutstanding": 5250,
       "nextCollectionDate": "2026-12-23",
       "currentWeekNumber": 15,
       "schedule": [
@@ -7981,8 +7981,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -7994,8 +7994,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -8007,8 +8007,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -8020,8 +8020,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -8033,8 +8033,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -8046,8 +8046,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -8059,8 +8059,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -8072,8 +8072,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -8085,8 +8085,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -8098,8 +8098,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -8111,8 +8111,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -8124,8 +8124,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -8137,8 +8137,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -8150,8 +8150,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -8163,8 +8163,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -8176,8 +8176,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -8189,8 +8189,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -8202,8 +8202,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -8215,8 +8215,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -8228,12 +8228,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-018",
@@ -8242,8 +8242,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-09",
@@ -8253,11 +8253,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 14,
       "totalPaidAmount": 12250,
-      "paidPrincipal": 8220,
-      "paidInterest": 4030,
-      "outstandingPrincipal": 1980,
-      "outstandingInterest": 970,
-      "totalOutstanding": 2950,
+      "paidPrincipal": 7140,
+      "paidInterest": 5110,
+      "outstandingPrincipal": 3060,
+      "outstandingInterest": 2190,
+      "totalOutstanding": 5250,
       "nextCollectionDate": "2026-12-23",
       "currentWeekNumber": 15,
       "schedule": [
@@ -8271,8 +8271,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -8284,8 +8284,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -8297,8 +8297,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -8310,8 +8310,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -8323,8 +8323,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -8336,8 +8336,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -8349,8 +8349,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -8362,8 +8362,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -8375,8 +8375,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -8388,8 +8388,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -8401,8 +8401,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -8414,8 +8414,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -8427,8 +8427,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -8440,8 +8440,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -8453,8 +8453,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -8466,8 +8466,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -8479,8 +8479,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -8492,8 +8492,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -8505,8 +8505,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -8518,12 +8518,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-019",
@@ -8532,8 +8532,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-09",
@@ -8543,11 +8543,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 14,
       "totalPaidAmount": 12250,
-      "paidPrincipal": 8220,
-      "paidInterest": 4030,
-      "outstandingPrincipal": 1980,
-      "outstandingInterest": 970,
-      "totalOutstanding": 2950,
+      "paidPrincipal": 7140,
+      "paidInterest": 5110,
+      "outstandingPrincipal": 3060,
+      "outstandingInterest": 2190,
+      "totalOutstanding": 5250,
       "nextCollectionDate": "2026-12-23",
       "currentWeekNumber": 15,
       "schedule": [
@@ -8561,8 +8561,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -8574,8 +8574,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -8587,8 +8587,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -8600,8 +8600,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -8613,8 +8613,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -8626,8 +8626,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -8639,8 +8639,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -8652,8 +8652,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -8665,8 +8665,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -8678,8 +8678,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -8691,8 +8691,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -8704,8 +8704,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -8717,8 +8717,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -8730,8 +8730,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -8743,8 +8743,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -8756,8 +8756,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -8769,8 +8769,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -8782,8 +8782,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -8795,8 +8795,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -8808,12 +8808,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-020",
@@ -8822,8 +8822,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-02",
@@ -8833,11 +8833,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 15,
       "totalPaidAmount": 13125,
-      "paidPrincipal": 8808,
-      "paidInterest": 4317,
-      "outstandingPrincipal": 1392,
-      "outstandingInterest": 683,
-      "totalOutstanding": 2075,
+      "paidPrincipal": 7650,
+      "paidInterest": 5475,
+      "outstandingPrincipal": 2550,
+      "outstandingInterest": 1825,
+      "totalOutstanding": 4375,
       "nextCollectionDate": "2026-12-23",
       "currentWeekNumber": 16,
       "schedule": [
@@ -8851,8 +8851,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -8864,8 +8864,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -8877,8 +8877,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -8890,8 +8890,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -8903,8 +8903,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -8916,8 +8916,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -8929,8 +8929,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -8942,8 +8942,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -8955,8 +8955,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -8968,8 +8968,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -8981,8 +8981,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -8994,8 +8994,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -9007,8 +9007,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -9020,8 +9020,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -9033,8 +9033,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -9046,8 +9046,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -9059,8 +9059,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -9072,8 +9072,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -9085,8 +9085,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -9098,12 +9098,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-021",
@@ -9112,8 +9112,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-02",
@@ -9123,11 +9123,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 15,
       "totalPaidAmount": 13125,
-      "paidPrincipal": 8808,
-      "paidInterest": 4317,
-      "outstandingPrincipal": 1392,
-      "outstandingInterest": 683,
-      "totalOutstanding": 2075,
+      "paidPrincipal": 7650,
+      "paidInterest": 5475,
+      "outstandingPrincipal": 2550,
+      "outstandingInterest": 1825,
+      "totalOutstanding": 4375,
       "nextCollectionDate": "2026-12-23",
       "currentWeekNumber": 16,
       "schedule": [
@@ -9141,8 +9141,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -9154,8 +9154,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -9167,8 +9167,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -9180,8 +9180,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -9193,8 +9193,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -9206,8 +9206,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -9219,8 +9219,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -9232,8 +9232,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -9245,8 +9245,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -9258,8 +9258,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -9271,8 +9271,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -9284,8 +9284,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -9297,8 +9297,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -9310,8 +9310,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -9323,8 +9323,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -9336,8 +9336,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -9349,8 +9349,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -9362,8 +9362,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -9375,8 +9375,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -9388,12 +9388,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-022",
@@ -19752,8 +19752,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-08-27",
@@ -19763,11 +19763,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 16,
       "totalPaidAmount": 14000,
-      "paidPrincipal": 9395,
-      "paidInterest": 4605,
-      "outstandingPrincipal": 805,
-      "outstandingInterest": 395,
-      "totalOutstanding": 1200,
+      "paidPrincipal": 8160,
+      "paidInterest": 5840,
+      "outstandingPrincipal": 2040,
+      "outstandingInterest": 1460,
+      "totalOutstanding": 3500,
       "nextCollectionDate": "2026-12-24",
       "currentWeekNumber": 17,
       "schedule": [
@@ -19781,8 +19781,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -19794,8 +19794,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -19807,8 +19807,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -19820,8 +19820,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -19833,8 +19833,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -19846,8 +19846,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -19859,8 +19859,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -19872,8 +19872,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -19885,8 +19885,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -19898,8 +19898,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -19911,8 +19911,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -19924,8 +19924,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -19937,8 +19937,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -19950,8 +19950,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -19963,8 +19963,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -19976,8 +19976,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -19989,8 +19989,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -20002,8 +20002,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -20015,8 +20015,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -20028,12 +20028,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-056",
@@ -20042,8 +20042,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-08-27",
@@ -20053,11 +20053,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 16,
       "totalPaidAmount": 14000,
-      "paidPrincipal": 9395,
-      "paidInterest": 4605,
-      "outstandingPrincipal": 805,
-      "outstandingInterest": 395,
-      "totalOutstanding": 1200,
+      "paidPrincipal": 8160,
+      "paidInterest": 5840,
+      "outstandingPrincipal": 2040,
+      "outstandingInterest": 1460,
+      "totalOutstanding": 3500,
       "nextCollectionDate": "2026-12-24",
       "currentWeekNumber": 17,
       "schedule": [
@@ -20071,8 +20071,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -20084,8 +20084,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -20097,8 +20097,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -20110,8 +20110,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -20123,8 +20123,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -20136,8 +20136,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -20149,8 +20149,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -20162,8 +20162,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -20175,8 +20175,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -20188,8 +20188,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -20201,8 +20201,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -20214,8 +20214,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -20227,8 +20227,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -20240,8 +20240,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -20253,8 +20253,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -20266,8 +20266,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -20279,8 +20279,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -20292,8 +20292,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -20305,8 +20305,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -20318,12 +20318,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-057",
@@ -20332,8 +20332,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-08-27",
@@ -20343,11 +20343,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 16,
       "totalPaidAmount": 14000,
-      "paidPrincipal": 9395,
-      "paidInterest": 4605,
-      "outstandingPrincipal": 805,
-      "outstandingInterest": 395,
-      "totalOutstanding": 1200,
+      "paidPrincipal": 8160,
+      "paidInterest": 5840,
+      "outstandingPrincipal": 2040,
+      "outstandingInterest": 1460,
+      "totalOutstanding": 3500,
       "nextCollectionDate": "2026-12-24",
       "currentWeekNumber": 17,
       "schedule": [
@@ -20361,8 +20361,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -20374,8 +20374,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -20387,8 +20387,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -20400,8 +20400,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -20413,8 +20413,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -20426,8 +20426,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -20439,8 +20439,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -20452,8 +20452,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -20465,8 +20465,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -20478,8 +20478,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -20491,8 +20491,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -20504,8 +20504,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -20517,8 +20517,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -20530,8 +20530,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -20543,8 +20543,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -20556,8 +20556,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -20569,8 +20569,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -20582,8 +20582,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -20595,8 +20595,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -20608,12 +20608,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-058",
@@ -20622,8 +20622,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-08-27",
@@ -20633,11 +20633,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 16,
       "totalPaidAmount": 14000,
-      "paidPrincipal": 9395,
-      "paidInterest": 4605,
-      "outstandingPrincipal": 805,
-      "outstandingInterest": 395,
-      "totalOutstanding": 1200,
+      "paidPrincipal": 8160,
+      "paidInterest": 5840,
+      "outstandingPrincipal": 2040,
+      "outstandingInterest": 1460,
+      "totalOutstanding": 3500,
       "nextCollectionDate": "2026-12-24",
       "currentWeekNumber": 17,
       "schedule": [
@@ -20651,8 +20651,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -20664,8 +20664,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -20677,8 +20677,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -20690,8 +20690,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -20703,8 +20703,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -20716,8 +20716,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -20729,8 +20729,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -20742,8 +20742,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -20755,8 +20755,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -20768,8 +20768,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -20781,8 +20781,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -20794,8 +20794,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -20807,8 +20807,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -20820,8 +20820,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -20833,8 +20833,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -20846,8 +20846,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -20859,8 +20859,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -20872,8 +20872,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -20885,8 +20885,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -20898,12 +20898,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-059",
@@ -34462,8 +34462,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-18",
@@ -34473,11 +34473,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 11,
       "totalPaidAmount": 9625,
-      "paidPrincipal": 6459,
-      "paidInterest": 3166,
-      "outstandingPrincipal": 3741,
-      "outstandingInterest": 1834,
-      "totalOutstanding": 5575,
+      "paidPrincipal": 5610,
+      "paidInterest": 4015,
+      "outstandingPrincipal": 4590,
+      "outstandingInterest": 3285,
+      "totalOutstanding": 7875,
       "nextCollectionDate": "2026-11-27",
       "currentWeekNumber": 10,
       "schedule": [
@@ -34491,8 +34491,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -34504,8 +34504,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -34517,8 +34517,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -34530,8 +34530,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -34543,8 +34543,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -34556,8 +34556,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -34569,8 +34569,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -34582,8 +34582,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -34595,8 +34595,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -34609,8 +34609,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -34623,8 +34623,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -34636,8 +34636,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -34649,8 +34649,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -34662,8 +34662,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -34675,8 +34675,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -34688,8 +34688,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -34701,8 +34701,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -34714,8 +34714,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -34727,8 +34727,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -34740,12 +34740,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-100",
@@ -34754,8 +34754,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-25",
@@ -34765,11 +34765,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 11,
       "totalPaidAmount": 9625,
-      "paidPrincipal": 6459,
-      "paidInterest": 3166,
-      "outstandingPrincipal": 3741,
-      "outstandingInterest": 1834,
-      "totalOutstanding": 5575,
+      "paidPrincipal": 5610,
+      "paidInterest": 4015,
+      "outstandingPrincipal": 4590,
+      "outstandingInterest": 3285,
+      "totalOutstanding": 7875,
       "nextCollectionDate": "2026-11-27",
       "currentWeekNumber": 9,
       "schedule": [
@@ -34783,8 +34783,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -34796,8 +34796,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -34809,8 +34809,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -34822,8 +34822,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -34835,8 +34835,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -34848,8 +34848,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -34861,8 +34861,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -34874,8 +34874,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -34888,8 +34888,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -34901,8 +34901,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -34914,8 +34914,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -34927,8 +34927,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -34940,8 +34940,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -34953,8 +34953,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -34966,8 +34966,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -34979,8 +34979,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -34992,8 +34992,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -35005,8 +35005,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -35018,8 +35018,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -35031,12 +35031,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-101",
@@ -35045,8 +35045,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-18",
@@ -35056,11 +35056,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 12,
       "totalPaidAmount": 10500,
-      "paidPrincipal": 7046,
-      "paidInterest": 3454,
-      "outstandingPrincipal": 3154,
-      "outstandingInterest": 1546,
-      "totalOutstanding": 4700,
+      "paidPrincipal": 6120,
+      "paidInterest": 4380,
+      "outstandingPrincipal": 4080,
+      "outstandingInterest": 2920,
+      "totalOutstanding": 7000,
       "nextCollectionDate": "2026-12-04",
       "currentWeekNumber": 11,
       "schedule": [
@@ -35074,8 +35074,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -35087,8 +35087,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -35100,8 +35100,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -35113,8 +35113,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -35126,8 +35126,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -35139,8 +35139,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -35152,8 +35152,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -35165,8 +35165,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -35178,8 +35178,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -35191,8 +35191,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -35205,8 +35205,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -35218,8 +35218,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -35231,8 +35231,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -35244,8 +35244,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -35257,8 +35257,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -35270,8 +35270,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -35283,8 +35283,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -35296,8 +35296,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -35309,8 +35309,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -35322,12 +35322,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-102",
@@ -35336,8 +35336,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-18",
@@ -35347,11 +35347,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 12,
       "totalPaidAmount": 10500,
-      "paidPrincipal": 7046,
-      "paidInterest": 3454,
-      "outstandingPrincipal": 3154,
-      "outstandingInterest": 1546,
-      "totalOutstanding": 4700,
+      "paidPrincipal": 6120,
+      "paidInterest": 4380,
+      "outstandingPrincipal": 4080,
+      "outstandingInterest": 2920,
+      "totalOutstanding": 7000,
       "nextCollectionDate": "2026-12-04",
       "currentWeekNumber": 11,
       "schedule": [
@@ -35365,8 +35365,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -35378,8 +35378,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -35391,8 +35391,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -35404,8 +35404,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -35417,8 +35417,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -35430,8 +35430,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -35443,8 +35443,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -35456,8 +35456,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -35469,8 +35469,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -35482,8 +35482,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -35496,8 +35496,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -35509,8 +35509,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -35522,8 +35522,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -35535,8 +35535,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -35548,8 +35548,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -35561,8 +35561,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -35574,8 +35574,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -35587,8 +35587,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -35600,8 +35600,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -35613,12 +35613,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-103",
@@ -35627,8 +35627,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-18",
@@ -35638,11 +35638,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 12,
       "totalPaidAmount": 10500,
-      "paidPrincipal": 7046,
-      "paidInterest": 3454,
-      "outstandingPrincipal": 3154,
-      "outstandingInterest": 1546,
-      "totalOutstanding": 4700,
+      "paidPrincipal": 6120,
+      "paidInterest": 4380,
+      "outstandingPrincipal": 4080,
+      "outstandingInterest": 2920,
+      "totalOutstanding": 7000,
       "nextCollectionDate": "2026-12-04",
       "currentWeekNumber": 11,
       "schedule": [
@@ -35656,8 +35656,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -35669,8 +35669,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -35682,8 +35682,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -35695,8 +35695,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -35708,8 +35708,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -35721,8 +35721,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -35734,8 +35734,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -35747,8 +35747,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -35760,8 +35760,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -35773,8 +35773,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -35787,8 +35787,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -35800,8 +35800,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -35813,8 +35813,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -35826,8 +35826,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -35839,8 +35839,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -35852,8 +35852,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -35865,8 +35865,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -35878,8 +35878,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -35891,8 +35891,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -35904,12 +35904,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-104",
@@ -35918,8 +35918,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-18",
@@ -35929,11 +35929,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 11,
       "totalPaidAmount": 9625,
-      "paidPrincipal": 6459,
-      "paidInterest": 3166,
-      "outstandingPrincipal": 3741,
-      "outstandingInterest": 1834,
-      "totalOutstanding": 5575,
+      "paidPrincipal": 5610,
+      "paidInterest": 4015,
+      "outstandingPrincipal": 4590,
+      "outstandingInterest": 3285,
+      "totalOutstanding": 7875,
       "nextCollectionDate": "2026-11-27",
       "currentWeekNumber": 10,
       "schedule": [
@@ -35947,8 +35947,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -35960,8 +35960,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -35973,8 +35973,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -35986,8 +35986,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -35999,8 +35999,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -36012,8 +36012,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -36025,8 +36025,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -36038,8 +36038,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -36051,8 +36051,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -36065,8 +36065,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -36079,8 +36079,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -36092,8 +36092,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -36105,8 +36105,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -36118,8 +36118,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -36131,8 +36131,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -36144,8 +36144,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -36157,8 +36157,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -36170,8 +36170,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -36183,8 +36183,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -36196,12 +36196,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-105",
@@ -36210,8 +36210,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-25",
@@ -36221,11 +36221,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 11,
       "totalPaidAmount": 9625,
-      "paidPrincipal": 6459,
-      "paidInterest": 3166,
-      "outstandingPrincipal": 3741,
-      "outstandingInterest": 1834,
-      "totalOutstanding": 5575,
+      "paidPrincipal": 5610,
+      "paidInterest": 4015,
+      "outstandingPrincipal": 4590,
+      "outstandingInterest": 3285,
+      "totalOutstanding": 7875,
       "nextCollectionDate": "2026-12-04",
       "currentWeekNumber": 10,
       "schedule": [
@@ -36239,8 +36239,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -36252,8 +36252,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -36265,8 +36265,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -36278,8 +36278,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -36291,8 +36291,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -36304,8 +36304,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -36317,8 +36317,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -36330,8 +36330,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -36343,8 +36343,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -36357,8 +36357,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -36370,8 +36370,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -36383,8 +36383,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -36396,8 +36396,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -36409,8 +36409,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -36422,8 +36422,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -36435,8 +36435,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -36448,8 +36448,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -36461,8 +36461,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -36474,8 +36474,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -36487,12 +36487,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-106",
@@ -36501,8 +36501,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-10-02",
@@ -36512,11 +36512,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 8,
       "totalPaidAmount": 7000,
-      "paidPrincipal": 4697,
-      "paidInterest": 2303,
-      "outstandingPrincipal": 5503,
-      "outstandingInterest": 2697,
-      "totalOutstanding": 8200,
+      "paidPrincipal": 4080,
+      "paidInterest": 2920,
+      "outstandingPrincipal": 6120,
+      "outstandingInterest": 4380,
+      "totalOutstanding": 10500,
       "nextCollectionDate": "2026-11-20",
       "currentWeekNumber": 7,
       "schedule": [
@@ -36530,8 +36530,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -36543,8 +36543,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -36556,8 +36556,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -36569,8 +36569,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -36582,8 +36582,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -36595,8 +36595,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -36609,8 +36609,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -36623,8 +36623,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -36637,8 +36637,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -36650,8 +36650,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -36663,8 +36663,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -36676,8 +36676,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -36689,8 +36689,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -36702,8 +36702,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -36715,8 +36715,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -36728,8 +36728,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -36741,8 +36741,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -36754,8 +36754,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -36767,8 +36767,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -36780,12 +36780,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-107",
@@ -36794,8 +36794,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-11",
@@ -36805,11 +36805,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 12,
       "totalPaidAmount": 10500,
-      "paidPrincipal": 7046,
-      "paidInterest": 3454,
-      "outstandingPrincipal": 3154,
-      "outstandingInterest": 1546,
-      "totalOutstanding": 4700,
+      "paidPrincipal": 6120,
+      "paidInterest": 4380,
+      "outstandingPrincipal": 4080,
+      "outstandingInterest": 2920,
+      "totalOutstanding": 7000,
       "nextCollectionDate": "2026-11-27",
       "currentWeekNumber": 11,
       "schedule": [
@@ -36823,8 +36823,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -36836,8 +36836,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -36849,8 +36849,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -36862,8 +36862,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -36875,8 +36875,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -36888,8 +36888,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -36901,8 +36901,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -36914,8 +36914,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -36927,8 +36927,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -36940,8 +36940,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -36954,8 +36954,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -36968,8 +36968,8 @@ export const INITIAL_DATA = {
           "mode": null,
           "refId": null,
           "missedReason": "Pending EMI",
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -36981,8 +36981,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -36994,8 +36994,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -37007,8 +37007,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -37020,8 +37020,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -37033,8 +37033,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -37046,8 +37046,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -37059,8 +37059,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -37072,12 +37072,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-108",
@@ -37086,8 +37086,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-11",
@@ -37097,11 +37097,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 14,
       "totalPaidAmount": 12250,
-      "paidPrincipal": 8220,
-      "paidInterest": 4030,
-      "outstandingPrincipal": 1980,
-      "outstandingInterest": 970,
-      "totalOutstanding": 2950,
+      "paidPrincipal": 7140,
+      "paidInterest": 5110,
+      "outstandingPrincipal": 3060,
+      "outstandingInterest": 2190,
+      "totalOutstanding": 5250,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 15,
       "schedule": [
@@ -37115,8 +37115,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -37128,8 +37128,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -37141,8 +37141,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -37154,8 +37154,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -37167,8 +37167,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -37180,8 +37180,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -37193,8 +37193,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -37206,8 +37206,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -37219,8 +37219,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -37232,8 +37232,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -37245,8 +37245,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -37258,8 +37258,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -37271,8 +37271,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -37284,8 +37284,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -37297,8 +37297,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -37310,8 +37310,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -37323,8 +37323,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -37336,8 +37336,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -37349,8 +37349,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -37362,12 +37362,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-109",
@@ -37376,8 +37376,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-09-11",
@@ -37387,11 +37387,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 14,
       "totalPaidAmount": 12250,
-      "paidPrincipal": 8220,
-      "paidInterest": 4030,
-      "outstandingPrincipal": 1980,
-      "outstandingInterest": 970,
-      "totalOutstanding": 2950,
+      "paidPrincipal": 7140,
+      "paidInterest": 5110,
+      "outstandingPrincipal": 3060,
+      "outstandingInterest": 2190,
+      "totalOutstanding": 5250,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 15,
       "schedule": [
@@ -37405,8 +37405,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -37418,8 +37418,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -37431,8 +37431,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -37444,8 +37444,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -37457,8 +37457,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -37470,8 +37470,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -37483,8 +37483,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -37496,8 +37496,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -37509,8 +37509,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -37522,8 +37522,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -37535,8 +37535,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -37548,8 +37548,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -37561,8 +37561,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -37574,8 +37574,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -37587,8 +37587,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -37600,8 +37600,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -37613,8 +37613,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -37626,8 +37626,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -37639,8 +37639,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -37652,12 +37652,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-110",
@@ -40086,8 +40086,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 0,
       "disbursedDate": "2026-12-18",
@@ -40100,8 +40100,8 @@ export const INITIAL_DATA = {
       "paidPrincipal": 0,
       "paidInterest": 0,
       "outstandingPrincipal": 10200,
-      "outstandingInterest": 5000,
-      "totalOutstanding": 15200,
+      "outstandingInterest": 7300,
+      "totalOutstanding": 17500,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 1,
       "schedule": [
@@ -40376,8 +40376,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 10800,
+      "totalRepayable": 21000,
       "tenureWeeks": 20,
       "weeklyEmi": 1050,
       "disbursedDate": "2026-12-18",
@@ -40390,8 +40390,8 @@ export const INITIAL_DATA = {
       "paidPrincipal": 0,
       "paidInterest": 0,
       "outstandingPrincipal": 10200,
-      "outstandingInterest": 5000,
-      "totalOutstanding": 15200,
+      "outstandingInterest": 10800,
+      "totalOutstanding": 21000,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 1,
       "schedule": [
@@ -40405,8 +40405,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 2,
@@ -40418,8 +40418,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 3,
@@ -40431,8 +40431,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 4,
@@ -40444,8 +40444,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 5,
@@ -40457,8 +40457,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 6,
@@ -40470,8 +40470,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 7,
@@ -40483,8 +40483,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 8,
@@ -40496,8 +40496,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 9,
@@ -40509,8 +40509,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 10,
@@ -40522,8 +40522,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 11,
@@ -40535,8 +40535,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 12,
@@ -40548,8 +40548,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 13,
@@ -40561,8 +40561,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 14,
@@ -40574,8 +40574,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 15,
@@ -40587,8 +40587,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 16,
@@ -40600,8 +40600,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 17,
@@ -40613,8 +40613,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 18,
@@ -40626,8 +40626,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 19,
@@ -40639,8 +40639,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         },
         {
           "week": 20,
@@ -40652,12 +40652,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 705,
-          "interest": 345
+          "principal": 510,
+          "interest": 540
         }
       ],
-      "principalPerWeek": 705,
-      "interestPerWeek": 345
+      "principalPerWeek": 510,
+      "interestPerWeek": 540
     },
     {
       "id": "LN-2026-119",
@@ -52754,8 +52754,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-11-13",
@@ -52765,11 +52765,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 5,
       "totalPaidAmount": 4375,
-      "paidPrincipal": 2936,
-      "paidInterest": 1439,
-      "outstandingPrincipal": 7264,
-      "outstandingInterest": 3561,
-      "totalOutstanding": 10825,
+      "paidPrincipal": 2550,
+      "paidInterest": 1825,
+      "outstandingPrincipal": 7650,
+      "outstandingInterest": 5475,
+      "totalOutstanding": 13125,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 6,
       "schedule": [
@@ -52783,8 +52783,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -52796,8 +52796,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -52809,8 +52809,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -52822,8 +52822,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -52835,8 +52835,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -52848,8 +52848,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -52861,8 +52861,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -52874,8 +52874,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -52887,8 +52887,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -52900,8 +52900,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -52913,8 +52913,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -52926,8 +52926,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -52939,8 +52939,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -52952,8 +52952,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -52965,8 +52965,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -52978,8 +52978,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -52991,8 +52991,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -53004,8 +53004,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -53017,8 +53017,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -53030,12 +53030,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-154",
@@ -53044,8 +53044,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-11-13",
@@ -53055,11 +53055,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 5,
       "totalPaidAmount": 4375,
-      "paidPrincipal": 2936,
-      "paidInterest": 1439,
-      "outstandingPrincipal": 7264,
-      "outstandingInterest": 3561,
-      "totalOutstanding": 10825,
+      "paidPrincipal": 2550,
+      "paidInterest": 1825,
+      "outstandingPrincipal": 7650,
+      "outstandingInterest": 5475,
+      "totalOutstanding": 13125,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 6,
       "schedule": [
@@ -53073,8 +53073,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -53086,8 +53086,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -53099,8 +53099,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -53112,8 +53112,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -53125,8 +53125,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -53138,8 +53138,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -53151,8 +53151,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -53164,8 +53164,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -53177,8 +53177,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -53190,8 +53190,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -53203,8 +53203,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -53216,8 +53216,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -53229,8 +53229,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -53242,8 +53242,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -53255,8 +53255,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -53268,8 +53268,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -53281,8 +53281,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -53294,8 +53294,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -53307,8 +53307,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -53320,12 +53320,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-155",
@@ -53334,8 +53334,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-11-13",
@@ -53345,11 +53345,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 5,
       "totalPaidAmount": 4375,
-      "paidPrincipal": 2936,
-      "paidInterest": 1439,
-      "outstandingPrincipal": 7264,
-      "outstandingInterest": 3561,
-      "totalOutstanding": 10825,
+      "paidPrincipal": 2550,
+      "paidInterest": 1825,
+      "outstandingPrincipal": 7650,
+      "outstandingInterest": 5475,
+      "totalOutstanding": 13125,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 6,
       "schedule": [
@@ -53363,8 +53363,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -53376,8 +53376,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -53389,8 +53389,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -53402,8 +53402,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -53415,8 +53415,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -53428,8 +53428,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -53441,8 +53441,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -53454,8 +53454,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -53467,8 +53467,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -53480,8 +53480,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -53493,8 +53493,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -53506,8 +53506,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -53519,8 +53519,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -53532,8 +53532,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -53545,8 +53545,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -53558,8 +53558,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -53571,8 +53571,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -53584,8 +53584,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -53597,8 +53597,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -53610,12 +53610,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-156",
@@ -53624,8 +53624,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-11-13",
@@ -53635,11 +53635,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 5,
       "totalPaidAmount": 4375,
-      "paidPrincipal": 2936,
-      "paidInterest": 1439,
-      "outstandingPrincipal": 7264,
-      "outstandingInterest": 3561,
-      "totalOutstanding": 10825,
+      "paidPrincipal": 2550,
+      "paidInterest": 1825,
+      "outstandingPrincipal": 7650,
+      "outstandingInterest": 5475,
+      "totalOutstanding": 13125,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 6,
       "schedule": [
@@ -53653,8 +53653,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -53666,8 +53666,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -53679,8 +53679,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -53692,8 +53692,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -53705,8 +53705,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -53718,8 +53718,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -53731,8 +53731,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -53744,8 +53744,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -53757,8 +53757,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -53770,8 +53770,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -53783,8 +53783,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -53796,8 +53796,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -53809,8 +53809,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -53822,8 +53822,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -53835,8 +53835,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -53848,8 +53848,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -53861,8 +53861,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -53874,8 +53874,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -53887,8 +53887,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -53900,12 +53900,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-157",
@@ -53914,8 +53914,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-11-13",
@@ -53925,11 +53925,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 5,
       "totalPaidAmount": 4375,
-      "paidPrincipal": 2936,
-      "paidInterest": 1439,
-      "outstandingPrincipal": 7264,
-      "outstandingInterest": 3561,
-      "totalOutstanding": 10825,
+      "paidPrincipal": 2550,
+      "paidInterest": 1825,
+      "outstandingPrincipal": 7650,
+      "outstandingInterest": 5475,
+      "totalOutstanding": 13125,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 6,
       "schedule": [
@@ -53943,8 +53943,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -53956,8 +53956,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -53969,8 +53969,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -53982,8 +53982,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -53995,8 +53995,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -54008,8 +54008,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -54021,8 +54021,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -54034,8 +54034,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -54047,8 +54047,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -54060,8 +54060,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -54073,8 +54073,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -54086,8 +54086,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -54099,8 +54099,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -54112,8 +54112,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -54125,8 +54125,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -54138,8 +54138,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -54151,8 +54151,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -54164,8 +54164,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -54177,8 +54177,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -54190,12 +54190,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-158",
@@ -54204,8 +54204,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-11-20",
@@ -54215,11 +54215,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 4,
       "totalPaidAmount": 3500,
-      "paidPrincipal": 2349,
-      "paidInterest": 1151,
-      "outstandingPrincipal": 7851,
-      "outstandingInterest": 3849,
-      "totalOutstanding": 11700,
+      "paidPrincipal": 2040,
+      "paidInterest": 1460,
+      "outstandingPrincipal": 8160,
+      "outstandingInterest": 5840,
+      "totalOutstanding": 14000,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 5,
       "schedule": [
@@ -54233,8 +54233,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -54246,8 +54246,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -54259,8 +54259,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -54272,8 +54272,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -54285,8 +54285,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -54298,8 +54298,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -54311,8 +54311,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -54324,8 +54324,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -54337,8 +54337,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -54350,8 +54350,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -54363,8 +54363,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -54376,8 +54376,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -54389,8 +54389,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -54402,8 +54402,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -54415,8 +54415,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -54428,8 +54428,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -54441,8 +54441,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -54454,8 +54454,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -54467,8 +54467,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -54480,12 +54480,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-159",
@@ -54494,8 +54494,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-11-20",
@@ -54505,11 +54505,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 4,
       "totalPaidAmount": 3500,
-      "paidPrincipal": 2349,
-      "paidInterest": 1151,
-      "outstandingPrincipal": 7851,
-      "outstandingInterest": 3849,
-      "totalOutstanding": 11700,
+      "paidPrincipal": 2040,
+      "paidInterest": 1460,
+      "outstandingPrincipal": 8160,
+      "outstandingInterest": 5840,
+      "totalOutstanding": 14000,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 5,
       "schedule": [
@@ -54523,8 +54523,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -54536,8 +54536,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -54549,8 +54549,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -54562,8 +54562,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -54575,8 +54575,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -54588,8 +54588,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -54601,8 +54601,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -54614,8 +54614,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -54627,8 +54627,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -54640,8 +54640,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -54653,8 +54653,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -54666,8 +54666,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -54679,8 +54679,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -54692,8 +54692,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -54705,8 +54705,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -54718,8 +54718,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -54731,8 +54731,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -54744,8 +54744,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -54757,8 +54757,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -54770,12 +54770,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     },
     {
       "id": "LN-2026-160",
@@ -54784,8 +54784,8 @@ export const INITIAL_DATA = {
       "cycleId": "CYCLE-A",
       "cycleName": "Cycle A",
       "principal": 10200,
-      "interest": 5000,
-      "totalRepayable": 15200,
+      "interest": 7300,
+      "totalRepayable": 17500,
       "tenureWeeks": 20,
       "weeklyEmi": 875,
       "disbursedDate": "2026-12-04",
@@ -54795,11 +54795,11 @@ export const INITIAL_DATA = {
       "status": "Active",
       "totalPaidWeeks": 2,
       "totalPaidAmount": 1750,
-      "paidPrincipal": 1174,
-      "paidInterest": 576,
-      "outstandingPrincipal": 9026,
-      "outstandingInterest": 4424,
-      "totalOutstanding": 13450,
+      "paidPrincipal": 1020,
+      "paidInterest": 730,
+      "outstandingPrincipal": 9180,
+      "outstandingInterest": 6570,
+      "totalOutstanding": 15750,
       "nextCollectionDate": "2026-12-25",
       "currentWeekNumber": 3,
       "schedule": [
@@ -54813,8 +54813,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 2,
@@ -54826,8 +54826,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": "Cash",
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 3,
@@ -54839,8 +54839,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 4,
@@ -54852,8 +54852,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 5,
@@ -54865,8 +54865,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 6,
@@ -54878,8 +54878,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 7,
@@ -54891,8 +54891,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 8,
@@ -54904,8 +54904,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 9,
@@ -54917,8 +54917,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 10,
@@ -54930,8 +54930,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 11,
@@ -54943,8 +54943,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 12,
@@ -54956,8 +54956,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 13,
@@ -54969,8 +54969,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 14,
@@ -54982,8 +54982,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 15,
@@ -54995,8 +54995,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 16,
@@ -55008,8 +55008,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 17,
@@ -55021,8 +55021,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 18,
@@ -55034,8 +55034,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 19,
@@ -55047,8 +55047,8 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         },
         {
           "week": 20,
@@ -55060,12 +55060,12 @@ export const INITIAL_DATA = {
           "receiptNo": null,
           "mode": null,
           "refId": null,
-          "principal": 587,
-          "interest": 288
+          "principal": 510,
+          "interest": 365
         }
       ],
-      "principalPerWeek": 587,
-      "interestPerWeek": 288
+      "principalPerWeek": 510,
+      "interestPerWeek": 365
     }
   ],
   "pendingLoanRequests": [],

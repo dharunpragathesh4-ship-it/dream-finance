@@ -76,6 +76,8 @@ export default function AgentNewLoanTab({
   setWizOccupation,
   wizCycle,
   setWizCycle,
+  wizInitialAmount,
+  setWizInitialAmount,
   wizVisitDate,
   setWizVisitDate,
   wizNotes,
@@ -178,11 +180,27 @@ export default function AgentNewLoanTab({
                 >
                   {state.loanCycles.map(c => (
                     <option key={c.id} value={c.id}>
-                      {c.name} - ₹{c.principal} ({c.tenureWeeks} wks @ ₹{c.weeklyEmi}/wk)
+                      {c.name} {c.id === 'CYCLE-A' ? '- ₹10,200 / ₹12,500' : `- ₹${c.principal.toLocaleString('en-IN')}`} ({c.tenureWeeks} wks @ ₹{c.weeklyEmi}/wk)
                     </option>
                   ))}
                 </select>
               </div>
+              {wizCycle === 'CYCLE-A' && (
+                <div>
+                  <label className="block text-sm font-bold text-[#202C24] mb-1">
+                    Cycle A Initial Amount: *
+                  </label>
+                  <select
+                    required
+                    value={wizInitialAmount}
+                    onChange={e => setWizInitialAmount(Number(e.target.value))}
+                    className="w-full bg-white border border-[#B6C9B2] rounded-xl p-2.5"
+                  >
+                    <option value={10200}>₹10,200 (20 wks @ ₹875/wk)</option>
+                    <option value={12500}>₹12,500 (20 wks @ ₹875/wk)</option>
+                  </select>
+                </div>
+              )}
             </div>
 
             <div className="pt-4 border-t border-[#B6C9B2] space-y-4">

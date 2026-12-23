@@ -25,6 +25,7 @@ const nonPaymentSchema = z.object({
 const submitLoanRequestSchema = z.object({
   sectorId: z.string().min(1),
   cycleId: z.string().min(1),
+  principal: z.number().positive().optional(),
   clientData: z.object({
     name: z.string().min(2),
     mobile: z.string().min(8),

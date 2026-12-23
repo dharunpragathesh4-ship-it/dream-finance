@@ -164,6 +164,10 @@ async function approveLoanRequest({ requestId, disbursementMode, disbursementRef
         { session }
       );
 
+      const principal = Number(request.principal || cycle.principal);
+      const totalPayable = Number(cycle.tenureWeeks * cycle.weeklyEmi);
+      const interest = Math.max(0, totalPayable - principal);
+
       const [loan] = await Loan.create(
         [
           {
@@ -172,9 +176,9 @@ async function approveLoanRequest({ requestId, disbursementMode, disbursementRef
             agentId: request.agentId,
             sectorId: request.sectorId,
             cycleId: cycle.cycleId,
-            principal: cycle.principal,
-            interest: cycle.interest,
-            totalPayable: cycle.principal + cycle.interest,
+            principal,
+            interest,
+            totalPayable,
             tenureWeeks: cycle.tenureWeeks,
             weeklyEmi: cycle.weeklyEmi,
             disbursedDate: today,

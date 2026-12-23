@@ -3,7 +3,7 @@ import { INITIAL_DATA } from '../data/excelData.js';
 
 export class StateManager {
   constructor() {
-    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V7';
+    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V8';
     this.state = this.loadState();
     this.subscribers = [];
     this.initSchedulesIfNeeded();
@@ -294,6 +294,11 @@ export class StateManager {
       this.state.clients.push(client);
     }
 
+    const selectedPrincipal =
+      cycle.id === 'CYCLE-A' && [10200, 12500].includes(Number(clientData.principal))
+        ? Number(clientData.principal)
+        : cycle.principal;
+
     const reqId = `REQ-2026-${String(this.state.pendingLoanRequests.length + 103).padStart(3, '0')}`;
     const newRequest = {
       id: reqId,
@@ -306,7 +311,7 @@ export class StateManager {
       agentName: agent.name,
       cycleId: cycle.id,
       cycleName: cycle.name,
-      principal: cycle.principal,
+      principal: selectedPrincipal,
       tenureWeeks: cycle.tenureWeeks,
       weeklyEmi: cycle.weeklyEmi,
       requestDate: new Date().toISOString().substring(0, 10),
@@ -339,19 +344,27 @@ export class StateManager {
     const newLoanId = `LN-2026-${String(this.state.loans.length + 5).padStart(3, '0')}`;
     const todayStr = new Date().toISOString().substring(0, 10);
 
+    const principal = Number(req.principal || cycle.principal);
+    const totalRepayable = Number(cycle.totalRepayable || (cycle.tenureWeeks * cycle.weeklyEmi));
+    const interest = Math.max(0, totalRepayable - principal);
+    const principalPerWeek = totalRepayable > 0
+      ? Math.round((cycle.weeklyEmi * principal) / totalRepayable)
+      : cycle.principalPerWeek;
+    const interestPerWeek = Math.max(0, cycle.weeklyEmi - principalPerWeek);
+
     const newLoan = {
       id: newLoanId,
       clientId: req.clientId,
       clientName: req.clientName,
       cycleId: cycle.id,
       cycleName: cycle.name,
-      principal: cycle.principal,
-      interest: cycle.interest,
-      totalRepayable: cycle.totalRepayable,
+      principal,
+      interest,
+      totalRepayable,
       tenureWeeks: cycle.tenureWeeks,
       weeklyEmi: cycle.weeklyEmi,
-      principalPerWeek: cycle.principalPerWeek,
-      interestPerWeek: cycle.interestPerWeek,
+      principalPerWeek,
+      interestPerWeek,
       disbursedDate: todayStr,
       disbursementMode,
       disbursementRef,
@@ -363,9 +376,9 @@ export class StateManager {
       totalPaidAmount: 0,
       paidPrincipal: 0,
       paidInterest: 0,
-      outstandingPrincipal: cycle.principal,
-      outstandingInterest: cycle.interest,
-      totalOutstanding: cycle.totalRepayable,
+      outstandingPrincipal: principal,
+      outstandingInterest: interest,
+      totalOutstanding: totalRepayable,
       nextCollectionDate: this.calculateNextWeeklyDate(todayStr, 7),
       currentWeekNumber: 1,
       schedule: []

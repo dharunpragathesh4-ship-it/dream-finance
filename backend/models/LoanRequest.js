@@ -6,6 +6,7 @@ const loanRequestSchema = new mongoose.Schema(
     agentId: { type: String, required: true, index: true },
     sectorId: { type: String, required: true, index: true },
     cycleId: { type: String, required: true },
+    principal: { type: Number, default: null },
     clientData: {
       name: { type: String, required: true, trim: true },
       mobile: { type: String, required: true, trim: true },

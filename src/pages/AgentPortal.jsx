@@ -61,6 +61,7 @@ export default function AgentPortal() {
   const [wizAddress, setWizAddress] = useState('');
   const [wizOccupation, setWizOccupation] = useState('');
   const [wizCycle, setWizCycle] = useState(state.loanCycles[0]?.id || 'CYCLE-A');
+  const [wizInitialAmount, setWizInitialAmount] = useState(12500);
   const [wizVisitDate, setWizVisitDate] = useState(new Date().toISOString().substring(0, 10));
   const [wizNotes, setWizNotes] = useState('Conducted physical residence inspection. Household livelihood verified with genuine daily cash flow. Recommended for approval.');
   const [wizCheckedMap, setWizCheckedMap] = useState({});
@@ -198,6 +199,7 @@ export default function AgentPortal() {
           address: wizAddress,
           occupation: wizOccupation,
           cycleId: wizCycle,
+          principal: wizCycle === 'CYCLE-A' ? Number(wizInitialAmount) : undefined,
           householdMonthlyIncome: 18000,
           residenceYears: 5,
         },
@@ -381,6 +383,8 @@ export default function AgentPortal() {
             setWizOccupation={setWizOccupation}
             wizCycle={wizCycle}
             setWizCycle={setWizCycle}
+            wizInitialAmount={wizInitialAmount}
+            setWizInitialAmount={setWizInitialAmount}
             wizVisitDate={wizVisitDate}
             setWizVisitDate={setWizVisitDate}
             wizNotes={wizNotes}
