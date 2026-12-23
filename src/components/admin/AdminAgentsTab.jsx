@@ -130,7 +130,7 @@ export default function AdminAgentsTab({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 divide-y sm:divide-y-0 sm:divide-x divide-[#E8EFE5]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#E8EFE5]">
             <div className="p-4">
               <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#496B50]">Referred</div>
               <p className="text-xl font-semibold text-[#202C24] tabular-nums mt-1">{kpis.borrowersReferred}</p>
@@ -151,16 +151,6 @@ export default function AdminAgentsTab({
               <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#496B50]">Overdue</div>
               <p className="text-xl font-semibold text-[#202C24] tabular-nums mt-1">{kpis.overdueBorrowersCount}</p>
               <p className="text-xs text-[#496B50] tabular-nums">₹{kpis.totalOverdueAmount.toLocaleString('en-IN')}</p>
-            </div>
-            <div className="p-4">
-              <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#496B50]">PAR 30 / 60 / 90</div>
-              <p className="text-sm font-semibold text-[#202C24] tabular-nums mt-1.5">
-                {kpis.par.par30Pct}% · {kpis.par.par60Pct}% · {kpis.par.par90Pct}%
-              </p>
-            </div>
-            <div className="p-4">
-              <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#496B50]">Defaulted</div>
-              <p className="text-xl font-semibold text-[#202C24] tabular-nums mt-1">{kpis.defaultedCount}</p>
             </div>
           </div>
         </div>
