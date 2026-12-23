@@ -7,6 +7,8 @@ import AgentNewLoanTab, { QUESTIONNAIRE_SECTIONS } from '../components/agent/Age
 import AgentActiveClientsTab from '../components/agent/AgentActiveClientsTab.jsx';
 import AgentReferralReportTab from '../components/agent/AgentReferralReportTab.jsx';
 import AgentCashReconTab from '../components/agent/AgentCashReconTab.jsx';
+import AgentDayByDayReportTab from '../components/agent/AgentDayByDayReportTab.jsx';
+import AgentPendingReportTab from '../components/agent/AgentPendingReportTab.jsx';
 import AgentModals from '../components/agent/AgentModals.jsx';
 
 function getInitialDenoms(weeklyEmi) {
@@ -22,6 +24,7 @@ function getInitialDenoms(weeklyEmi) {
 
 export default function AgentPortal() {
   const {
+    auth,
     state,
     store,
     agentSection,
@@ -31,7 +34,10 @@ export default function AgentPortal() {
     showToast,
   } = useApp();
 
-  const [currentAgentId] = useState('AGT-01');
+  const loggedInAgentId = auth?.currentUser?.profileId || auth?.currentUser?.id;
+  const [currentAgentId] = useState(() =>
+    state.agents.some(a => a.id === loggedInAgentId) ? loggedInAgentId : (state.agents[0]?.id || 'AGT-01')
+  );
   const [showAllCentres, setShowAllCentres] = useState(false);
   const [selectedSectorId, setSelectedSectorId] = useState('ALL');
   const [referralFilters, setReferralFilters] = useState({ status: 'All', centre: 'All' });
@@ -287,6 +293,8 @@ export default function AgentPortal() {
         ]
       : [
           { id: 'active_clients', label: 'Active Clients Report' },
+          { id: 'day_by_day_report', label: 'Day-by-Day Collection Report' },
+          { id: 'pending_report', label: 'Collection Pending Report' },
           { id: 'referral_report', label: 'My Referral Report' },
           { id: 'cash_recon', label: 'Daily Cash Reconciliation' },
         ];
@@ -447,6 +455,8 @@ export default function AgentPortal() {
           />
         )}
         {agentTab === 'active_clients' && <AgentActiveClientsTab store={store} />}
+        {agentTab === 'day_by_day_report' && <AgentDayByDayReportTab state={state} agent={agent} />}
+        {agentTab === 'pending_report' && <AgentPendingReportTab state={state} agent={agent} />}
         {agentTab === 'referral_report' && (
           <AgentReferralReportTab
             store={store}
