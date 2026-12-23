@@ -3,7 +3,7 @@ import { INITIAL_DATA } from '../data/excelData.js';
 
 export class StateManager {
   constructor() {
-    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V6';
+    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V7';
     this.state = this.loadState();
     this.subscribers = [];
     this.initSchedulesIfNeeded();
@@ -553,9 +553,22 @@ export class StateManager {
           if (loan.schedule) {
             loan.schedule.forEach(inst => {
               if (inst.status === 'Paid') {
-                principalCollected += Number(inst.principal);
-                interestCollected += Number(inst.interest);
-                totalEmiCollected += Number(inst.emi);
+                const emiVal = Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0);
+                const pVal = inst.principal != null
+                  ? Number(inst.principal)
+                  : loan.principalPerWeek != null
+                    ? Number(loan.principalPerWeek)
+                    : loan.totalRepayable > 0
+                      ? Math.round((emiVal * loan.principal) / loan.totalRepayable)
+                      : 0;
+                const iVal = inst.interest != null
+                  ? Number(inst.interest)
+                  : loan.interestPerWeek != null
+                    ? Number(loan.interestPerWeek)
+                    : Math.max(0, emiVal - pVal);
+                principalCollected += Number.isFinite(pVal) ? pVal : 0;
+                interestCollected += Number.isFinite(iVal) ? iVal : 0;
+                totalEmiCollected += Number.isFinite(emiVal) ? emiVal : 0;
               }
             });
           }
