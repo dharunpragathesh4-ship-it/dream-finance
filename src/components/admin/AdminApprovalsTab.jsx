@@ -5,6 +5,7 @@ export default function AdminApprovalsTab({
   pending,
   disbModes,
   setDisbModes,
+  onAccept,
   onApprove,
   onReject,
 }) {
@@ -126,37 +127,66 @@ export default function AdminApprovalsTab({
                   </div>
                 </div>
 
-                <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2 text-sm">
-                    <label htmlFor={`disbMode_${req.id}`} className="text-[#496B50] font-medium">Disbursement Mode:</label>
-                    <select
-                      id={`disbMode_${req.id}`}
-                      value={disbModes[req.id] || 'Direct Bank Transfer (NEFT)'}
-                      onChange={e => setDisbModes(prev => ({ ...prev, [req.id]: e.target.value }))}
-                      className="bg-white border border-[#B6C9B2] rounded-[8px] px-2.5 py-1.5 font-medium text-[#496B50]"
-                    >
-                      <option value="Direct Bank Transfer (NEFT)">Direct Bank Transfer (NEFT)</option>
-                      <option value="Branch Cash Counter">Branch Cash Counter</option>
-                      <option value="UPI Direct Payout">UPI Direct Payout</option>
-                    </select>
-                  </div>
+                <div className="px-5 py-3.5 border-t border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
+                  {req.status === 'Pending Admin Verification' ? (
+                    <>
+                      <div className="text-xs text-[#202C24] space-y-0.5 flex-1 min-w-[220px]">
+                        <div className="font-semibold text-[#496B50]">
+                          Agent Verification Received · Mode: {req.disbursementMode} · Date: {formatShortDate(req.agentDisbursedDate)}
+                        </div>
+                        <div className="text-[#496B50]">{req.disbursementVerificationMessage}</div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onApprove(req.id)}
+                        className="px-4 py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-sm font-semibold rounded-[8px] tabular-nums cursor-pointer"
+                      >
+                        Disbursed
+                      </button>
+                    </>
+                  ) : req.status === 'Awaiting Agent Disbursement' ? (
+                    <div className="w-full flex flex-wrap items-center justify-between gap-2 text-xs text-[#496B50]">
+                      <span>
+                        Accepted · Mode: <strong className="text-[#202C24]">{req.disbursementMode}</strong>
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full bg-[#E8EFE5] text-[#496B50] font-medium">
+                        Awaiting Agent Disbursement
+                      </span>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-2 text-sm">
+                        <label htmlFor={`disbMode_${req.id}`} className="text-[#496B50] font-medium">Disbursement Mode:</label>
+                        <select
+                          id={`disbMode_${req.id}`}
+                          value={disbModes[req.id] || 'Direct Bank Transfer (NEFT)'}
+                          onChange={e => setDisbModes(prev => ({ ...prev, [req.id]: e.target.value }))}
+                          className="bg-white border border-[#B6C9B2] rounded-[8px] px-2.5 py-1.5 font-medium text-[#496B50]"
+                        >
+                          <option value="Direct Bank Transfer (NEFT)">Direct Bank Transfer (NEFT)</option>
+                          <option value="Branch Cash Counter">Branch Cash Counter</option>
+                          <option value="UPI Direct Payout">UPI Direct Payout</option>
+                        </select>
+                      </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onReject(req.id)}
-                      className="px-3.5 py-2 bg-white border border-[#B6C9B2] text-[#B93822] text-sm font-semibold rounded-[8px] cursor-pointer"
-                    >
-                      Reject Application
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onApprove(req.id)}
-                      className="px-3.5 py-2 bg-[#496B50] text-white text-sm font-semibold rounded-[8px] tabular-nums cursor-pointer"
-                    >
-                      Sanction Loan
-                    </button>
-                  </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onReject(req.id)}
+                          className="px-3.5 py-2 bg-white border border-[#B6C9B2] text-[#B93822] text-sm font-semibold rounded-[8px] cursor-pointer"
+                        >
+                          Reject Application
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onAccept(req.id)}
+                          className="px-3.5 py-2 bg-[#496B50] text-white text-sm font-semibold rounded-[8px] tabular-nums cursor-pointer"
+                        >
+                          Accept &amp; Send to Agent
+                        </button>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             );

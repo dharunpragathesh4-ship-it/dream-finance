@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../context/AppContext.jsx';
 import AgentCollectionsTab from '../components/agent/AgentCollectionsTab.jsx';
 import AgentOverdueTab from '../components/agent/AgentOverdueTab.jsx';
+import AgentDisbursementsTab from '../components/agent/AgentDisbursementsTab.jsx';
 import AgentNewLoanTab, { QUESTIONNAIRE_SECTIONS } from '../components/agent/AgentNewLoanTab.jsx';
 import AgentActiveClientsTab from '../components/agent/AgentActiveClientsTab.jsx';
 import AgentReferralReportTab from '../components/agent/AgentReferralReportTab.jsx';
@@ -255,11 +256,33 @@ export default function AgentPortal() {
     );
   }).length;
 
+  const pendingDisbursementsCount = (state.pendingLoanRequests || []).filter(
+    r =>
+      (r.agentId === agent.id || agent.assignedSectors.includes(r.sectorId)) &&
+      r.status === 'Awaiting Agent Disbursement'
+  ).length;
+
+  const handleConfirmDisbursement = (requestId, disbursedDate, note) => {
+    try {
+      const req = store.submitAgentDisbursement(requestId, disbursedDate, note);
+      showToast(
+        `Disbursement for ${req.clientName} (${req.agentDisbursedDate}) sent to Admin for verification!`,
+        'success'
+      );
+    } catch (err) {
+      showToast(`Error: ${err.message}`, 'error');
+    }
+  };
+
   const sectionTabs =
     agentSection === 'loans'
       ? [
           { id: 'collections', label: "Today's Collections & Centres" },
           { id: 'overdue', label: overdueLoansCount > 0 ? `Overdue (${overdueLoansCount})` : 'Overdue' },
+          {
+            id: 'disbursements',
+            label: pendingDisbursementsCount > 0 ? `Disbursements (${pendingDisbursementsCount})` : 'Disbursements',
+          },
           { id: 'new_loan', label: 'New Loan Request' },
         ]
       : [
@@ -381,6 +404,13 @@ export default function AgentPortal() {
             state={state}
             agent={agent}
             onOpenCollectModal={openCollectModal}
+          />
+        )}
+        {agentTab === 'disbursements' && (
+          <AgentDisbursementsTab
+            state={state}
+            agent={agent}
+            onConfirmDisbursement={handleConfirmDisbursement}
           />
         )}
         {agentTab === 'new_loan' && (

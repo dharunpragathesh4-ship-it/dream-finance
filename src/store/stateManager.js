@@ -344,14 +344,57 @@ export class StateManager {
     return newRequest;
   }
 
-  approveLoanRequest(requestId, disbursementMode = "Direct Bank Transfer", disbursementRef = "NEFT-RMS-8921") {
+  acceptLoanRequest(requestId, disbursementMode = "Direct Bank Transfer (NEFT)") {
+    const req = this.state.pendingLoanRequests.find(r => r.id === requestId);
+    if (!req) throw new Error("Request not found");
+
+    req.status = "Awaiting Agent Disbursement";
+    req.disbursementMode = disbursementMode;
+    req.acceptedDate = new Date().toISOString().substring(0, 10);
+
+    this.logAudit({
+      user: "Administrator",
+      role: "Administrator",
+      action: "LOAN_REQUEST_ACCEPTED",
+      entity: `Request ${requestId}`,
+      details: `Accepted loan request for ${req.clientName} (₹${req.principal}). Sent to ${req.agentName} for disbursement via ${disbursementMode}.`
+    });
+
+    this.saveState();
+    return req;
+  }
+
+  submitAgentDisbursement(requestId, disbursedDate, disbursementNote = "") {
+    const req = this.state.pendingLoanRequests.find(r => r.id === requestId);
+    if (!req) throw new Error("Request not found");
+
+    const finalDate = disbursedDate || new Date().toISOString().substring(0, 10);
+    req.status = "Pending Admin Verification";
+    req.agentDisbursedDate = finalDate;
+    req.disbursementNote = disbursementNote;
+    req.disbursementVerificationMessage = `Disbursed ₹${Number(req.principal).toLocaleString('en-IN')} to ${req.clientName} on ${finalDate} via ${req.disbursementMode} by ${req.agentName}.${disbursementNote ? ` Note: ${disbursementNote}` : ''}`;
+
+    this.logAudit({
+      user: `${req.agentName} (${req.agentId})`,
+      role: "Collection Agent",
+      action: "AGENT_DISBURSEMENT_SUBMITTED",
+      entity: `Request ${requestId}`,
+      details: req.disbursementVerificationMessage
+    });
+
+    this.saveState();
+    return req;
+  }
+
+  approveLoanRequest(requestId, disbursementMode = "Direct Bank Transfer (NEFT)", disbursementRef = "NEFT-RMS-8921") {
     const reqIndex = this.state.pendingLoanRequests.findIndex(r => r.id === requestId);
     if (reqIndex === -1) throw new Error("Request not found");
     const req = this.state.pendingLoanRequests[reqIndex];
 
     const cycle = this.state.loanCycles.find(c => c.id === req.cycleId);
     const newLoanId = `LN-2026-${String(this.state.loans.length + 5).padStart(3, '0')}`;
-    const todayStr = new Date().toISOString().substring(0, 10);
+    const todayStr = req.agentDisbursedDate || new Date().toISOString().substring(0, 10);
+    const finalMode = req.disbursementMode || disbursementMode;
 
     const principal = Number(req.principal || cycle.principal);
     const totalRepayable = Number(cycle.totalRepayable || (cycle.tenureWeeks * cycle.weeklyEmi));
@@ -375,7 +418,7 @@ export class StateManager {
       principalPerWeek,
       interestPerWeek,
       disbursedDate: todayStr,
-      disbursementMode,
+      disbursementMode: finalMode,
       disbursementRef,
       sectorId: req.sectorId,
       agentId: req.agentId,
