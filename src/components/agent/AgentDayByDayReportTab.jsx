@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { formatMonthLabel, formatShortDate } from '../../utils/formatters.js';
+import { exportToCsv, formatMonthLabel, formatShortDate } from '../../utils/formatters.js';
 
 export default function AgentDayByDayReportTab({ state, agent }) {
   const [selectedMonth, setSelectedMonth] = useState('ALL');
@@ -49,6 +49,19 @@ export default function AgentDayByDayReportTab({ state, agent }) {
   const totalEmis = rows.reduce((sum, r) => sum + r.emiCount, 0);
   const totalAmount = rows.reduce((sum, r) => sum + r.totalAmount, 0);
 
+  const handleExport = () => {
+    const headers = ['Date', 'Centres', 'Cycle A', 'Cycle B', 'Total EMIs', 'Amount Collected'];
+    const csvRows = rows.map(r => [
+      formatShortDate(r.date),
+      r.centresList.join('; '),
+      r.cycleACount,
+      r.cycleBCount,
+      r.emiCount,
+      r.totalAmount,
+    ]);
+    exportToCsv(`day-by-day-collection-${agent.name.toLowerCase()}-${new Date().toISOString().slice(0, 10)}.csv`, headers, csvRows);
+  };
+
   return (
     <div className="bg-white rounded-[16px] p-5 md:p-6 border border-[#B6C9B2] space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -57,7 +70,7 @@ export default function AgentDayByDayReportTab({ state, agent }) {
             Day-by-Day Collection Report · {agent.name}
           </h3>
         </div>
-        <div className="flex items-center gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-3 text-sm">
           <select
             value={selectedMonth}
             onChange={e => setSelectedMonth(e.target.value)}
@@ -71,6 +84,13 @@ export default function AgentDayByDayReportTab({ state, agent }) {
           <span className="text-xs font-semibold text-[#496B50] tabular-nums">
             {totalEmis} EMIs · ₹{totalAmount.toLocaleString('en-IN')}
           </span>
+          <button
+            type="button"
+            onClick={handleExport}
+            className="px-4 py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-sm font-semibold rounded-[8px] transition-colors cursor-pointer"
+          >
+            Export Excel
+          </button>
         </div>
       </div>
 

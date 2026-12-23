@@ -29,8 +29,8 @@ export default function Header() {
 
   if (!isAuthenticated) return null;
 
-  const activeCls = 'min-h-[38px] px-2 py-1.5 text-xs font-bold text-[#202C24] underline underline-offset-4 decoration-2 decoration-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center';
-  const inactiveCls = 'min-h-[38px] px-2 py-1.5 text-xs font-medium text-[#496B50] transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center';
+  const activeCls = 'min-h-[38px] px-3 py-1.5 text-[13px] sm:text-sm font-bold text-[#202C24] transition-colors duration-300 ease-in-out whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center justify-center';
+  const inactiveCls = 'min-h-[38px] px-3 py-1.5 text-[13px] sm:text-sm font-medium text-[#496B50] hover:text-[#202C24] transition-colors duration-300 ease-in-out whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center justify-center';
 
   return (
     <header
@@ -47,7 +47,15 @@ export default function Header() {
           </div>
 
           {currentRole === 'client' && (
-            <nav id="clientHeaderNav" aria-label="Loan views" className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <nav id="clientHeaderNav" aria-label="Loan views" className="relative grid grid-cols-2 items-center shrink-0">
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute bottom-1 left-0 w-1/2 flex justify-center transition-transform duration-300 ease-in-out ${
+                  clientSubTab === 'closed' ? 'translate-x-full' : 'translate-x-0'
+                }`}
+              >
+                <span className="h-[2px] w-8 rounded-full bg-[#496B50]" />
+              </span>
               <button
                 id="headerTab_active"
                 type="button"
@@ -70,7 +78,15 @@ export default function Header() {
           )}
 
           {currentRole === 'agent' && (
-            <nav id="agentHeaderNav" aria-label="Agent sections" className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <nav id="agentHeaderNav" aria-label="Agent sections" className="relative grid grid-cols-2 items-center shrink-0">
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute bottom-1 left-0 w-1/2 flex justify-center transition-transform duration-300 ease-in-out ${
+                  agentSection === 'reports' ? 'translate-x-full' : 'translate-x-0'
+                }`}
+              >
+                <span className="h-[2px] w-7 rounded-full bg-[#496B50]" />
+              </span>
               <button
                 id="agentHeaderTab_loans"
                 type="button"

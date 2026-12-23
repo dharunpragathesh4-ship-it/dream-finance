@@ -1,7 +1,23 @@
 import React from 'react';
+import { exportToCsv } from '../../utils/formatters.js';
 
 export default function AgentActiveClientsTab({ store }) {
   const activeClients = store.getActiveClientsReport().filter(item => Boolean(item.activeLoan));
+
+  const handleExport = () => {
+    const headers = ['Client Name', 'Mobile', 'Centre', 'Cycle', 'Principal', 'Weekly EMI', 'Paid / Tenure', 'Outstanding'];
+    const rows = activeClients.map(({ client, sectorName, activeLoan }) => [
+      client.name,
+      client.mobile,
+      sectorName,
+      activeLoan.cycleName.replace(/\s*\([^)]*\)/g, ''),
+      activeLoan.principal,
+      activeLoan.weeklyEmi,
+      `${activeLoan.totalPaidWeeks}/${activeLoan.tenureWeeks}`,
+      activeLoan.totalOutstanding,
+    ]);
+    exportToCsv(`active-clients-report-${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
+  };
 
   return (
     <div className="bg-white rounded-[12px] p-5 md:p-6 border border-[#B6C9B2]">
@@ -9,8 +25,17 @@ export default function AgentActiveClientsTab({ store }) {
         <div>
           <h3 className="text-base font-semibold text-[#202C24]">Active Clients Report</h3>
         </div>
-        <div className="text-sm text-[#496B50] tabular-nums">
-          <strong className="text-[#202C24] font-semibold">{activeClients.length}</strong> active
+        <div className="flex items-center gap-3 text-sm text-[#496B50] tabular-nums">
+          <span>
+            <strong className="text-[#202C24] font-semibold">{activeClients.length}</strong> active
+          </span>
+          <button
+            type="button"
+            onClick={handleExport}
+            className="px-4 py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-sm font-semibold rounded-[8px] transition-colors cursor-pointer"
+          >
+            Export Excel
+          </button>
         </div>
       </div>
 

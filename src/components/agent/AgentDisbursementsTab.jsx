@@ -16,7 +16,7 @@ export default function AgentDisbursementsTab({ state, agent, onConfirmDisbursem
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-base font-semibold tracking-tight text-[#202C24]">
-          Accepted Loans · Disbursement
+          Disbursement
         </h3>
         <span className="px-2.5 py-1 rounded-full bg-[#E8EFE5] text-[#496B50] text-xs font-medium tabular-nums">
           {agentRequests.length} {agentRequests.length === 1 ? 'request' : 'requests'}
@@ -123,9 +123,9 @@ export default function AgentDisbursementsTab({ state, agent, onConfirmDisbursem
         </div>
       ) : (
         <div className="bg-white rounded-[16px] border border-[#E8EFE5] py-14 px-6 text-center">
-          <p className="text-sm font-medium text-[#202C24]">No accepted loans awaiting disbursement</p>
+          <p className="text-sm font-medium text-[#202C24]">No pending disbursements</p>
           <p className="text-xs text-[#496B50] mt-1">
-            When the admin accepts a loan request, it will appear here with the disbursement mode.
+            Admin-approved loans appear here with their disbursement mode.
           </p>
         </div>
       )}
