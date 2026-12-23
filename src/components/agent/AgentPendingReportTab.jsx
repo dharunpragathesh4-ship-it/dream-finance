@@ -9,8 +9,7 @@ export default function AgentPendingReportTab({ state, agent }) {
 
   for (const loan of state.loans) {
     if (loan.status !== 'Active') continue;
-    const isAgentLoan = loan.agentId === agent.id || agent.assignedSectors.includes(loan.sectorId);
-    if (!isAgentLoan) continue;
+    if (loan.agentId !== agent.id) continue;
 
     const overdueInsts = (loan.schedule || []).filter(
       inst => inst.status !== 'Paid' && (inst.status === 'Missed' || (inst.dueDate && inst.dueDate < todayStr))

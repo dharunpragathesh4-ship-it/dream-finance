@@ -7,8 +7,7 @@ export default function AgentDayByDayReportTab({ state, agent }) {
   const dateMap = new Map();
 
   for (const loan of state.loans) {
-    const isAgentLoan = loan.agentId === agent.id || agent.assignedSectors.includes(loan.sectorId);
-    if (!isAgentLoan) continue;
+    if (loan.agentId !== agent.id) continue;
 
     const sector = state.sectors.find(s => s.id === loan.sectorId);
     const sectorName = sector ? sector.name : loan.sectorId;
