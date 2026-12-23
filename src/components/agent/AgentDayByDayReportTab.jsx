@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { formatShortDate } from '../../utils/formatters.js';
+import { formatMonthLabel, formatShortDate } from '../../utils/formatters.js';
 
 export default function AgentDayByDayReportTab({ state, agent }) {
   const [selectedMonth, setSelectedMonth] = useState('ALL');
@@ -64,7 +64,7 @@ export default function AgentDayByDayReportTab({ state, agent }) {
           >
             <option value="ALL">All Months ({allRows.length} days)</option>
             {availableMonths.map(m => (
-              <option key={m} value={m}>{m}</option>
+              <option key={m} value={m}>{formatMonthLabel(m)}</option>
             ))}
           </select>
           <span className="text-xs font-semibold text-[#496B50] tabular-nums">
