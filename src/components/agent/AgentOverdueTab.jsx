@@ -3,6 +3,7 @@ import { formatShortDate } from '../../utils/formatters.js';
 
 export default function AgentOverdueTab({ state, agent, onOpenCollectModal }) {
   const [selectedCentre, setSelectedCentre] = useState('ALL');
+  const [expandedDates, setExpandedDates] = useState({});
   const todayStr = new Date().toISOString().slice(0, 10);
 
   const isOverdueInst = (inst) =>
@@ -111,8 +112,23 @@ export default function AgentOverdueTab({ state, agent, onOpenCollectModal }) {
                   </span>
                 </div>
 
-                <div className="text-xs text-[#496B50] tabular-nums">
-                  {overdueInsts.map(inst => formatShortDate(inst.dueDate)).join(' · ')}
+                <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#496B50] tabular-nums">
+                  <span>
+                    {(expandedDates[loan.id] ? overdueInsts : overdueInsts.slice(0, 2))
+                      .map(inst => formatShortDate(inst.dueDate))
+                      .join(' · ')}
+                  </span>
+                  {overdueInsts.length > 2 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedDates(prev => ({ ...prev, [loan.id]: !prev[loan.id] }))
+                      }
+                      className="px-2 py-0.5 rounded-full bg-[#E8EFE5] hover:bg-[#B6C9B2]/50 text-[#202C24] text-[11px] font-medium transition-colors cursor-pointer"
+                    >
+                      {expandedDates[loan.id] ? 'Show less' : `+${overdueInsts.length - 2} more`}
+                    </button>
+                  )}
                 </div>
 
                 <div className="flex items-center justify-between pt-3 border-t border-[#E8EFE5]/80 text-xs">
