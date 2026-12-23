@@ -59,7 +59,7 @@ export default function AgentModals({
             <div className="bg-[#202C24] text-white px-6 py-4 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold">Record Weekly EMI Collection</h3>
-                <p className="text-sm text-[#B6C9B2]">{collectClient?.name} | Loan {collectLoan.id} (Week {collectTarget.weekNumber})</p>
+                <p className="text-sm text-[#B6C9B2]">{collectClient?.name} · Week {collectTarget.weekNumber}</p>
               </div>
               <button type="button" onClick={() => setCollectTarget(null)} aria-label="Close modal" className="text-[#B6C9B2] hover:text-white text-lg cursor-pointer">✕</button>
             </div>
@@ -189,7 +189,7 @@ export default function AgentModals({
                   Cancel
                 </button>
                 <button type="submit" className="px-5 py-2.5 bg-[#496B50] text-white rounded-xl font-bold transition-all flex items-center gap-1.5 cursor-pointer">
-                  <span>✓ Confirm &amp; Issue Official Receipt</span>
+                  <span>✓ Confirm Collection</span>
                 </button>
               </div>
             </form>
