@@ -284,11 +284,8 @@ export default function AgentPortal() {
     agentSection === 'loans'
       ? [
           { id: 'collections', label: "Today's Collections & Centres" },
-          { id: 'overdue', label: overdueLoansCount > 0 ? `Overdue (${overdueLoansCount})` : 'Overdue' },
-          {
-            id: 'disbursements',
-            label: pendingDisbursementsCount > 0 ? `Disbursements (${pendingDisbursementsCount})` : 'Disbursements',
-          },
+          { id: 'overdue', label: 'Overdue' },
+          { id: 'disbursements', label: 'Disbursements' },
           { id: 'new_loan', label: 'New Loan Request' },
         ]
       : [

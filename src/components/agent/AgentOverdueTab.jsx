@@ -69,7 +69,7 @@ export default function AgentOverdueTab({ state, agent, onOpenCollectModal }) {
                 : 'bg-white text-[#496B50] border border-[#E8EFE5] hover:border-[#B6C9B2]'
             }`}
           >
-            All ({overdueEntries.length})
+            All
           </button>
           {overdueCentres.map(sec => {
             const count = overdueEntries.filter(e => e.sector.id === sec.id).length;
@@ -85,7 +85,7 @@ export default function AgentOverdueTab({ state, agent, onOpenCollectModal }) {
                     : 'bg-white text-[#496B50] border border-[#E8EFE5] hover:border-[#B6C9B2]'
                 }`}
               >
-                {sec.name} ({count})
+                {sec.name}
               </button>
             );
           })}

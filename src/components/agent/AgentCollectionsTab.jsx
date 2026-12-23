@@ -64,7 +64,7 @@ export default function AgentCollectionsTab({
                 : 'bg-white text-[#496B50] border border-[#E8EFE5] hover:border-[#B6C9B2]'
             }`}
           >
-            All ({allAgentLoansCount})
+            All
           </button>
           {assignedSectorObjects.map(s => {
             const count = state.loans.filter(l => l.status === 'Active' && l.sectorId === s.id).length;
@@ -80,7 +80,7 @@ export default function AgentCollectionsTab({
                     : 'bg-white text-[#496B50] border border-[#E8EFE5] hover:border-[#B6C9B2]'
                 }`}
               >
-                {s.name} ({count})
+                {s.name}
               </button>
             );
           })}
