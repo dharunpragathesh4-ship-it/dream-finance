@@ -57,13 +57,26 @@ export default function AdminPortal() {
     if (tab !== 'agents') setSelectedAgentReportId(null);
   };
 
+  const acceptRequest = (requestId) => {
+    const disbMode = disbModes[requestId] || 'Direct Bank Transfer (NEFT)';
+    try {
+      const req = store.acceptLoanRequest(requestId, disbMode);
+      showToast(
+        `Request ${req.id} accepted! Sent to ${req.agentName} for disbursement via ${disbMode}.`,
+        'success'
+      );
+    } catch (e) {
+      showToast(`Error: ${e.message}`, 'error');
+    }
+  };
+
   const approveRequest = (requestId) => {
     const disbMode = disbModes[requestId] || 'Direct Bank Transfer (NEFT)';
     const ref = `DISB-RMS-${Date.now().toString().slice(-4)}`;
     try {
       const loan = store.approveLoanRequest(requestId, disbMode, ref);
       showToast(
-        `Loan ${loan.id} sanctioned! ₹${loan.principal} disbursed to ${loan.clientName} (${loan.tenureWeeks} weeks @ ₹${loan.weeklyEmi}/wk).`,
+        `Disbursed! ₹${loan.principal.toLocaleString('en-IN')} disbursed to ${loan.clientName} on ${loan.disbursedDate} via ${loan.disbursementMode} (Ref: ${ref}).`,
         'success'
       );
     } catch (e) {
@@ -233,7 +246,9 @@ export default function AdminPortal() {
     }
   };
 
-  const pendingApprovals = state.pendingLoanRequests.filter(r => r.status === 'Pending Approval');
+  const pendingApprovals = state.pendingLoanRequests.filter(r =>
+    ['Pending Approval', 'Awaiting Agent Disbursement', 'Pending Admin Verification'].includes(r.status)
+  );
   const tabs = [
     { id: 'overview', label: 'Executive KPI Dashboard' },
     { id: 'approvals', label: 'Loan Approvals' },
@@ -281,6 +296,7 @@ export default function AdminPortal() {
           pending={pendingApprovals}
           disbModes={disbModes}
           setDisbModes={setDisbModes}
+          onAccept={acceptRequest}
           onApprove={approveRequest}
           onReject={promptReject}
         />
