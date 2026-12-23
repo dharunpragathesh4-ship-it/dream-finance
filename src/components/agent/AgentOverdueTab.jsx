@@ -132,7 +132,7 @@ export default function AgentOverdueTab({ state, agent, onOpenCollectModal }) {
                 onClick={() => onOpenCollectModal(loan.id, earliestWeek)}
                 className="w-full py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-xs font-medium rounded-[10px] transition-colors cursor-pointer"
               >
-                Collect Overdue (W{earliestWeek} · ₹{loan.weeklyEmi})
+                Collect Overdue
               </button>
             </div>
           ))}
