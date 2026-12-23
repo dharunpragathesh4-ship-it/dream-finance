@@ -91,10 +91,8 @@ export default function AgentPendingReportTab({ state, agent }) {
                   </td>
                   <td className="py-2.5 px-3 text-[#496B50]">{row.centreName}</td>
                   <td className="py-2.5 px-3 text-[#202C24]">{row.agentName}</td>
-                  <td className="py-2.5 px-3">
-                    <span className="px-2 py-0.5 rounded-full bg-[#E8EFE5] text-[#496B50] text-xs font-medium">
-                      {row.cycleName}
-                    </span>
+                  <td className="py-2.5 px-3 whitespace-nowrap font-bold text-[#202C24]">
+                    {row.cycleName}
                   </td>
                   <td className="py-2.5 px-3 text-xs text-[#496B50]">{row.dates.join(', ')}</td>
                   <td className="py-2.5 px-3 text-right font-semibold text-[#202C24]">{row.emiCount}</td>
