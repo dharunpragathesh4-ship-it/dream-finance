@@ -61,7 +61,13 @@ export function AppProvider({ children }) {
       setStoreVersion(v => v + 1);
     });
     if (getAuthToken()) {
-      store.syncFromServer();
+      store.syncFromServer().then(ok => {
+        if (!ok) {
+          showToast('Unable to reach database server. Showing last synced view.', 'error');
+        }
+      });
+    } else if (auth.isAuthenticated) {
+      logout();
     }
     return unsubscribe;
   }, []);

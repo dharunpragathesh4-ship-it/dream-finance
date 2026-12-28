@@ -2,20 +2,16 @@ import React, { useState } from 'react';
 import { useApp } from '../context/AppContext.jsx';
 import { apiLogin, setAuthToken } from '../services/api.js';
 
-const CREDENTIALS = [
-  { role: 'client', username: 'client', password: 'client123', profileId: 'CLI-001', displayName: 'Client' },
-  { role: 'agent', username: 'agent', password: 'agent123', profileId: 'AGT-01', displayName: 'DOSS' },
-  { role: 'admin', username: 'admin', password: 'admin123', displayName: 'Dream Finance Admin' }
-];
-
 export default function LoginPage() {
   const { loginSuccess } = useApp();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const performLogin = async (clean, pwd) => {
     setErrorMessage('');
+    setIsSubmitting(true);
     try {
       const data = await apiLogin(clean, pwd);
       if (data && data.token && data.user) {
@@ -28,21 +24,25 @@ export default function LoginPage() {
         });
         return;
       }
+      setErrorMessage('Unexpected server response. Please try again.');
     } catch (err) {
       if (err.status === 401) {
         setErrorMessage('Invalid username or password.');
-        return;
+      } else {
+        setErrorMessage('Unable to connect to the database server. Please check your connection and try again.');
       }
-      // Backend unreachable -> fall back to local mode
+    } finally {
+      setIsSubmitting(false);
     }
-    const matched = CREDENTIALS.find(c => c.username === clean);
-    loginSuccess(matched || CREDENTIALS[0]);
   };
 
   const directLogin = () => {
     const clean = username.trim().toLowerCase();
-    const matched = CREDENTIALS.find(c => c.username === clean);
-    performLogin(clean || 'client', password || matched?.password || 'client123');
+    if (!clean || !password) {
+      setErrorMessage('Please enter both username and password.');
+      return;
+    }
+    performLogin(clean, password);
   };
 
   const handleSignUp = (event) => {
