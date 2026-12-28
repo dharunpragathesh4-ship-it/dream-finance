@@ -9,11 +9,11 @@ async function connectDB() {
     return false;
   }
 
-  if (isConnected) return true;
+  if (mongoose.connection.readyState === 1) return true;
 
   await mongoose.connect(uri, {
     autoIndex: true,
-    serverSelectionTimeoutMS: 5000,
+    serverSelectionTimeoutMS: 8000,
   });
 
   isConnected = true;

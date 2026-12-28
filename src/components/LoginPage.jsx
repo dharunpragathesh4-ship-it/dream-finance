@@ -30,7 +30,7 @@ export default function LoginPage() {
         setErrorMessage('Invalid username or password.');
       } else {
         setErrorMessage(
-          `Unable to connect to the database server${err.status ? ` (HTTP ${err.status})` : ''}. Please check your connection and try again.`
+          `Unable to connect to the database server${err.status ? ` (HTTP ${err.status})` : ''}${err.message ? `: ${err.message}` : '.'}`
         );
       }
     } finally {

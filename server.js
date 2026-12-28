@@ -15,6 +15,7 @@ const agentRoutes = require('./backend/routes/agentRoutes');
 const stateRoutes = require('./backend/routes/stateRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 const distDir = path.join(__dirname, 'dist');
 
@@ -66,12 +67,17 @@ app.use((req, res) => {
 
 // Ensure DB connection on serverless requests
 app.use('/api', async (req, res, next) => {
+  if (req.path === '/health') return next();
   try {
-    await connectDB();
+    const ok = await connectDB();
+    if (!ok) {
+      return res.status(500).json({ error: 'MONGO_URI environment variable is not set on server.' });
+    }
+    return next();
   } catch (err) {
     console.error('[DB] Connection failed:', err.message);
+    return res.status(500).json({ error: `Database connection failed: ${err.message}` });
   }
-  next();
 });
 
 // Centralized API error handler
