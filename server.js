@@ -40,6 +40,21 @@ app.use(
   })
 );
 
+// Ensure DB connection before any /api route (including /api/health)
+app.use('/api', async (req, res, next) => {
+  try {
+    const ok = await connectDB();
+    if (!ok && req.path !== '/health') {
+      return res.status(500).json({ error: 'MONGO_URI environment variable is not set on server.' });
+    }
+    return next();
+  } catch (err) {
+    console.error('[DB] Connection failed:', err.message);
+    if (req.path === '/health') return next();
+    return res.status(500).json({ error: `Database connection failed: ${err.message}` });
+  }
+});
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({
@@ -63,21 +78,6 @@ app.use('/assets', express.static(path.join(__dirname, 'assets')));
 // Fallback to dist/index.html for single page application routing
 app.use((req, res) => {
   res.sendFile(path.join(distDir, 'index.html'));
-});
-
-// Ensure DB connection on serverless requests
-app.use('/api', async (req, res, next) => {
-  if (req.path === '/health') return next();
-  try {
-    const ok = await connectDB();
-    if (!ok) {
-      return res.status(500).json({ error: 'MONGO_URI environment variable is not set on server.' });
-    }
-    return next();
-  } catch (err) {
-    console.error('[DB] Connection failed:', err.message);
-    return res.status(500).json({ error: `Database connection failed: ${err.message}` });
-  }
 });
 
 // Centralized API error handler
