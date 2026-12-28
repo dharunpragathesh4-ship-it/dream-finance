@@ -1,8 +1,8 @@
 const express = require('express');
-const { FollowUpLog, AgentQuery, Receipt } = require('../models');
+const { FollowUpLog, AgentQuery, Receipt, Expenditure, AuditLog } = require('../models');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const { asyncHandler, AppError } = require('../middleware/errorHandler');
-const { followUpSchema, agentQuerySchema } = require('../validators/schemas');
+const { followUpSchema, agentQuerySchema, expenditureSchema } = require('../validators/schemas');
 
 const router = express.Router();
 router.use(requireAuth, requireRole('agent', 'admin'));
@@ -82,6 +82,55 @@ router.patch(
 
     await query.save();
     res.json({ query });
+  })
+);
+
+router.get(
+  '/expenses',
+  asyncHandler(async (req, res) => {
+    const filter = req.user.role === 'agent' ? { agentId: req.user.profileId } : {};
+    const expenses = await Expenditure.find(filter).sort({ date: -1, createdAt: -1 }).lean();
+    res.json({ expenses });
+  })
+);
+
+router.post(
+  '/expenses',
+  asyncHandler(async (req, res) => {
+    const payload = expenditureSchema.parse(req.body);
+    const expenseId = `EXP-${Date.now().toString().slice(-6)}`;
+    const agentId = req.user.role === 'agent' ? (req.user.profileId || 'AGT-01') : 'ADMIN';
+    const submittedBy = req.user.name || 'Administrator';
+
+    const expense = await Expenditure.create({
+      expenseId,
+      ...payload,
+      agentId,
+      submittedBy,
+    });
+
+    await AuditLog.create({
+      user: req.user.name,
+      role: req.user.role,
+      action: 'EXPENDITURE_RECORDED',
+      entity: expenseId,
+      details: `${payload.category}: ₹${payload.amount} (${payload.description})`,
+    });
+
+    res.status(201).json({ expense });
+  })
+);
+
+router.delete(
+  '/expenses/:expenseId',
+  asyncHandler(async (req, res) => {
+    const exp = await Expenditure.findOne({ expenseId: req.params.expenseId });
+    if (!exp) throw new AppError('Expense not found', 404);
+    if (req.user.role === 'agent' && exp.agentId !== req.user.profileId) {
+      throw new AppError('Forbidden', 403);
+    }
+    await Expenditure.deleteOne({ expenseId: req.params.expenseId });
+    res.json({ deleted: true });
   })
 );
 

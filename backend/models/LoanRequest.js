@@ -28,13 +28,17 @@ const loanRequestSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['Pending', 'Approved', 'Rejected'],
+      enum: ['Pending', 'Pending Approval', 'Awaiting Agent Disbursement', 'Pending Admin Verification', 'Approved', 'Rejected'],
       default: 'Pending',
       index: true,
     },
     rejectionReason: { type: String, default: '' },
     disbursementMode: { type: String, default: '' },
     disbursementRef: { type: String, default: '' },
+    acceptedDate: { type: String, default: '' },
+    agentDisbursedDate: { type: String, default: '' },
+    disbursementNote: { type: String, default: '' },
+    disbursementVerificationMessage: { type: String, default: '' },
     sanctionedLoanId: { type: String, default: null },
   },
   { timestamps: true }

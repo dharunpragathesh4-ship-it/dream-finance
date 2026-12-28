@@ -13,6 +13,7 @@ const {
   AppSetting,
   NonPayment,
   ReassignmentHistory,
+  Expenditure,
 } = require('./Operations');
 
 module.exports = {
@@ -30,4 +31,5 @@ module.exports = {
   AppSetting,
   NonPayment,
   ReassignmentHistory,
+  Expenditure,
 };

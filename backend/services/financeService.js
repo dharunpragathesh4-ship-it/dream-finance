@@ -31,7 +31,7 @@ function generateSchedule(disbursedDate, tenureWeeks, weeklyEmi) {
   return schedule;
 }
 
-async function recordCollection({ loanId, weekNumber, mode, denominations, referenceId, idempotencyKey, actor }) {
+async function recordCollection({ loanId, weekNumber, mode, amount: requestedAmount, denominations, referenceId, idempotencyKey, actor }) {
   if (idempotencyKey) {
     const existingReceipt = await Receipt.findOne({ idempotencyKey }).lean();
     if (existingReceipt) {
@@ -56,7 +56,12 @@ async function recordCollection({ loanId, weekNumber, mode, denominations, refer
       if (!slot) throw new AppError('Installment week not found', 404);
       if (slot.status === 'Paid') throw new AppError('Installment already paid', 409);
 
-      const amount = slot.amountDue;
+      const remainingDue = Math.max(0, slot.amountDue - Number(slot.paidAmount || 0));
+      if (remainingDue <= 0) throw new AppError('No remaining balance on this installment', 400);
+
+      const amount = requestedAmount != null
+        ? Math.min(remainingDue, Math.max(1, Number(requestedAmount)))
+        : remainingDue;
       const interestRatio = loan.totalPayable > 0 ? loan.interest / loan.totalPayable : 0;
       const interestComponent = Math.round(amount * interestRatio);
       const principalComponent = amount - interestComponent;
@@ -64,7 +69,9 @@ async function recordCollection({ loanId, weekNumber, mode, denominations, refer
       const today = new Date().toISOString().split('T')[0];
       const receiptNo = `RCP-${Date.now()}-${uuidv4().slice(0, 4).toUpperCase()}`;
 
-      slot.status = 'Paid';
+      const newPaidAmount = Number(slot.paidAmount || 0) + amount;
+      slot.paidAmount = newPaidAmount;
+      slot.status = newPaidAmount >= slot.amountDue ? 'Paid' : 'Partial';
       slot.paidDate = today;
       slot.receiptNo = receiptNo;
 
@@ -137,7 +144,7 @@ async function approveLoanRequest({ requestId, disbursementMode, disbursementRef
     await session.withTransaction(async () => {
       const request = await LoanRequest.findOne({ requestId }).session(session);
       if (!request) throw new AppError('Loan request not found', 404);
-      if (request.status !== 'Pending') {
+      if (!['Pending', 'Pending Approval', 'Pending Admin Verification'].includes(request.status)) {
         throw new AppError(`Loan request already ${request.status}`, 409);
       }
 
@@ -167,6 +174,8 @@ async function approveLoanRequest({ requestId, disbursementMode, disbursementRef
       const principal = Number(request.principal || cycle.principal);
       const totalPayable = Number(cycle.tenureWeeks * cycle.weeklyEmi);
       const interest = Math.max(0, totalPayable - principal);
+      const disbursedDate = request.agentDisbursedDate || today;
+      const finalMode = request.disbursementMode || disbursementMode;
 
       const [loan] = await Loan.create(
         [
@@ -181,17 +190,17 @@ async function approveLoanRequest({ requestId, disbursementMode, disbursementRef
             totalPayable,
             tenureWeeks: cycle.tenureWeeks,
             weeklyEmi: cycle.weeklyEmi,
-            disbursedDate: today,
-            disbursementMode,
+            disbursedDate,
+            disbursementMode: finalMode,
             disbursementRef,
-            schedule: generateSchedule(today, cycle.tenureWeeks, cycle.weeklyEmi),
+            schedule: generateSchedule(disbursedDate, cycle.tenureWeeks, cycle.weeklyEmi),
           },
         ],
         { session }
       );
 
       request.status = 'Approved';
-      request.disbursementMode = disbursementMode;
+      request.disbursementMode = finalMode;
       request.disbursementRef = disbursementRef;
       request.sanctionedLoanId = loanId;
       await request.save({ session });

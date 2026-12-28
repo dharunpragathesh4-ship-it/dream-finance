@@ -81,6 +81,55 @@ router.get(
   })
 );
 
+// Admin accepts request and sets disbursement mode -> sends to Agent
+router.post(
+  '/requests/:requestId/accept',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const reqDoc = await LoanRequest.findOne({ requestId: req.params.requestId });
+    if (!reqDoc) throw new AppError('Loan request not found', 404);
+    reqDoc.status = 'Awaiting Agent Disbursement';
+    reqDoc.disbursementMode = req.body.disbursementMode || 'Direct Bank Transfer (NEFT)';
+    reqDoc.acceptedDate = new Date().toISOString().slice(0, 10);
+    await reqDoc.save();
+
+    await AuditLog.create({
+      user: req.user.name,
+      role: req.user.role,
+      action: 'LOAN_REQUEST_ACCEPTED',
+      entity: reqDoc.requestId,
+      details: `Accepted for ${reqDoc.clientData?.name} via ${reqDoc.disbursementMode}`,
+    });
+    res.json({ request: reqDoc });
+  })
+);
+
+// Agent confirms disbursement date & sends verification to Admin
+router.post(
+  '/requests/:requestId/agent-disburse',
+  requireRole('agent', 'admin'),
+  asyncHandler(async (req, res) => {
+    const reqDoc = await LoanRequest.findOne({ requestId: req.params.requestId });
+    if (!reqDoc) throw new AppError('Loan request not found', 404);
+    const disbursedDate = req.body.disbursedDate || new Date().toISOString().slice(0, 10);
+    const note = req.body.note || '';
+    reqDoc.status = 'Pending Admin Verification';
+    reqDoc.agentDisbursedDate = disbursedDate;
+    reqDoc.disbursementNote = note;
+    reqDoc.disbursementVerificationMessage = `Disbursed on ${disbursedDate} via ${reqDoc.disbursementMode}${note ? ` (${note})` : ''}`;
+    await reqDoc.save();
+
+    await AuditLog.create({
+      user: req.user.name,
+      role: req.user.role,
+      action: 'AGENT_DISBURSEMENT_SUBMITTED',
+      entity: reqDoc.requestId,
+      details: reqDoc.disbursementVerificationMessage,
+    });
+    res.json({ request: reqDoc });
+  })
+);
+
 // Admin sanctions or rejects loan request
 router.post(
   '/requests/:requestId/approve',

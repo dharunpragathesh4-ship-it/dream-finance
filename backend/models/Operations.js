@@ -89,6 +89,20 @@ const reassignmentHistorySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+const expenditureSchema = new mongoose.Schema(
+  {
+    expenseId: { type: String, required: true, unique: true, index: true },
+    date: { type: String, required: true, index: true },
+    category: { type: String, required: true, trim: true },
+    description: { type: String, default: '', trim: true },
+    mode: { type: String, default: 'Cash' },
+    amount: { type: Number, required: true, min: 1 },
+    agentId: { type: String, default: 'ADMIN', index: true },
+    submittedBy: { type: String, default: 'Administrator' },
+  },
+  { timestamps: true }
+);
+
 module.exports = {
   FollowUpLog: mongoose.model('FollowUpLog', followUpLogSchema),
   AgentQuery: mongoose.model('AgentQuery', agentQuerySchema),
@@ -96,4 +110,5 @@ module.exports = {
   AppSetting: mongoose.model('AppSetting', appSettingSchema),
   NonPayment: mongoose.model('NonPayment', nonPaymentSchema),
   ReassignmentHistory: mongoose.model('ReassignmentHistory', reassignmentHistorySchema),
+  Expenditure: mongoose.model('Expenditure', expenditureSchema),
 };
