@@ -29,7 +29,9 @@ export default function LoginPage() {
       if (err.status === 401) {
         setErrorMessage('Invalid username or password.');
       } else {
-        setErrorMessage('Unable to connect to the database server. Please check your connection and try again.');
+        setErrorMessage(
+          `Unable to connect to the database server${err.status ? ` (HTTP ${err.status})` : ''}. Please check your connection and try again.`
+        );
       }
     } finally {
       setIsSubmitting(false);
