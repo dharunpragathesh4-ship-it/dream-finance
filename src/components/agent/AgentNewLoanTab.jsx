@@ -91,16 +91,16 @@ export default function AgentNewLoanTab({
   onSubmit,
 }) {
   return (
-    <div className="bg-white rounded-[12px] p-6 md:p-8 border border-[#B6C9B2]">
+    <div className="bg-white rounded-[12px] p-4 sm:p-6 md:p-8 border border-[#B6C9B2]">
       <div className="max-w-3xl mx-auto">
-        <div className="mb-6">
-          <h3 className="text-xl font-semibold text-[#202C24]">New Loan Request</h3>
+        <div className="mb-5 sm:mb-6">
+          <h3 className="text-lg sm:text-xl font-semibold text-[#202C24]">New Loan Request</h3>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-6 text-sm">
-          <div className="p-5 bg-[#E8EFE5]/70 rounded-[12px] border border-[#B6C9B2] space-y-4">
+        <form onSubmit={onSubmit} className="space-y-5 sm:space-y-6 text-sm">
+          <div className="p-3.5 sm:p-5 bg-[#E8EFE5]/70 rounded-[12px] border border-[#B6C9B2] space-y-4">
             <h4 className="text-base font-bold text-[#202C24] flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#202C24] text-white text-xs flex items-center justify-center">1</span>
+              <span className="w-6 h-6 rounded-full bg-[#202C24] text-white text-xs flex items-center justify-center shrink-0">1</span>
               Step 1: Primary Field Checklist
             </h4>
 
@@ -234,7 +234,7 @@ export default function AgentNewLoanTab({
                             aria-label={`Answer for ${q.text}`}
                             value={wizAnswersMap[q.id] || ''}
                             onChange={e => setWizAnswersMap(prev => ({ ...prev, [q.id]: e.target.value }))}
-                            className="sm:w-56 bg-[#E8EFE5]/50 border border-[#B6C9B2] rounded-lg px-2.5 py-1.5 text-sm text-[#202C24] placeholder:text-[#496B50]/60 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#496B50]"
+                            className="w-full sm:w-56 min-h-[38px] bg-[#E8EFE5]/50 border border-[#B6C9B2] rounded-lg px-2.5 py-1.5 text-sm text-[#202C24] placeholder:text-[#496B50]/60 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#496B50]"
                           />
                         </div>
                       ))}
@@ -245,9 +245,9 @@ export default function AgentNewLoanTab({
             </div>
           </div>
 
-          <div className="p-5 bg-[#E8EFE5]/70 rounded-[12px] border border-[#B6C9B2] space-y-4">
+          <div className="p-3.5 sm:p-5 bg-[#E8EFE5]/70 rounded-[12px] border border-[#B6C9B2] space-y-4">
             <h4 className="text-base font-bold text-[#202C24] flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#202C24] text-white text-xs flex items-center justify-center">2</span>
+              <span className="w-6 h-6 rounded-full bg-[#202C24] text-white text-xs flex items-center justify-center shrink-0">2</span>
               In-Person Physical Visit Verification
             </h4>
 
@@ -300,7 +300,7 @@ export default function AgentNewLoanTab({
           </div>
 
           <div className="flex justify-end pt-3">
-            <button type="submit" className="px-6 py-3 bg-[#202C24] text-white rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer">
+            <button type="submit" className="w-full sm:w-auto min-h-[44px] justify-center px-6 py-3 bg-[#202C24] text-white rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer">
               <span>Submit Request</span>
             </button>
           </div>

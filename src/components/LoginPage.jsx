@@ -38,22 +38,22 @@ export default function LoginPage() {
         <img
           src="assets/images/rupee-symbol.png"
           alt=""
-          className="absolute top-[4%] -right-[4%] sm:-right-[2%] w-28 sm:w-44 md:w-52 lg:w-60 -rotate-[14deg]"
+          className="absolute top-[4%] -right-[6%] sm:-right-[2%] w-24 sm:w-44 md:w-52 lg:w-60 -rotate-[14deg]"
         />
         <img
           src="assets/images/percent-symbol.png"
           alt=""
-          className="absolute bottom-[6%] -left-[4%] sm:-left-[2%] w-28 sm:w-44 md:w-52 lg:w-60 rotate-[14deg]"
+          className="absolute bottom-[6%] -left-[6%] sm:-left-[2%] w-24 sm:w-44 md:w-52 lg:w-60 rotate-[14deg]"
         />
       </div>
 
       <div className="relative z-10 min-h-[calc(100vh-4rem)] flex items-center justify-center py-6 px-4 animate-fadeIn">
         <div className="w-full max-w-sm">
           <div className="text-center mb-6">
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#202C24] tracking-tight leading-tight">
+            <h1 className="text-[34px] sm:text-5xl font-extrabold text-[#202C24] tracking-tight leading-tight">
               Dream Finance
             </h1>
-            <p className="text-sm italic text-[#496B50] mt-5">
+            <p className="text-sm italic text-[#496B50] mt-4 sm:mt-5">
               Your loan, under your control.
               <br />
               Track your dues, EMI, and progress to zero.
@@ -70,7 +70,7 @@ export default function LoginPage() {
             </div>
           )}
 
-          <form id="loginForm" onSubmit={handleSignUp} className="max-w-[260px] mx-auto space-y-3">
+          <form id="loginForm" onSubmit={handleSignUp} className="max-w-[300px] sm:max-w-[270px] mx-auto space-y-3.5">
             <div>
               <label htmlFor="loginUsername" className="block text-xs font-semibold text-[#202C24] mb-1">
                 Username
@@ -83,7 +83,7 @@ export default function LoginPage() {
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full h-9 px-3 rounded-lg border border-[#B6C9B2] bg-white text-xs text-[#202C24] focus:outline-none focus:ring-2 focus:ring-[#496B50]/25 focus:border-[#496B50] transition-all"
+                className="w-full h-11 sm:h-10 px-3 rounded-lg border border-[#B6C9B2] bg-white text-base sm:text-xs text-[#202C24] focus:outline-none focus:ring-2 focus:ring-[#496B50]/25 focus:border-[#496B50] transition-all"
               />
             </div>
 
@@ -99,7 +99,7 @@ export default function LoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full h-9 px-3 rounded-lg border border-[#B6C9B2] bg-white text-xs text-[#202C24] focus:outline-none focus:ring-2 focus:ring-[#496B50]/25 focus:border-[#496B50] transition-all"
+                className="w-full h-11 sm:h-10 px-3 rounded-lg border border-[#B6C9B2] bg-white text-base sm:text-xs text-[#202C24] focus:outline-none focus:ring-2 focus:ring-[#496B50]/25 focus:border-[#496B50] transition-all"
               />
             </div>
 
@@ -107,13 +107,13 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={directLogin}
-                className="flex-1 h-9 rounded-lg bg-[#202C24] active:scale-[0.99] text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+                className="flex-1 h-11 sm:h-10 rounded-lg bg-[#202C24] active:scale-[0.99] text-white text-sm sm:text-xs font-bold shadow-sm transition-all cursor-pointer"
               >
                 Log In
               </button>
               <button
                 type="submit"
-                className="flex-1 h-9 rounded-lg border border-[#496B50] bg-white text-[#202C24] active:scale-[0.99] text-xs font-bold transition-all cursor-pointer"
+                className="flex-1 h-11 sm:h-10 rounded-lg border border-[#496B50] bg-white text-[#202C24] active:scale-[0.99] text-sm sm:text-xs font-bold transition-all cursor-pointer"
               >
                 Sign Up
               </button>

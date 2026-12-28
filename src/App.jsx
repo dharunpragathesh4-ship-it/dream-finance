@@ -13,10 +13,10 @@ function PortalShell() {
   const { isAuthenticated, currentRole } = useApp();
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col overflow-x-clip">
       <Header />
 
-      <main id="portalContent" className="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <main id="portalContent" className="flex-1 py-5 sm:py-8 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full min-w-0">
         {!isAuthenticated ? (
           <LoginPage />
         ) : currentRole === 'client' ? (

@@ -72,12 +72,12 @@ export default function AdminModals({
       {followUpTarget && (
         <div
           onClick={e => { if (e.target === e.currentTarget) setFollowUpTarget(null); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
-          <div className="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-6 space-y-4 text-sm">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E8EFE5]">
-              <h3 className="text-base font-semibold text-[#202C24]">Log Follow-Up · {followUpTarget.borrowerName}</h3>
-              <button type="button" onClick={() => setFollowUpTarget(null)} aria-label="Close modal" className="text-[#496B50] cursor-pointer">✕</button>
+          <div className="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-4 sm:p-6 space-y-4 text-sm max-h-[92vh] overflow-y-auto my-4">
+            <div className="flex justify-between items-center gap-2 pb-3 border-b border-[#E8EFE5]">
+              <h3 className="text-base font-semibold text-[#202C24] min-w-0 truncate">Log Follow-Up · {followUpTarget.borrowerName}</h3>
+              <button type="button" onClick={() => setFollowUpTarget(null)} aria-label="Close modal" className="text-[#496B50] min-w-[36px] min-h-[36px] inline-flex items-center justify-center cursor-pointer shrink-0">✕</button>
             </div>
             <form onSubmit={submitFollowUp} className="space-y-3">
               <div>
@@ -109,11 +109,11 @@ export default function AdminModals({
                   placeholder="Record call/visit outcome and promise-to-pay date..."
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setFollowUpTarget(null)} className="px-3.5 py-2 border border-[#B6C9B2] rounded-[8px] font-medium cursor-pointer">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
+                <button type="button" onClick={() => setFollowUpTarget(null)} className="w-full sm:w-auto min-h-[40px] px-3.5 py-2 border border-[#B6C9B2] rounded-[8px] font-medium cursor-pointer">
                   Cancel
                 </button>
-                <button type="submit" className="px-4 py-2 bg-[#496B50] text-white rounded-[8px] font-semibold cursor-pointer">
+                <button type="submit" className="w-full sm:w-auto min-h-[40px] px-4 py-2 bg-[#496B50] text-white rounded-[8px] font-semibold cursor-pointer">
                   Save Follow-Up
                 </button>
               </div>
@@ -125,12 +125,12 @@ export default function AdminModals({
       {raiseQueryReport && (
         <div
           onClick={e => { if (e.target === e.currentTarget) setRaiseQueryAgentId(null); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
-          <div className="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-6 space-y-4 text-sm">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E8EFE5]">
-              <h3 className="text-base font-semibold text-[#202C24]">Raise Formal Query · {raiseQueryReport.agent.name}</h3>
-              <button type="button" onClick={() => setRaiseQueryAgentId(null)} aria-label="Close modal" className="text-[#496B50] cursor-pointer">✕</button>
+          <div className="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-4 sm:p-6 space-y-4 text-sm max-h-[92vh] overflow-y-auto my-4">
+            <div className="flex justify-between items-center gap-2 pb-3 border-b border-[#E8EFE5]">
+              <h3 className="text-base font-semibold text-[#202C24] min-w-0 truncate">Raise Formal Query · {raiseQueryReport.agent.name}</h3>
+              <button type="button" onClick={() => setRaiseQueryAgentId(null)} aria-label="Close modal" className="text-[#496B50] min-w-[36px] min-h-[36px] inline-flex items-center justify-center cursor-pointer shrink-0">✕</button>
             </div>
             <form onSubmit={submitRaiseQuery} className="space-y-3">
               <div>
@@ -169,11 +169,11 @@ export default function AdminModals({
                   className="w-full bg-white border border-[#B6C9B2] rounded-[8px] p-2 tabular-nums"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setRaiseQueryAgentId(null)} className="px-3.5 py-2 border border-[#B6C9B2] rounded-[8px] font-medium cursor-pointer">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
+                <button type="button" onClick={() => setRaiseQueryAgentId(null)} className="w-full sm:w-auto min-h-[40px] px-3.5 py-2 border border-[#B6C9B2] rounded-[8px] font-medium cursor-pointer">
                   Cancel
                 </button>
-                <button type="submit" className="px-4 py-2 bg-[#202C24] text-white rounded-[8px] font-semibold cursor-pointer">
+                <button type="submit" className="w-full sm:w-auto min-h-[40px] px-4 py-2 bg-[#202C24] text-white rounded-[8px] font-semibold cursor-pointer">
                   Issue Notice
                 </button>
               </div>
@@ -185,12 +185,12 @@ export default function AdminModals({
       {updateQueryItem && (
         <div
           onClick={e => { if (e.target === e.currentTarget) setUpdateQueryId(null); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
-          <div className="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-6 space-y-4 text-sm">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E8EFE5]">
-              <h3 className="text-base font-semibold text-[#202C24]">Query Decision · {updateQueryItem.borrowerName}</h3>
-              <button type="button" onClick={() => setUpdateQueryId(null)} aria-label="Close modal" className="text-[#496B50] cursor-pointer">✕</button>
+          <div className="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-4 sm:p-6 space-y-4 text-sm max-h-[92vh] overflow-y-auto my-4">
+            <div className="flex justify-between items-center gap-2 pb-3 border-b border-[#E8EFE5]">
+              <h3 className="text-base font-semibold text-[#202C24] min-w-0 truncate">Query Decision · {updateQueryItem.borrowerName}</h3>
+              <button type="button" onClick={() => setUpdateQueryId(null)} aria-label="Close modal" className="text-[#496B50] min-w-[36px] min-h-[36px] inline-flex items-center justify-center cursor-pointer shrink-0">✕</button>
             </div>
             <form onSubmit={submitUpdateQuery} className="space-y-3">
               <div>
@@ -219,11 +219,11 @@ export default function AdminModals({
                   ))}
                 </select>
               </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setUpdateQueryId(null)} className="px-3.5 py-2 border border-[#B6C9B2] rounded-[8px] font-medium cursor-pointer">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
+                <button type="button" onClick={() => setUpdateQueryId(null)} className="w-full sm:w-auto min-h-[40px] px-3.5 py-2 border border-[#B6C9B2] rounded-[8px] font-medium cursor-pointer">
                   Cancel
                 </button>
-                <button type="submit" className="px-4 py-2 bg-[#496B50] text-white rounded-[8px] font-semibold cursor-pointer">
+                <button type="submit" className="w-full sm:w-auto min-h-[40px] px-4 py-2 bg-[#496B50] text-white rounded-[8px] font-semibold cursor-pointer">
                   Save Decision
                 </button>
               </div>
@@ -236,12 +236,12 @@ export default function AdminModals({
         <div
           id="addAgentModalBackdrop"
           onClick={e => { if (e.target === e.currentTarget) setShowAddAgentModal(false); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full border border-[#B6C9B2] p-6 space-y-4 text-sm">
+          <div className="bg-white rounded-2xl max-w-md w-full border border-[#B6C9B2] p-4 sm:p-6 space-y-4 text-sm max-h-[92vh] overflow-y-auto my-4">
             <div className="flex justify-between items-center pb-3 border-b border-[#B6C9B2]">
               <h3 className="text-base font-bold text-[#202C24]">+ Add New Agent</h3>
-              <button type="button" onClick={() => setShowAddAgentModal(false)} aria-label="Close modal" className="text-[#496B50] cursor-pointer">✕</button>
+              <button type="button" onClick={() => setShowAddAgentModal(false)} aria-label="Close modal" className="text-[#496B50] min-w-[36px] min-h-[36px] inline-flex items-center justify-center cursor-pointer">✕</button>
             </div>
 
             <form onSubmit={submitNewAgent} className="space-y-3">
@@ -297,11 +297,11 @@ export default function AdminModals({
                 </div>
               </div>
 
-              <div className="pt-3 flex justify-end gap-2">
-                <button type="button" onClick={() => setShowAddAgentModal(false)} className="px-4 py-2 border rounded-xl text-[#496B50] cursor-pointer">
+              <div className="pt-3 flex flex-col-reverse sm:flex-row justify-end gap-2">
+                <button type="button" onClick={() => setShowAddAgentModal(false)} className="w-full sm:w-auto min-h-[40px] px-4 py-2 border rounded-xl text-[#496B50] cursor-pointer">
                   Cancel
                 </button>
-                <button type="submit" className="px-5 py-2 bg-[#202C24] text-white rounded-xl font-bold cursor-pointer">
+                <button type="submit" className="w-full sm:w-auto min-h-[40px] px-5 py-2 bg-[#202C24] text-white rounded-xl font-bold cursor-pointer">
                   Save
                 </button>
               </div>
@@ -314,12 +314,12 @@ export default function AdminModals({
         <div
           id="addSectorModalBackdrop"
           onClick={e => { if (e.target === e.currentTarget) setShowAddSectorModal(false); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full border border-[#B6C9B2] p-6 space-y-4 text-sm">
+          <div className="bg-white rounded-2xl max-w-md w-full border border-[#B6C9B2] p-4 sm:p-6 space-y-4 text-sm max-h-[92vh] overflow-y-auto my-4">
             <div className="flex justify-between items-center pb-3 border-b border-[#B6C9B2]">
               <h3 className="text-base font-bold text-[#202C24]">+ Add Centre</h3>
-              <button type="button" onClick={() => setShowAddSectorModal(false)} aria-label="Close modal" className="text-[#496B50] cursor-pointer">✕</button>
+              <button type="button" onClick={() => setShowAddSectorModal(false)} aria-label="Close modal" className="text-[#496B50] min-w-[36px] min-h-[36px] inline-flex items-center justify-center cursor-pointer">✕</button>
             </div>
 
             <form onSubmit={submitNewSector} className="space-y-3">
@@ -359,11 +359,11 @@ export default function AdminModals({
                 </select>
               </div>
 
-              <div className="pt-3 flex justify-end gap-2">
-                <button type="button" onClick={() => setShowAddSectorModal(false)} className="px-4 py-2 border rounded-xl text-[#496B50] cursor-pointer">
+              <div className="pt-3 flex flex-col-reverse sm:flex-row justify-end gap-2">
+                <button type="button" onClick={() => setShowAddSectorModal(false)} className="w-full sm:w-auto min-h-[40px] px-4 py-2 border rounded-xl text-[#496B50] cursor-pointer">
                   Cancel
                 </button>
-                <button type="submit" className="px-5 py-2 bg-[#202C24] text-white rounded-xl font-bold cursor-pointer">
+                <button type="submit" className="w-full sm:w-auto min-h-[40px] px-5 py-2 bg-[#202C24] text-white rounded-xl font-bold cursor-pointer">
                   Save
                 </button>
               </div>
@@ -376,12 +376,12 @@ export default function AdminModals({
         <div
           id="addCycleModalBackdrop"
           onClick={e => { if (e.target === e.currentTarget) setShowAddCycleModal(false); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full border border-[#B6C9B2] p-6 space-y-4 text-sm">
+          <div className="bg-white rounded-2xl max-w-md w-full border border-[#B6C9B2] p-4 sm:p-6 space-y-4 text-sm max-h-[92vh] overflow-y-auto my-4">
             <div className="flex justify-between items-center pb-3 border-b border-[#B6C9B2]">
               <h3 className="text-base font-bold text-[#202C24]">+ Add Custom Cycle</h3>
-              <button type="button" onClick={() => setShowAddCycleModal(false)} aria-label="Close modal" className="text-[#496B50] cursor-pointer">✕</button>
+              <button type="button" onClick={() => setShowAddCycleModal(false)} aria-label="Close modal" className="text-[#496B50] min-w-[36px] min-h-[36px] inline-flex items-center justify-center cursor-pointer">✕</button>
             </div>
 
             <form onSubmit={submitNewCycle} className="space-y-3">
@@ -453,11 +453,11 @@ export default function AdminModals({
                 />
               </div>
 
-              <div className="pt-3 flex justify-end gap-2">
-                <button type="button" onClick={() => setShowAddCycleModal(false)} className="px-4 py-2 border rounded-xl text-[#496B50] cursor-pointer">
+              <div className="pt-3 flex flex-col-reverse sm:flex-row justify-end gap-2">
+                <button type="button" onClick={() => setShowAddCycleModal(false)} className="w-full sm:w-auto min-h-[40px] px-4 py-2 border rounded-xl text-[#496B50] cursor-pointer">
                   Cancel
                 </button>
-                <button type="submit" className="px-5 py-2 bg-[#202C24] text-white rounded-xl font-bold cursor-pointer">
+                <button type="submit" className="w-full sm:w-auto min-h-[40px] px-5 py-2 bg-[#202C24] text-white rounded-xl font-bold cursor-pointer">
                   Save
                 </button>
               </div>

@@ -263,17 +263,17 @@ export default function AdminPortal() {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <div className="mb-6">
-        <h2 className="text-2xl font-semibold text-[#202C24] tracking-tight">Executive KPI Dashboard</h2>
+      <div className="mb-5 sm:mb-6">
+        <h2 className="text-xl sm:text-2xl font-semibold text-[#202C24] tracking-tight">Executive KPI Dashboard</h2>
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-6 border-b border-[#B6C9B2] pb-3 no-print">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-6 border-b border-[#B6C9B2] pb-3 no-print">
         {tabs.map(tab => (
           <button
             key={tab.id}
             type="button"
             onClick={() => handleSetTab(tab.id)}
-            className={`px-4 py-2 rounded-full text-sm font-bold transition-all cursor-pointer ${
+            className={`min-h-[40px] px-3 sm:px-4 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold text-center transition-all cursor-pointer ${
               activeTab === tab.id ? 'bg-[#202C24] text-white' : 'bg-white text-[#496B50] border border-[#B6C9B2]'
             }`}
           >

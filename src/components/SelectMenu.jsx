@@ -10,20 +10,27 @@ export default function SelectMenu({ value, onChange, options, placeholder = 'Se
         setOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', handleClickOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('pointerdown', handleClickOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
   }, []);
 
   const selected = options.find(opt => opt.value === value);
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className="relative min-w-0">
       <button
         type="button"
         onClick={() => setOpen(prev => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`w-full bg-white border rounded-[10px] px-3 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+        className={`w-full min-h-[40px] bg-white border rounded-[10px] px-3 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
           open ? 'border-[#496B50] ring-1 ring-[#496B50]/30' : 'border-[#B6C9B2] hover:border-[#496B50]'
         }`}
       >
@@ -57,7 +64,7 @@ export default function SelectMenu({ value, onChange, options, placeholder = 'Se
                     onChange(opt.value);
                     setOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-2 rounded-[8px] text-sm transition-colors flex items-center justify-between cursor-pointer ${
+                  className={`w-full min-h-[40px] text-left px-3 py-2 rounded-[8px] text-sm transition-colors flex items-center justify-between cursor-pointer ${
                     isSelected
                       ? 'bg-[#202C24] text-white font-semibold'
                       : 'text-[#202C24] hover:bg-[#E8EFE5] font-medium'

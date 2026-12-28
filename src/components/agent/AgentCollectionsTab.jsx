@@ -54,11 +54,11 @@ export default function AgentCollectionsTab({
       </div>
 
       {assignedSectorObjects.length > 0 && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1.5 -mx-1 px-1">
           <button
             type="button"
             onClick={() => setSelectedSectorId('ALL')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+            className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
               activeSectorFilter === 'ALL'
                 ? 'bg-[#202C24] text-white'
                 : 'bg-white text-[#496B50] border border-[#E8EFE5] hover:border-[#B6C9B2]'
@@ -74,7 +74,7 @@ export default function AgentCollectionsTab({
                 key={s.id}
                 type="button"
                 onClick={() => setSelectedSectorId(s.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-[#202C24] text-white'
                     : 'bg-white text-[#496B50] border border-[#E8EFE5] hover:border-[#B6C9B2]'
@@ -134,7 +134,7 @@ export default function AgentCollectionsTab({
                       <button
                         type="button"
                         onClick={() => onOpenReceiptModal(currentInstalment.receiptNo)}
-                        className="px-3 py-1.5 bg-[#E8EFE5]/70 hover:bg-[#E8EFE5] text-[#202C24] text-xs font-medium rounded-[10px] transition-colors cursor-pointer"
+                        className="min-h-[36px] px-3 py-1.5 bg-[#E8EFE5]/70 hover:bg-[#E8EFE5] text-[#202C24] text-xs font-medium rounded-[10px] transition-colors cursor-pointer"
                       >
                         Slip
                       </button>
@@ -147,7 +147,7 @@ export default function AgentCollectionsTab({
                       <button
                         type="button"
                         onClick={() => onOpenCollectModal(loan.id, currentInstalment ? currentInstalment.week : 1)}
-                        className="px-3.5 py-1.5 bg-[#202C24] text-white text-xs font-medium rounded-[10px] cursor-pointer"
+                        className="min-h-[38px] px-3.5 py-1.5 bg-[#202C24] text-white text-xs font-medium rounded-[10px] cursor-pointer"
                       >
                         Retry Collect
                       </button>
@@ -157,14 +157,14 @@ export default function AgentCollectionsTab({
                       <button
                         type="button"
                         onClick={() => onOpenCollectModal(loan.id, currentInstalment ? currentInstalment.week : 1)}
-                        className="flex-1 py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-xs font-medium rounded-[10px] transition-colors cursor-pointer"
+                        className="flex-1 min-h-[40px] py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-xs font-medium rounded-[10px] transition-colors cursor-pointer"
                       >
                         Collect ₹{loan.weeklyEmi}
                       </button>
                       <button
                         type="button"
                         onClick={() => onOpenNonPaymentModal(loan.id, currentInstalment ? currentInstalment.week : 1)}
-                        className="px-3 py-2 text-[#496B50] hover:bg-[#E8EFE5]/70 text-xs font-medium rounded-[10px] transition-colors cursor-pointer"
+                        className="min-h-[40px] px-3.5 py-2 text-[#496B50] hover:bg-[#E8EFE5]/70 text-xs font-medium rounded-[10px] transition-colors cursor-pointer"
                       >
                         Skip
                       </button>

@@ -65,10 +65,10 @@ export default function AgentReferralReportTab({
       </div>
 
       <div className="rounded-[20px] border border-[#B6C9B2] overflow-hidden bg-white">
-        <div className="bg-[#202C24] text-white px-6 py-5 space-y-3">
+        <div className="bg-[#202C24] text-white px-4 sm:px-6 py-4 sm:py-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h4 className="text-xl font-semibold text-white">{agent.name}</h4>
+              <h4 className="text-lg sm:text-xl font-semibold text-white">{agent.name}</h4>
               <span className="text-xs text-[#B6C9B2] tabular-nums">{agent.id}</span>
               {isAutoFlagged && (
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#B93822] text-white">
@@ -76,7 +76,7 @@ export default function AgentReferralReportTab({
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-4 text-xs text-[#B6C9B2]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#B6C9B2]">
               <span>
                 Joined <strong className="text-white font-medium tabular-nums">{formatShortDate(agent.joinedDate)}</strong>
               </span>
@@ -116,51 +116,51 @@ export default function AgentReferralReportTab({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#E8EFE5]">
-          <div className="p-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-[#E8EFE5]">
+          <div className="p-3.5 sm:p-4 bg-white">
             <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#496B50]">Referred</div>
-            <p className="text-xl font-semibold text-[#202C24] tabular-nums mt-1">{kpis.borrowersReferred}</p>
+            <p className="text-lg sm:text-xl font-semibold text-[#202C24] tabular-nums mt-1">{kpis.borrowersReferred}</p>
           </div>
-          <div className="p-4">
+          <div className="p-3.5 sm:p-4 bg-white">
             <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#496B50]">Active Loans</div>
-            <p className="text-xl font-semibold text-[#202C24] tabular-nums mt-1">{kpis.activeLoans}</p>
+            <p className="text-lg sm:text-xl font-semibold text-[#202C24] tabular-nums mt-1">{kpis.activeLoans}</p>
           </div>
-          <div className="p-4">
+          <div className="p-3.5 sm:p-4 bg-white">
             <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#496B50]">Disbursed</div>
-            <p className="text-xl font-semibold text-[#202C24] tabular-nums mt-1">₹{kpis.totalDisbursed.toLocaleString('en-IN')}</p>
+            <p className="text-lg sm:text-xl font-semibold text-[#202C24] tabular-nums mt-1">₹{kpis.totalDisbursed.toLocaleString('en-IN')}</p>
           </div>
-          <div className="p-4">
+          <div className="p-3.5 sm:p-4 bg-white">
             <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#496B50]">On-Time EMI</div>
-            <p className="text-xl font-semibold text-[#496B50] tabular-nums mt-1">{kpis.onTimePct}%</p>
+            <p className="text-lg sm:text-xl font-semibold text-[#496B50] tabular-nums mt-1">{kpis.onTimePct}%</p>
           </div>
-          <div className="p-4">
+          <div className="col-span-2 sm:col-span-2 lg:col-span-1 p-3.5 sm:p-4 bg-white">
             <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#496B50]">Overdue</div>
-            <p className="text-xl font-semibold text-[#202C24] tabular-nums mt-1">{kpis.overdueBorrowersCount}</p>
+            <p className="text-lg sm:text-xl font-semibold text-[#202C24] tabular-nums mt-1">{kpis.overdueBorrowersCount}</p>
             <p className="text-xs text-[#496B50] tabular-nums">₹{kpis.totalOverdueAmount.toLocaleString('en-IN')}</p>
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white rounded-[20px] border border-[#B6C9B2] p-5">
+        <div className="bg-white rounded-[20px] border border-[#B6C9B2] p-4 sm:p-5">
           <h4 className="text-sm font-semibold text-[#202C24] mb-4">Overdue Ageing</h4>
           <div className="space-y-3">
             {bucketEntries.map(b => {
               const pct = Math.round((b.value / maxBucket) * 100);
               return (
-                <div key={b.label} className="grid grid-cols-12 items-center gap-3 text-sm">
-                  <span className="col-span-2 text-[#496B50] tabular-nums font-medium">{b.label}</span>
-                  <div className="col-span-7 h-2 bg-[#E8EFE5] rounded-full overflow-hidden">
+                <div key={b.label} className="grid grid-cols-[3.25rem_1fr_auto] items-center gap-2.5 text-xs sm:text-sm">
+                  <span className="text-[#496B50] tabular-nums font-medium">{b.label}</span>
+                  <div className="h-2 bg-[#E8EFE5] rounded-full overflow-hidden">
                     <div className="h-full bg-[#496B50] rounded-full" style={{ width: `${b.value > 0 ? Math.max(4, pct) : 0}%` }} />
                   </div>
-                  <span className="col-span-3 text-right tabular-nums font-semibold text-[#202C24]">₹{b.value.toLocaleString('en-IN')}</span>
+                  <span className="text-right tabular-nums font-semibold text-[#202C24] whitespace-nowrap">₹{b.value.toLocaleString('en-IN')}</span>
                 </div>
               );
             })}
           </div>
         </div>
 
-        <div className="bg-white rounded-[20px] border border-[#B6C9B2] p-5">
+        <div className="bg-white rounded-[20px] border border-[#B6C9B2] p-4 sm:p-5">
           <h4 className="text-sm font-semibold text-[#202C24] mb-2">Monthly On-Time Repayments</h4>
           <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-36">
             <line x1={padX} y1={plotTop} x2={svgW - padX} y2={plotTop} stroke="#E8EFE5" strokeWidth="1" />
@@ -187,14 +187,14 @@ export default function AgentReferralReportTab({
       </div>
 
       <div className="bg-white rounded-[20px] border border-[#B6C9B2] overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
           <h4 className="text-sm font-semibold text-[#202C24]">Referred Borrowers ({filteredRows.length})</h4>
-          <div className="flex flex-wrap items-center gap-2 text-sm">
+          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm w-full sm:w-auto">
             <select
               aria-label="Filter borrowers by status"
               value={referralFilters.status}
               onChange={e => setReferralFilters(prev => ({ ...prev, status: e.target.value }))}
-              className="bg-white border border-[#B6C9B2] rounded-[8px] px-2.5 py-1.5 text-[#202C24]"
+              className="flex-1 sm:flex-initial min-h-[38px] bg-white border border-[#B6C9B2] rounded-[8px] px-2.5 py-1.5 text-[#202C24]"
             >
               {['All', 'On track', 'Late'].map(st => (
                 <option key={st} value={st}>Status: {st}</option>
@@ -204,7 +204,7 @@ export default function AgentReferralReportTab({
               aria-label="Filter borrowers by centre"
               value={referralFilters.centre}
               onChange={e => setReferralFilters(prev => ({ ...prev, centre: e.target.value }))}
-              className="bg-white border border-[#B6C9B2] rounded-[8px] px-2.5 py-1.5 text-[#202C24]"
+              className="flex-1 sm:flex-initial min-h-[38px] bg-white border border-[#B6C9B2] rounded-[8px] px-2.5 py-1.5 text-[#202C24]"
             >
               <option value="All">Centre: All</option>
               {uniqueCentres.map(c => (

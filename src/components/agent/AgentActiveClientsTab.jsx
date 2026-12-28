@@ -39,19 +39,19 @@ export default function AgentActiveClientsTab({ store }) {
   };
 
   return (
-    <div className="bg-white rounded-[12px] p-5 md:p-6 border border-[#B6C9B2]">
+    <div className="bg-white rounded-[12px] p-4 sm:p-5 md:p-6 border border-[#B6C9B2]">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="text-base font-semibold text-[#202C24]">Active Clients Report</h3>
         </div>
-        <div className="flex items-center gap-3 text-sm text-[#496B50] tabular-nums">
+        <div className="flex items-center justify-between sm:justify-end gap-3 text-sm text-[#496B50] tabular-nums w-full sm:w-auto">
           <span>
             <strong className="text-[#202C24] font-semibold">{activeClients.length}</strong> active
           </span>
           <button
             type="button"
             onClick={handleExport}
-            className="px-4 py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-sm font-semibold rounded-[8px] transition-colors cursor-pointer"
+            className="min-h-[38px] px-4 py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-xs sm:text-sm font-semibold rounded-[8px] transition-colors cursor-pointer"
           >
             Export Excel
           </button>
@@ -59,16 +59,16 @@ export default function AgentActiveClientsTab({ store }) {
       </div>
 
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-5">
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
           <input
             type="search"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search client by name..."
-            className="w-full bg-white border border-[#B6C9B2] focus:border-[#496B50] focus:outline-none rounded-[10px] px-3.5 py-2 text-sm text-[#202C24] placeholder:text-[#496B50]/70"
+            className="w-full min-h-[40px] bg-white border border-[#B6C9B2] focus:border-[#496B50] focus:outline-none rounded-[10px] px-3.5 py-2 text-sm text-[#202C24] placeholder:text-[#496B50]/70"
           />
         </div>
-        <div className="sm:w-64">
+        <div className="w-full sm:w-64">
           <SelectMenu value={selectedCentre} onChange={setSelectedCentre} options={centreOptions} />
         </div>
       </div>

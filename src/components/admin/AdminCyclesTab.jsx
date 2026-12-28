@@ -16,27 +16,27 @@ export default function AdminCyclesTab({ state, onOpenAddCycleModal }) {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         {state.loanCycles.map(cycle => (
-          <div key={cycle.id} className="bg-white rounded-[20px] p-6 border border-[#B6C9B2]">
-            <h4 className="text-xl font-semibold text-[#202C24]">{cycle.name}</h4>
+          <div key={cycle.id} className="bg-white rounded-[20px] p-4 sm:p-6 border border-[#B6C9B2]">
+            <h4 className="text-lg sm:text-xl font-semibold text-[#202C24]">{cycle.name}</h4>
 
-            <div className="grid grid-cols-2 gap-3 mt-4 p-4 bg-[#E8EFE5]/70 rounded-[12px] border border-[#E8EFE5] text-sm">
+            <div className="grid grid-cols-2 gap-3 mt-4 p-3 sm:p-4 bg-[#E8EFE5]/70 rounded-[12px] border border-[#E8EFE5] text-xs sm:text-sm">
               <div>
                 <span className="text-[#496B50] font-medium">Principal:</span>
-                <p className="text-lg font-semibold text-[#202C24] tabular-nums">₹{cycle.principal.toLocaleString('en-IN')}</p>
+                <p className="text-base sm:text-lg font-semibold text-[#202C24] tabular-nums">₹{cycle.principal.toLocaleString('en-IN')}</p>
               </div>
               <div>
                 <span className="text-[#496B50] font-medium">Total Interest:</span>
-                <p className="text-lg font-semibold text-[#496B50] tabular-nums">₹{cycle.interest.toLocaleString('en-IN')}</p>
+                <p className="text-base sm:text-lg font-semibold text-[#496B50] tabular-nums">₹{cycle.interest.toLocaleString('en-IN')}</p>
               </div>
               <div>
                 <span className="text-[#496B50] font-medium">Total Repayable:</span>
-                <p className="text-lg font-semibold text-[#496B50] tabular-nums">₹{cycle.totalRepayable.toLocaleString('en-IN')}</p>
+                <p className="text-base sm:text-lg font-semibold text-[#496B50] tabular-nums">₹{cycle.totalRepayable.toLocaleString('en-IN')}</p>
               </div>
               <div>
                 <span className="text-[#496B50] font-medium">Weekly EMI:</span>
-                <p className="text-lg font-semibold text-[#202C24] tabular-nums">₹{cycle.weeklyEmi}/wk</p>
+                <p className="text-base sm:text-lg font-semibold text-[#202C24] tabular-nums">₹{cycle.weeklyEmi}/wk</p>
               </div>
             </div>
           </div>

@@ -53,27 +53,27 @@ export default function AgentModals({
         <div
           id="collectModalBackdrop"
           onClick={e => { if (e.target === e.currentTarget) setCollectTarget(null); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-fadeIn"
         >
-          <div className="bg-white rounded-2xl max-w-lg w-full border border-[#B6C9B2] overflow-hidden my-6">
-            <div className="bg-[#202C24] text-white px-6 py-4 flex items-center justify-between">
-              <div>
-                <h3 className="text-base font-bold">Record Weekly EMI Collection</h3>
-                <p className="text-sm text-[#B6C9B2]">{collectClient?.name} · Week {collectTarget.weekNumber}</p>
+          <div className="bg-white rounded-2xl max-w-lg w-full border border-[#B6C9B2] overflow-hidden my-4 sm:my-6 max-h-[92vh] flex flex-col">
+            <div className="bg-[#202C24] text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2 shrink-0">
+              <div className="min-w-0">
+                <h3 className="text-sm sm:text-base font-bold truncate">Record Weekly EMI Collection</h3>
+                <p className="text-xs sm:text-sm text-[#B6C9B2] truncate">{collectClient?.name} · Week {collectTarget.weekNumber}</p>
               </div>
-              <button type="button" onClick={() => setCollectTarget(null)} aria-label="Close modal" className="text-[#B6C9B2] hover:text-white text-lg cursor-pointer">✕</button>
+              <button type="button" onClick={() => setCollectTarget(null)} aria-label="Close modal" className="text-[#B6C9B2] hover:text-white text-lg min-w-[36px] min-h-[36px] inline-flex items-center justify-center cursor-pointer shrink-0">✕</button>
             </div>
 
-            <form onSubmit={handleCollectionSubmit} className="p-6 space-y-4 text-sm">
+            <form onSubmit={handleCollectionSubmit} className="p-4 sm:p-6 space-y-4 text-sm overflow-y-auto flex-1">
               <div className="p-3 bg-[#E8EFE5] rounded-xl border border-[#B6C9B2] space-y-2.5">
-                <div className="flex justify-between items-center">
-                  <div>
+                <div className="flex flex-wrap justify-between items-center gap-2">
+                  <div className="min-w-0">
                     <p className="text-[#496B50] font-semibold">Amount Due (Week {collectTarget.weekNumber}):</p>
                     <p className="text-xs text-[#496B50]">
                       Weekly EMI: ₹{collectLoan.weeklyEmi} · Max Collectible: ₹{collectMaxAmount}
                     </p>
                   </div>
-                  <p className="text-2xl font-semibold text-[#202C24] tabular-nums">₹{collectAmount}</p>
+                  <p className="text-xl sm:text-2xl font-semibold text-[#202C24] tabular-nums">₹{collectAmount}</p>
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">
@@ -98,8 +98,8 @@ export default function AgentModals({
 
               <div>
                 <label className="block text-sm font-bold text-[#202C24] mb-1.5">Payment Mode:</label>
-                <div className="grid grid-cols-2 gap-3">
-                  <label className="flex items-center gap-2 p-3 border rounded-xl cursor-pointer has-[:checked]:border-[#496B50] has-[:checked]:bg-[#E8EFE5]/60">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                  <label className="flex items-center gap-2 p-3 min-h-[44px] border rounded-xl cursor-pointer has-[:checked]:border-[#496B50] has-[:checked]:bg-[#E8EFE5]/60">
                     <input
                       type="radio"
                       name="paymentMode"
@@ -110,7 +110,7 @@ export default function AgentModals({
                     />
                     <span className="font-bold text-[#202C24]">Physical Cash</span>
                   </label>
-                  <label className="flex items-center gap-2 p-3 border rounded-xl cursor-pointer has-[:checked]:border-[#496B50] has-[:checked]:bg-[#E8EFE5]/60">
+                  <label className="flex items-center gap-2 p-3 min-h-[44px] border rounded-xl cursor-pointer has-[:checked]:border-[#496B50] has-[:checked]:bg-[#E8EFE5]/60">
                     <input
                       type="radio"
                       name="paymentMode"
@@ -180,15 +180,15 @@ export default function AgentModals({
                 </label>
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-3">
+              <div className="pt-2 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setCollectTarget(null)}
-                  className="px-4 py-2 border border-[#B6C9B2] rounded-xl text-[#496B50] font-semibold cursor-pointer"
+                  className="w-full sm:w-auto min-h-[42px] px-4 py-2 border border-[#B6C9B2] rounded-xl text-[#496B50] font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
-                <button type="submit" className="px-5 py-2.5 bg-[#496B50] text-white rounded-xl font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                <button type="submit" className="w-full sm:w-auto min-h-[42px] justify-center px-5 py-2.5 bg-[#496B50] text-white rounded-xl font-bold transition-all flex items-center gap-1.5 cursor-pointer">
                   <span>✓ Confirm Collection</span>
                 </button>
               </div>
@@ -201,15 +201,15 @@ export default function AgentModals({
         <div
           id="nonPaymentModalBackdrop"
           onClick={e => { if (e.target === e.currentTarget) setNpTarget(null); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-fadeIn"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full border border-[#B6C9B2] overflow-hidden my-6">
-            <div className="bg-[#202C24] text-white px-6 py-4 flex items-center justify-between">
+          <div className="bg-white rounded-2xl max-w-md w-full border border-[#B6C9B2] overflow-hidden my-4 sm:my-6 max-h-[92vh] flex flex-col">
+            <div className="bg-[#202C24] text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between shrink-0">
               <h3 className="text-base font-bold">Record Client Non-Payment</h3>
-              <button type="button" onClick={() => setNpTarget(null)} aria-label="Close modal" className="text-[#B6C9B2] hover:text-white cursor-pointer">✕</button>
+              <button type="button" onClick={() => setNpTarget(null)} aria-label="Close modal" className="text-[#B6C9B2] hover:text-white min-w-[36px] min-h-[36px] inline-flex items-center justify-center cursor-pointer">✕</button>
             </div>
 
-            <form onSubmit={handleNonPaymentSubmit} className="p-6 space-y-4 text-sm">
+            <form onSubmit={handleNonPaymentSubmit} className="p-4 sm:p-6 space-y-4 text-sm overflow-y-auto flex-1">
               <p className="text-[#496B50]">
                 Client: <strong className="text-[#202C24]">{npClient?.name}</strong> (Week {npTarget.weekNumber} - ₹{npLoan.weeklyEmi})
               </p>
@@ -220,7 +220,7 @@ export default function AgentModals({
                   required
                   value={npReason}
                   onChange={e => setNpReason(e.target.value)}
-                  className="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-sm text-[#202C24]"
+                  className="w-full min-h-[40px] bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-sm text-[#202C24]"
                 >
                   <option value="Family emergency / unexpected expense">Family emergency / unexpected expense</option>
                   <option value="Business revenue / cash collection delayed">Business revenue / cash collection delayed</option>
@@ -237,7 +237,7 @@ export default function AgentModals({
                   required
                   value={npFollowUp}
                   onChange={e => setNpFollowUp(e.target.value)}
-                  className="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-sm text-[#202C24]"
+                  className="w-full min-h-[40px] bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-sm text-[#202C24]"
                 />
               </div>
 
@@ -251,11 +251,11 @@ export default function AgentModals({
                 />
               </div>
 
-              <div className="pt-2 flex justify-end gap-3">
-                <button type="button" onClick={() => setNpTarget(null)} className="px-4 py-2 border rounded-xl text-[#496B50] font-semibold cursor-pointer">
+              <div className="pt-2 flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:gap-3">
+                <button type="button" onClick={() => setNpTarget(null)} className="w-full sm:w-auto min-h-[42px] px-4 py-2 border rounded-xl text-[#496B50] font-semibold cursor-pointer">
                   Cancel
                 </button>
-                <button type="submit" className="px-5 py-2.5 bg-[#B93822] text-white rounded-xl font-bold cursor-pointer">
+                <button type="submit" className="w-full sm:w-auto min-h-[42px] px-5 py-2.5 bg-[#B93822] text-white rounded-xl font-bold cursor-pointer">
                   Record Missed EMI &amp; Reschedule
                 </button>
               </div>
@@ -268,12 +268,12 @@ export default function AgentModals({
         <div
           id="agentRespondModal"
           onClick={e => { if (e.target === e.currentTarget) setRespondQueryId(null); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
-          <div className="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-6 space-y-4 text-sm">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E8EFE5]">
-              <h3 className="text-base font-semibold text-[#202C24]">Respond to Query · {respondQuery.borrowerName}</h3>
-              <button type="button" onClick={() => setRespondQueryId(null)} aria-label="Close modal" className="text-[#496B50] cursor-pointer">✕</button>
+          <div className="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-4 sm:p-6 space-y-4 text-sm max-h-[92vh] overflow-y-auto my-4">
+            <div className="flex justify-between items-center gap-2 pb-3 border-b border-[#E8EFE5]">
+              <h3 className="text-base font-semibold text-[#202C24] min-w-0 truncate">Respond to Query · {respondQuery.borrowerName}</h3>
+              <button type="button" onClick={() => setRespondQueryId(null)} aria-label="Close modal" className="text-[#496B50] min-w-[36px] min-h-[36px] inline-flex items-center justify-center cursor-pointer shrink-0">✕</button>
             </div>
             <form onSubmit={handleRespondQuerySubmit} className="space-y-3">
               <div>
@@ -294,15 +294,15 @@ export default function AgentModals({
                   required
                   value={agRespPlan}
                   onChange={e => setAgRespPlan(e.target.value)}
-                  className="w-full bg-white border border-[#B6C9B2] rounded-[8px] p-2"
+                  className="w-full min-h-[40px] bg-white border border-[#B6C9B2] rounded-[8px] p-2"
                   placeholder="e.g. Home visit & promise-to-pay date"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setRespondQueryId(null)} className="px-3.5 py-2 border border-[#B6C9B2] rounded-[8px] font-medium cursor-pointer">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
+                <button type="button" onClick={() => setRespondQueryId(null)} className="w-full sm:w-auto min-h-[40px] px-3.5 py-2 border border-[#B6C9B2] rounded-[8px] font-medium cursor-pointer">
                   Cancel
                 </button>
-                <button type="submit" className="px-4 py-2 bg-[#496B50] text-white rounded-[8px] font-semibold cursor-pointer">
+                <button type="submit" className="w-full sm:w-auto min-h-[40px] px-4 py-2 bg-[#496B50] text-white rounded-[8px] font-semibold cursor-pointer">
                   Submit Response
                 </button>
               </div>
@@ -315,12 +315,12 @@ export default function AgentModals({
         <div
           id="addSectorModalBackdrop"
           onClick={e => { if (e.target === e.currentTarget) setShowAddSectorModal(false); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
-          <div className="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-6 space-y-4 text-sm">
+          <div className="bg-white rounded-[20px] max-w-md w-full border border-[#B6C9B2] p-4 sm:p-6 space-y-4 text-sm max-h-[92vh] overflow-y-auto my-4">
             <div className="flex justify-between items-center pb-3 border-b border-[#B6C9B2]">
               <h3 className="text-base font-bold text-[#202C24]">+ Add Centre</h3>
-              <button type="button" onClick={() => setShowAddSectorModal(false)} aria-label="Close modal" className="text-[#496B50] cursor-pointer">✕</button>
+              <button type="button" onClick={() => setShowAddSectorModal(false)} aria-label="Close modal" className="text-[#496B50] min-w-[36px] min-h-[36px] inline-flex items-center justify-center cursor-pointer">✕</button>
             </div>
 
             <form onSubmit={handleNewSectorSubmit} className="space-y-3">
@@ -332,7 +332,7 @@ export default function AgentModals({
                   value={newSecName}
                   onChange={e => setNewSecName(e.target.value)}
                   placeholder="e.g. Olaikuda Beach Village"
-                  className="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-sm"
+                  className="w-full min-h-[40px] bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-sm"
                 />
               </div>
               <div>
@@ -342,7 +342,7 @@ export default function AgentModals({
                   value={newSecLocality}
                   onChange={e => setNewSecLocality(e.target.value)}
                   placeholder="e.g. North East Coastline"
-                  className="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-sm"
+                  className="w-full min-h-[40px] bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-sm"
                 />
               </div>
               <div>
@@ -350,7 +350,7 @@ export default function AgentModals({
                 <select
                   value={newSecAgent}
                   onChange={e => setNewSecAgent(e.target.value)}
-                  className="w-full bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-sm"
+                  className="w-full min-h-[40px] bg-[#E8EFE5]/70 border border-[#B6C9B2] rounded-xl p-2.5 text-sm"
                 >
                   {state.agents
                     .filter(a => a.status === 'Active')
@@ -360,11 +360,11 @@ export default function AgentModals({
                 </select>
               </div>
 
-              <div className="pt-3 flex justify-end gap-2">
-                <button type="button" onClick={() => setShowAddSectorModal(false)} className="px-4 py-2 border border-[#B6C9B2] rounded-xl text-[#496B50] cursor-pointer">
+              <div className="pt-3 flex flex-col-reverse sm:flex-row justify-end gap-2">
+                <button type="button" onClick={() => setShowAddSectorModal(false)} className="w-full sm:w-auto min-h-[40px] px-4 py-2 border border-[#B6C9B2] rounded-xl text-[#496B50] cursor-pointer">
                   Cancel
                 </button>
-                <button type="submit" className="px-5 py-2 bg-[#202C24] text-white rounded-xl font-bold cursor-pointer">
+                <button type="submit" className="w-full sm:w-auto min-h-[40px] px-5 py-2 bg-[#202C24] text-white rounded-xl font-bold cursor-pointer">
                   Save
                 </button>
               </div>

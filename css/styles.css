@@ -11,10 +11,15 @@
   --radius-pill: 999px; /* nav, language/logout buttons */
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: #E8EFE5;
   color: #202C24;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -186,9 +191,9 @@ code, .font-mono {
 
 .loan-card-title {
   margin: 0;
-  font-size: 32px;
+  font-size: clamp(22px, 5vw, 32px);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--white);
 }
@@ -265,7 +270,7 @@ code, .font-mono {
 
 .loan-card-emi-amount {
   margin: 1px 0;
-  font-size: 32px;
+  font-size: clamp(24px, 5.5vw, 32px);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -412,9 +417,10 @@ code, .font-mono {
   color: var(--sage-soft);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .loan-dashboard-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
@@ -423,9 +429,14 @@ code, .font-mono {
     padding: 16px;
   }
 
+  .loan-progress-card {
+    padding: 16px;
+  }
+
   .loan-card-header {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
   }
 
   .loan-card-hero {
@@ -457,6 +468,20 @@ code, .font-mono {
     border-left: none;
     border-top: 1px solid var(--surface-border);
   }
+}
+
+/* Touch & overflow utilities */
+button,
+[role="button"],
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
 }
 
 /* UI UX Pro Max Accessibility & Interaction Enhancements */

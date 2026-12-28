@@ -3,12 +3,12 @@ import React from 'react';
 export default function AdminSectorsTab({ state, onOpenAddSectorModal }) {
   return (
     <div className="bg-white rounded-[20px] border border-[#B6C9B2] overflow-hidden">
-      <div className="px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 sm:px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm font-semibold text-[#202C24]">Centres &amp; Coastal Localities</h3>
         <button
           type="button"
           onClick={onOpenAddSectorModal}
-          className="px-3.5 py-2 bg-[#202C24] text-white text-sm font-semibold rounded-[8px] cursor-pointer"
+          className="min-h-[38px] px-3.5 py-2 bg-[#202C24] text-white text-xs sm:text-sm font-semibold rounded-[8px] cursor-pointer"
         >
           + Add Centre
         </button>

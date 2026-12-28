@@ -156,19 +156,19 @@ export default function ClientPortal() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-2 text-xs tabular-nums border-t pt-3 border-[#E8EFE5]">
-        <div>
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-2.5 text-xs tabular-nums border-t pt-3 border-[#E8EFE5]">
+        <div className="min-w-0">
           <span className="block text-[10px] uppercase tracking-wider text-[#496B50] font-medium">Centre</span>
-          <strong className="text-[#202C24] font-semibold">{sector.name}</strong>
+          <strong className="text-[#202C24] font-semibold break-words">{sector.name}</strong>
         </div>
         {client.mobile && (
-          <div className="sm:border-l sm:border-[#E8EFE5] sm:pl-6">
+          <div className="min-w-0 sm:border-l sm:border-[#E8EFE5] sm:pl-6">
             <span className="block text-[10px] uppercase tracking-wider text-[#496B50] font-medium">Mobile</span>
-            <strong className="text-[#202C24] font-semibold font-mono">+91 {client.mobile}</strong>
+            <strong className="text-[#202C24] font-semibold font-mono break-all sm:break-normal">+91 {client.mobile}</strong>
           </div>
         )}
         {activeLoan?.agentName && (
-          <div className="sm:border-l sm:border-[#E8EFE5] sm:pl-6">
+          <div className="col-span-2 sm:col-span-1 min-w-0 sm:border-l sm:border-[#E8EFE5] sm:pl-6">
             <span className="block text-[10px] uppercase tracking-wider text-[#496B50] font-medium">Assigned Field Agent</span>
             <strong className="text-[#202C24] font-semibold">{activeLoan.agentName}</strong>
           </div>
@@ -263,7 +263,7 @@ export default function ClientPortal() {
                 <div className="loan-card-title-row">
                   <h2 className="loan-card-title loan-card-nums" style={{ color: 'var(--sage-soft)' }}>
                     Principal: <strong style={{ color: 'var(--white)', fontWeight: 600 }}>{formatCurrency(activeLoan.principal)}</strong>
-                    <span className="ml-2.5">({cycleTitle})</span>
+                    <span className="inline-block sm:ml-2.5">({cycleTitle})</span>
                   </h2>
                 </div>
               </div>
@@ -348,14 +348,94 @@ export default function ClientPortal() {
           </aside>
         </div>
 
-        <div id="emiScheduleSection" className="scroll-mt-20 bg-white rounded-[20px] p-5 md:p-6 border border-[#B6C9B2] mb-8 w-full">
+        <div id="emiScheduleSection" className="scroll-mt-20 bg-white rounded-[20px] p-4 sm:p-5 md:p-6 border border-[#B6C9B2] mb-8 w-full">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h3 className="text-base font-semibold text-[#202C24]">Weekly EMI Schedule &amp; Status</h3>
             </div>
+            {paidInsts.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setPaidWeeksExpanded(prev => !prev)}
+                aria-expanded={paidWeeksExpanded}
+                className="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#F4F7F2] text-[#202C24] border border-[#B6C9B2] text-xs font-semibold cursor-pointer"
+              >
+                <span>{paidWeeksExpanded ? 'Hide paid' : `Show ${paidInsts.length} paid`}</span>
+                <svg className={`w-3.5 h-3.5 transition-transform ${paidWeeksExpanded ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            )}
           </div>
 
-          <div className="overflow-x-auto -mx-5 md:-mx-6">
+          <div className="sm:hidden space-y-2.5 text-xs tabular-nums">
+            {[...(paidWeeksExpanded ? paidInsts : []), ...otherInsts].map(inst => {
+              const isPaid = inst.status === 'Paid';
+              const isMissed = inst.status === 'Missed';
+              const isDueToday = inst.status === 'Due Today';
+              const cardBorder = isMissed
+                ? 'bg-[#FDF6F4] border-[#F28B7A]/45'
+                : isDueToday
+                  ? 'bg-[#F8FAF7] border-[#B6C9B2]'
+                  : 'bg-white border-[#E8EFE5]';
+
+              return (
+                <div key={inst.week} className={`rounded-[12px] border p-3 space-y-2 ${cardBorder}`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-mono font-bold text-[#202C24]">W{inst.week}</span>
+                      <span className="text-[#496B50] font-medium">{formatDate(inst.dueDate)}</span>
+                    </div>
+                    <span className="font-bold text-sm text-[#202C24] shrink-0">{formatCurrency(inst.emi)}</span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-[#496B50]">
+                    <span>Principal {formatCurrency(inst.principal)} · Interest {formatCurrency(inst.interest)}</span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#E8EFE5]/80">
+                    <div>
+                      {isPaid ? (
+                        <span className="text-[11px] text-[#202C24] font-medium">
+                          {inst.mode} <span className="text-[#496B50]">· {formatDate(inst.paidDate)}</span>
+                        </span>
+                      ) : isMissed ? (
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-[8px] bg-[#F28B7A]/15 text-[#B93822] border border-[#F28B7A]/40 font-semibold text-[11px]">
+                          {inst.missedReason || 'Delayed'}
+                        </span>
+                      ) : isDueToday ? (
+                        <span className="inline-flex items-center px-2 py-0.5 bg-[#E8EFE5] text-[#202C24] border border-[#B6C9B2] rounded-[8px] font-semibold text-[11px]">
+                          Due Today
+                        </span>
+                      ) : (
+                        <span className="text-[11px] text-[#496B50]/75">Upcoming</span>
+                      )}
+                    </div>
+
+                    <div>
+                      {isPaid ? (
+                        <button
+                          type="button"
+                          onClick={() => openReceiptModal(inst.receiptNo)}
+                          className="min-h-[34px] px-3 py-1 bg-[#E8EFE5] text-[#202C24] hover:bg-[#202C24] hover:text-white rounded-[8px] text-xs font-semibold border border-[#B6C9B2] inline-flex items-center cursor-pointer"
+                        >
+                          Slip
+                        </button>
+                      ) : isDueToday ? (
+                        <span className="text-[#496B50] text-[11px] font-medium">Awaiting Agent</span>
+                      ) : isMissed ? (
+                        <span className="text-[#B93822] text-[11px] font-semibold">Missed Payment</span>
+                      ) : (
+                        <span className="text-[#496B50]/60 text-[11px]">—</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="hidden sm:block overflow-x-auto -mx-5 md:-mx-6">
             <table className="w-full text-left text-xs tabular-nums">
               <thead>
                 <tr className="bg-[#F4F7F2] text-[#496B50] uppercase text-[11px] tracking-wider border-y border-[#B6C9B2]">
@@ -412,14 +492,14 @@ export default function ClientPortal() {
               </div>
             </div>
 
-            <div className="flex items-center gap-6 shrink-0">
-              <div className="text-right">
+            <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-4 sm:gap-6 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
+              <div className="text-left sm:text-right">
                 <p className="loan-card-emi-label">Settled Accounts</p>
                 <p className="loan-card-stat-value loan-card-nums" style={{ margin: '2px 0 0' }}>
                   {closedLoans.length} {closedLoans.length === 1 ? 'Loan' : 'Loans'}
                 </p>
               </div>
-              <div className="text-right pl-6" style={{ borderLeft: '1px solid var(--surface-border)' }}>
+              <div className="text-left sm:text-right pl-4 sm:pl-6 border-l border-white/15">
                 <p className="loan-card-emi-label">Repaid Capital</p>
                 <p className="loan-card-stat-value loan-card-nums" style={{ margin: '2px 0 0', color: 'var(--white)' }}>
                   {formatCurrency(totalSettledCapital)}
@@ -438,47 +518,47 @@ export default function ClientPortal() {
                 const clSector = state.sectors.find(s => s.id === cl.sectorId);
                 const clSectorName = clSector ? clSector.name : cl.sectorId;
                 return (
-                  <div key={cl.id} className="bg-white rounded-[12px] p-5 md:p-6 border border-[#B6C9B2] transition-colors">
+                  <div key={cl.id} className="bg-white rounded-[12px] p-4 sm:p-5 md:p-6 border border-[#B6C9B2] transition-colors">
                     <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E8EFE5]">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="text-xl font-semibold text-[#202C24]">{cl.cycleName.replace(' (Micro-Support)', '')}</h4>
+                          <h4 className="text-lg sm:text-xl font-semibold text-[#202C24]">{cl.cycleName.replace(' (Micro-Support)', '')}</h4>
                         </div>
-                        <p className="flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-wider font-medium text-[#496B50] tabular-nums mt-1.5">
+                        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] uppercase tracking-wider font-medium text-[#496B50] tabular-nums mt-1.5">
                           <span>Disbursed on <strong className="text-[#202C24] font-bold">{formatLongDate(cl.disbursedDate)}</strong></span>
                           <span>Closed <strong className="text-[#202C24] font-bold">{cl.closureDate ? formatLongDate(cl.closureDate) : 'Settled'}</strong></span>
                         </p>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 my-4 py-3 border-b border-[#E8EFE5] text-xs tabular-nums">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 my-4 py-3 border-b border-[#E8EFE5] text-xs tabular-nums">
                       <div>
                         <span className="text-[#496B50] text-[11px] uppercase tracking-wider font-medium">Total Principal Repaid:</span>
-                        <p className="text-base font-semibold text-[#202C24] mt-1">{formatCurrency(cl.principal)}</p>
+                        <p className="text-sm sm:text-base font-semibold text-[#202C24] mt-1">{formatCurrency(cl.principal)}</p>
                       </div>
                       <div>
                         <span className="text-[#496B50] text-[11px] uppercase tracking-wider font-medium">Total Interest Paid:</span>
-                        <p className="text-base font-semibold text-[#202C24] mt-1">{formatCurrency(cl.interest)}</p>
+                        <p className="text-sm sm:text-base font-semibold text-[#202C24] mt-1">{formatCurrency(cl.interest)}</p>
                       </div>
                       <div>
                         <span className="text-[#496B50] text-[11px] uppercase tracking-wider font-medium">Total Settled Amount:</span>
-                        <p className="text-base font-semibold text-[#202C24] mt-1">{formatCurrency(cl.totalRepayable)}</p>
+                        <p className="text-sm sm:text-base font-semibold text-[#202C24] mt-1">{formatCurrency(cl.totalRepayable)}</p>
                       </div>
                       <div>
                         <span className="text-[#496B50] text-[11px] uppercase tracking-wider font-medium">Tenure Completed:</span>
-                        <p className="text-base font-semibold text-[#202C24] mt-1">{cl.tenureWeeks} of {cl.tenureWeeks} weeks</p>
+                        <p className="text-sm sm:text-base font-semibold text-[#202C24] mt-1">{cl.tenureWeeks} of {cl.tenureWeeks} weeks</p>
                       </div>
                     </div>
 
-                    <div className="pt-1 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                       <div className="text-[11px] uppercase tracking-wider font-medium text-[#496B50]">
                         Centre: <strong className="text-[#202C24] font-semibold">{clSectorName}</strong>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 w-full sm:w-auto">
                         <button
                           type="button"
                           onClick={() => setLedgerLoanId(cl.id)}
-                          className="px-3.5 py-2 bg-[#E8EFE5] text-[#202C24] font-semibold rounded-[8px] border border-[#B6C9B2] flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="w-full sm:w-auto min-h-[40px] justify-center px-3.5 py-2 bg-[#E8EFE5] text-[#202C24] font-semibold rounded-[8px] border border-[#B6C9B2] flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <span>View Repayment Ledger ({cl.tenureWeeks} weeks)</span>
                         </button>
@@ -526,15 +606,15 @@ export default function ClientPortal() {
           aria-modal="true"
           aria-labelledby="closedLedgerModalTitle"
           onClick={(e) => { if (e.target === e.currentTarget) setLedgerLoanId(null); }}
-          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fadeIn"
+          className="fixed inset-0 bg-[#202C24]/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-fadeIn"
         >
-          <div className="bg-white rounded-lg shadow-xl max-w-3xl w-full border border-[#B6C9B2] overflow-hidden my-8">
-            <div className="bg-[#202C24] text-white px-6 py-4 flex items-center justify-between border-b border-[#496B50]/40">
-              <div>
+          <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl max-w-3xl w-full border border-[#B6C9B2] overflow-hidden my-4 sm:my-8 max-h-[92vh] flex flex-col">
+            <div className="bg-[#202C24] text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2 border-b border-[#496B50]/40 shrink-0">
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h3 id="closedLedgerModalTitle" className="text-base font-semibold">Completed Repayment Ledger</h3>
+                  <h3 id="closedLedgerModalTitle" className="text-sm sm:text-base font-semibold truncate">Completed Repayment Ledger</h3>
                 </div>
-                <p className="flex flex-wrap items-center gap-3 text-xs text-[#B6C9B2] tabular-nums mt-0.5">
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-[#B6C9B2] tabular-nums mt-0.5">
                   <span>{ledgerLoan.id}</span>
                   <span>{ledgerLoan.cycleName.replace(' (Micro-Support)', '')}</span>
                   <span>{ledgerLoan.clientName}</span>
@@ -544,53 +624,54 @@ export default function ClientPortal() {
                 type="button"
                 aria-label="Close"
                 onClick={() => setLedgerLoanId(null)}
-                className="text-[#B6C9B2] text-lg px-2 py-1 rounded cursor-pointer"
+                className="text-[#B6C9B2] hover:text-white text-lg min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded cursor-pointer shrink-0"
               >
                 ✕
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto max-h-[70vh] text-xs tabular-nums">
-              <div className="grid grid-cols-3 gap-4 p-4 bg-[#E8EFE5] rounded-lg border border-[#B6C9B2] mb-5">
+            <div className="p-4 sm:p-6 overflow-y-auto flex-1 text-xs tabular-nums">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 p-3.5 sm:p-4 bg-[#E8EFE5] rounded-lg border border-[#B6C9B2] mb-5">
                 <div>
                   <span className="text-[#496B50] font-medium">Principal Repaid:</span>
-                  <p className="text-lg font-semibold text-[#202C24] mt-0.5">{formatCurrency(ledgerLoan.principal)}</p>
+                  <p className="text-base sm:text-lg font-semibold text-[#202C24] mt-0.5">{formatCurrency(ledgerLoan.principal)}</p>
                 </div>
                 <div>
                   <span className="text-[#496B50] font-medium">Interest Paid:</span>
-                  <p className="text-lg font-semibold text-[#202C24] mt-0.5">{formatCurrency(ledgerLoan.interest)}</p>
+                  <p className="text-base sm:text-lg font-semibold text-[#202C24] mt-0.5">{formatCurrency(ledgerLoan.interest)}</p>
                 </div>
                 <div>
                   <span className="text-[#496B50] font-medium">Total Settled Amount:</span>
-                  <p className="text-lg font-semibold text-[#202C24] mt-0.5">{formatCurrency(ledgerLoan.totalRepayable)}</p>
+                  <p className="text-base sm:text-lg font-semibold text-[#202C24] mt-0.5">{formatCurrency(ledgerLoan.totalRepayable)}</p>
                 </div>
               </div>
 
+              <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
               <table className="w-full text-left text-xs tabular-nums">
                 <thead>
                   <tr className="bg-[#E8EFE5] text-[#202C24] uppercase text-[10px] tracking-wider border-b border-[#B6C9B2]">
-                    <th scope="col" className="py-2.5 px-3 font-semibold">#</th>
-                    <th scope="col" className="py-2.5 px-3 font-semibold">Due Date</th>
-                    <th scope="col" className="py-2.5 px-3 font-semibold text-right">Weekly EMI</th>
-                    <th scope="col" className="py-2.5 px-3 font-semibold text-right">Principal</th>
-                    <th scope="col" className="py-2.5 px-3 font-semibold text-right">Interest</th>
-                    <th scope="col" className="py-2.5 px-3 font-semibold">Payment Info</th>
-                    <th scope="col" className="py-2.5 px-3 font-semibold">Status</th>
+                    <th scope="col" className="py-2.5 px-3 font-semibold whitespace-nowrap">#</th>
+                    <th scope="col" className="py-2.5 px-3 font-semibold whitespace-nowrap">Due Date</th>
+                    <th scope="col" className="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Weekly EMI</th>
+                    <th scope="col" className="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Principal</th>
+                    <th scope="col" className="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Interest</th>
+                    <th scope="col" className="py-2.5 px-3 font-semibold whitespace-nowrap">Payment Info</th>
+                    <th scope="col" className="py-2.5 px-3 font-semibold whitespace-nowrap">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E8EFE5] font-medium">
                   {ledgerLoan.schedule.map(inst => (
                     <tr key={inst.week} className="hover:bg-[#E8EFE5]/40">
-                      <td className="py-2 px-3 font-semibold text-[#202C24]">W{inst.week}</td>
-                      <td className="py-2 px-3 text-[#496B50]">{formatDate(inst.dueDate)}</td>
-                      <td className="py-2 px-3 font-semibold text-[#202C24] text-right">{formatCurrency(inst.emi)}</td>
-                      <td className="py-2 px-3 text-[#496B50] text-right">{formatCurrency(inst.principal)}</td>
-                      <td className="py-2 px-3 text-[#496B50] text-right">{formatCurrency(inst.interest)}</td>
-                      <td className="py-2 px-3 text-[11px] text-[#496B50]">
+                      <td className="py-2 px-3 font-semibold text-[#202C24] whitespace-nowrap">W{inst.week}</td>
+                      <td className="py-2 px-3 text-[#496B50] whitespace-nowrap">{formatDate(inst.dueDate)}</td>
+                      <td className="py-2 px-3 font-semibold text-[#202C24] text-right whitespace-nowrap">{formatCurrency(inst.emi)}</td>
+                      <td className="py-2 px-3 text-[#496B50] text-right whitespace-nowrap">{formatCurrency(inst.principal)}</td>
+                      <td className="py-2 px-3 text-[#496B50] text-right whitespace-nowrap">{formatCurrency(inst.interest)}</td>
+                      <td className="py-2 px-3 text-[11px] text-[#496B50] whitespace-nowrap">
                         <div className="text-[#202C24] font-medium">{inst.mode || 'Cash'}</div>
                         <div className="text-[10px] text-[#496B50]">{inst.paidDate ? formatDate(inst.paidDate) : 'Paid on time'}</div>
                       </td>
-                      <td className="py-2 px-3">
+                      <td className="py-2 px-3 whitespace-nowrap">
                         <span className="px-2 py-0.5 bg-[#E8EFE5] text-[#496B50] border border-[#B6C9B2] text-[10px] font-semibold rounded">
                           ✓ Paid
                         </span>
@@ -599,27 +680,28 @@ export default function ClientPortal() {
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
 
-            <div className="bg-[#E8EFE5]/60 px-6 py-4 border-t border-[#B6C9B2] flex flex-wrap justify-end gap-3">
+            <div className="bg-[#E8EFE5]/60 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#B6C9B2] flex flex-col sm:flex-row sm:flex-wrap justify-end gap-2.5 sm:gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => downloadClosedLoanLedger(ledgerLoan)}
-                className="px-4 py-2 bg-[#E8EFE5] text-[#202C24] border border-[#B6C9B2] rounded-md text-xs font-semibold transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[40px] px-4 py-2 bg-[#E8EFE5] text-[#202C24] border border-[#B6C9B2] rounded-md text-xs font-semibold transition-colors cursor-pointer"
               >
                 Download Ledger
               </button>
               <button
                 type="button"
                 onClick={() => openClosureModal(ledgerLoan.id)}
-                className="px-4 py-2 bg-[#202C24] text-white rounded-md text-xs font-semibold transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[40px] px-4 py-2 bg-[#202C24] text-white rounded-md text-xs font-semibold transition-colors cursor-pointer"
               >
                 View Clearance Certificate (NOC)
               </button>
               <button
                 type="button"
                 onClick={() => setLedgerLoanId(null)}
-                className="px-4 py-2 border border-[#B6C9B2] bg-white rounded-md text-[#202C24] text-xs font-semibold transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[40px] px-4 py-2 border border-[#B6C9B2] bg-white rounded-md text-[#202C24] text-xs font-semibold transition-colors cursor-pointer"
               >
                 Close
               </button>

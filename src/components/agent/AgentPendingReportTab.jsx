@@ -60,18 +60,18 @@ export default function AgentPendingReportTab({ state, agent }) {
   };
 
   return (
-    <div className="bg-white rounded-[16px] p-5 md:p-6 border border-[#B6C9B2] space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-white rounded-[16px] p-4 sm:p-5 md:p-6 border border-[#B6C9B2] space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold text-[#202C24]">
             Collection Pending Report · {agent.name}
           </h3>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-3 w-full sm:w-auto">
           <select
             value={cycleFilter}
             onChange={e => setCycleFilter(e.target.value)}
-            className="bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-1.5 text-xs font-medium text-[#202C24]"
+            className="min-h-[38px] bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-1.5 text-xs font-medium text-[#202C24]"
           >
             <option value="ALL">All Cycles ({pendingRows.length})</option>
             <option value="CYCLE-A">Cycle A</option>
@@ -83,7 +83,7 @@ export default function AgentPendingReportTab({ state, agent }) {
           <button
             type="button"
             onClick={handleExport}
-            className="px-4 py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-sm font-semibold rounded-[8px] transition-colors cursor-pointer"
+            className="min-h-[38px] px-4 py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-xs sm:text-sm font-semibold rounded-[8px] transition-colors cursor-pointer"
           >
             Export Excel
           </button>

@@ -8,8 +8,8 @@ export default function AdminOverviewTab({ state, store, pendingCount, onNavigat
 
   return (
     <div className="space-y-6">
-      <div className="bg-[#202C24] text-white rounded-[20px] border border-[#496B50]/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 text-center">
-        <div className="p-5 flex flex-col items-center justify-center">
+      <div className="rounded-[20px] border border-[#496B50]/40 overflow-hidden bg-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px text-center text-white">
+        <div className="bg-[#202C24] p-4 sm:p-5 flex flex-col items-center justify-center">
           <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#B6C9B2]">Total Active Loans</div>
           <p className="text-2xl font-semibold text-white tabular-nums mt-1.5">{activeLoans.length} Loans</p>
           <p className="text-sm text-[#B6C9B2] tabular-nums mt-1">
@@ -17,24 +17,24 @@ export default function AdminOverviewTab({ state, store, pendingCount, onNavigat
           </p>
         </div>
 
-        <div className="p-5 flex flex-col items-center justify-center">
+        <div className="bg-[#202C24] p-4 sm:p-5 flex flex-col items-center justify-center">
           <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#B6C9B2]">Total Collections To Date</div>
           <p className="text-2xl font-semibold text-white tabular-nums mt-1.5">₹{summary.totalCollected.toLocaleString('en-IN')}</p>
         </div>
 
-        <div className="p-5 flex flex-col items-center justify-center">
+        <div className="bg-[#202C24] p-4 sm:p-5 flex flex-col items-center justify-center">
           <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#B6C9B2]">Outstanding Principal</div>
           <p className="text-2xl font-semibold text-white tabular-nums mt-1.5">₹{summary.totalOutstandingPrincipal.toLocaleString('en-IN')}</p>
         </div>
 
-        <div className="p-5 flex flex-col items-center justify-center">
+        <div className="bg-[#202C24] p-4 sm:p-5 flex flex-col items-center justify-center">
           <div className="text-xs font-medium uppercase tracking-[0.04em] text-[#B6C9B2]">Outstanding Interest</div>
           <p className="text-2xl font-semibold text-white tabular-nums mt-1.5">₹{summary.totalOutstandingInterest.toLocaleString('en-IN')}</p>
         </div>
       </div>
 
       {pendingCount > 0 && (
-        <div className="p-5 bg-[#E8EFE5] border border-[#B6C9B2] rounded-[12px] flex items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 bg-[#E8EFE5] border border-[#B6C9B2] rounded-[12px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-[#E8EFE5] text-[#496B50] rounded-xl shrink-0">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -50,14 +50,14 @@ export default function AdminOverviewTab({ state, store, pendingCount, onNavigat
           <button
             type="button"
             onClick={() => onNavigateTab('approvals')}
-            className="px-4 py-2 bg-[#496B50] text-white rounded-xl text-sm font-bold transition-all shrink-0 cursor-pointer"
+            className="w-full sm:w-auto min-h-[40px] px-4 py-2 bg-[#496B50] text-white rounded-xl text-sm font-bold transition-all shrink-0 cursor-pointer"
           >
             Review Queue →
           </button>
         </div>
       )}
 
-      <div className="bg-white p-6 rounded-[12px] border border-[#B6C9B2]">
+      <div className="bg-white p-4 sm:p-6 rounded-[12px] border border-[#B6C9B2]">
         <h3 className="text-base font-bold text-[#202C24] mb-4">Loan Cycle Portfolio Distribution</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">

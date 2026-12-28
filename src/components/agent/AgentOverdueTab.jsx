@@ -61,11 +61,11 @@ export default function AgentOverdueTab({ state, agent, onOpenCollectModal }) {
       </div>
 
       {overdueCentres.length > 0 && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1.5 -mx-1 px-1">
           <button
             type="button"
             onClick={() => setSelectedCentre('ALL')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+            className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
               selectedCentre === 'ALL'
                 ? 'bg-[#202C24] text-white'
                 : 'bg-white text-[#496B50] border border-[#E8EFE5] hover:border-[#B6C9B2]'
@@ -81,7 +81,7 @@ export default function AgentOverdueTab({ state, agent, onOpenCollectModal }) {
                 key={sec.id}
                 type="button"
                 onClick={() => setSelectedCentre(sec.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-[#202C24] text-white'
                     : 'bg-white text-[#496B50] border border-[#E8EFE5] hover:border-[#B6C9B2]'
@@ -147,7 +147,7 @@ export default function AgentOverdueTab({ state, agent, onOpenCollectModal }) {
               <button
                 type="button"
                 onClick={() => onOpenCollectModal(loan.id, earliestWeek)}
-                className="w-full py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-xs font-medium rounded-[10px] transition-colors cursor-pointer"
+                className="w-full min-h-[40px] py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-xs font-medium rounded-[10px] transition-colors cursor-pointer"
               >
                 Collect Overdue
               </button>

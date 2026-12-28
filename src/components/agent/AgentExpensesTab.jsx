@@ -77,7 +77,7 @@ export default function AgentExpensesTab({ state, store, agent, showToast }) {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-[16px] border border-[#B6C9B2] p-5 space-y-4"
+          className="bg-white rounded-[16px] border border-[#B6C9B2] p-4 sm:p-5 space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-sm">
             <div>
@@ -142,17 +142,17 @@ export default function AgentExpensesTab({ state, store, agent, showToast }) {
               />
             </div>
           </div>
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-4 py-2 border border-[#B6C9B2] rounded-[8px] text-sm font-medium text-[#496B50] cursor-pointer"
+              className="w-full sm:w-auto min-h-[40px] px-4 py-2 border border-[#B6C9B2] rounded-[8px] text-sm font-medium text-[#496B50] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-[#202C24] text-white rounded-[8px] text-sm font-semibold cursor-pointer"
+              className="w-full sm:w-auto min-h-[40px] px-5 py-2 bg-[#202C24] text-white rounded-[8px] text-sm font-semibold cursor-pointer"
             >
               Submit Expense
             </button>

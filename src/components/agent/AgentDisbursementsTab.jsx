@@ -37,9 +37,9 @@ export default function AgentDisbursementsTab({ state, agent, onConfirmDisbursem
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h4 className="text-sm font-semibold text-[#202C24]">{req.clientName}</h4>
-                      <p className="text-xs text-[#496B50] mt-0.5">
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-semibold text-[#202C24] truncate">{req.clientName}</h4>
+                      <p className="text-xs text-[#496B50] mt-0.5 break-words">
                         {req.sectorName} · {req.mobile}
                       </p>
                     </div>
@@ -55,15 +55,15 @@ export default function AgentDisbursementsTab({ state, agent, onConfirmDisbursem
                   </div>
 
                   <div className="p-3 rounded-[12px] bg-[#E8EFE5]/60 text-xs space-y-1.5">
-                    <div className="flex justify-between">
+                    <div className="flex flex-wrap justify-between gap-2">
                       <span className="text-[#496B50]">Sanctioned Amount</span>
-                      <span className="font-semibold text-[#202C24] tabular-nums">
+                      <span className="font-semibold text-[#202C24] tabular-nums text-right">
                         ₹{Number(req.principal).toLocaleString('en-IN')} ({req.cycleName})
                       </span>
                     </div>
-                    <div className="flex justify-between">
+                    <div className="flex flex-wrap justify-between gap-2">
                       <span className="text-[#496B50]">Required Mode (Admin)</span>
-                      <span className="font-semibold text-[#202C24]">{req.disbursementMode}</span>
+                      <span className="font-semibold text-[#202C24] text-right">{req.disbursementMode}</span>
                     </div>
                   </div>
                 </div>

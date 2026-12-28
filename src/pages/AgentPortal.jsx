@@ -380,13 +380,13 @@ export default function AgentPortal() {
         </div>
       </section>
 
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-6 border-b border-[#B6C9B2] pb-4">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2 mb-6 border-b border-[#B6C9B2] pb-4">
         {sectionTabs.map(tab => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setAgentTab(tab.id)}
-            className={`px-4 py-2 rounded-[8px] text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+            className={`min-h-[40px] px-3 sm:px-4 py-2 rounded-[8px] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center text-center gap-2 cursor-pointer ${
               agentTab === tab.id ? activeTabCls : inactiveTabCls
             }`}
           >
@@ -397,7 +397,7 @@ export default function AgentPortal() {
           <button
             type="button"
             onClick={openAddSectorModal}
-            className="px-4 py-2 rounded-[8px] text-sm font-semibold bg-[#202C24] text-white flex items-center gap-2 cursor-pointer"
+            className="col-span-2 sm:col-span-1 min-h-[40px] px-4 py-2 rounded-[8px] text-xs sm:text-sm font-semibold bg-[#202C24] text-white flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>+ Add Centre</span>
           </button>

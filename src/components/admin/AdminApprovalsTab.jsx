@@ -51,7 +51,7 @@ export default function AdminApprovalsTab({
 
             return (
               <div key={req.id} className="bg-white rounded-[16px] border border-[#B6C9B2] overflow-hidden text-[#496B50]">
-                <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="px-4 sm:px-5 py-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h4 className="text-base font-bold text-black">{req.clientName}</h4>
                     <p className="text-sm font-medium text-[#496B50] tabular-nums mt-0.5">
@@ -67,8 +67,8 @@ export default function AdminApprovalsTab({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-[#E8EFE5]">
-                  <div className="p-5 space-y-2.5">
+                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#E8EFE5]">
+                  <div className="p-4 sm:p-5 space-y-2.5">
                     <div className="text-sm font-semibold text-[#496B50]">Field Assessment</div>
                     <dl className="space-y-2 text-sm">
                       <div className="flex justify-between gap-3">
@@ -100,14 +100,14 @@ export default function AdminApprovalsTab({
                     </dl>
                   </div>
 
-                  <div className="p-5 space-y-2.5">
+                  <div className="p-4 sm:p-5 space-y-2.5">
                     <div className="text-sm font-semibold text-[#496B50]">
                       Verification &amp; Field Visit
                     </div>
                     <dl className="space-y-2 text-sm">
                       <div className="flex justify-between gap-3">
                         <dt className="text-black font-bold shrink-0">Verification Status</dt>
-                        <dd className="text-[#496B50] font-semibold">
+                        <dd className="text-[#496B50] font-semibold text-right">
                           {req.kycVerification?.documentStatus && !req.kycVerification.documentStatus.includes('Online')
                             ? req.kycVerification.documentStatus
                             : 'Verified (Offline)'}
@@ -119,7 +119,7 @@ export default function AdminApprovalsTab({
                           {formatShortDate(req.inPersonVisit?.visitDate || '2026-11-24')}
                         </dd>
                       </div>
-                      <div className="pt-12">
+                      <div className="pt-2 md:pt-12">
                         <dt className="text-black font-bold">Field Note</dt>
                         <dd className="text-[#496B50] leading-relaxed mt-0.5">{noteText}</dd>
                       </div>
@@ -127,10 +127,10 @@ export default function AdminApprovalsTab({
                   </div>
                 </div>
 
-                <div className="px-5 py-3.5 border-t border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
+                <div className="px-4 sm:px-5 py-3.5 border-t border-[#E8EFE5] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
                   {req.status === 'Pending Admin Verification' ? (
                     <>
-                      <div className="text-xs text-[#202C24] space-y-0.5 flex-1 min-w-[220px]">
+                      <div className="text-xs text-[#202C24] space-y-0.5 flex-1 min-w-0">
                         <div className="font-semibold text-[#496B50]">
                           Agent Verification Received · Mode: {req.disbursementMode} · Date: {formatShortDate(req.agentDisbursedDate)}
                         </div>
@@ -139,7 +139,7 @@ export default function AdminApprovalsTab({
                       <button
                         type="button"
                         onClick={() => onApprove(req.id)}
-                        className="px-4 py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-sm font-semibold rounded-[8px] tabular-nums cursor-pointer"
+                        className="w-full sm:w-auto min-h-[40px] px-4 py-2 bg-[#202C24] hover:bg-[#496B50] text-white text-sm font-semibold rounded-[8px] tabular-nums cursor-pointer"
                       >
                         Disbursed
                       </button>
@@ -155,13 +155,13 @@ export default function AdminApprovalsTab({
                     </div>
                   ) : (
                     <>
-                      <div className="flex items-center gap-2 text-sm">
-                        <label htmlFor={`disbMode_${req.id}`} className="text-[#496B50] font-medium">Disbursement Mode:</label>
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-sm w-full sm:w-auto">
+                        <label htmlFor={`disbMode_${req.id}`} className="text-[#496B50] font-medium shrink-0">Disbursement Mode:</label>
                         <select
                           id={`disbMode_${req.id}`}
                           value={disbModes[req.id] || 'Direct Bank Transfer (NEFT)'}
                           onChange={e => setDisbModes(prev => ({ ...prev, [req.id]: e.target.value }))}
-                          className="bg-white border border-[#B6C9B2] rounded-[8px] px-2.5 py-1.5 font-medium text-[#496B50]"
+                          className="w-full sm:w-auto min-h-[40px] bg-white border border-[#B6C9B2] rounded-[8px] px-2.5 py-1.5 font-medium text-[#496B50]"
                         >
                           <option value="Direct Bank Transfer (NEFT)">Direct Bank Transfer (NEFT)</option>
                           <option value="Branch Cash Counter">Branch Cash Counter</option>
@@ -169,18 +169,18 @@ export default function AdminApprovalsTab({
                         </select>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                         <button
                           type="button"
                           onClick={() => onReject(req.id)}
-                          className="px-3.5 py-2 bg-white border border-[#B6C9B2] text-[#B93822] text-sm font-semibold rounded-[8px] cursor-pointer"
+                          className="min-h-[40px] px-3.5 py-2 bg-white border border-[#B6C9B2] text-[#B93822] text-sm font-semibold rounded-[8px] cursor-pointer"
                         >
                           Reject Application
                         </button>
                         <button
                           type="button"
                           onClick={() => onAccept(req.id)}
-                          className="px-3.5 py-2 bg-[#496B50] text-white text-sm font-semibold rounded-[8px] tabular-nums cursor-pointer"
+                          className="min-h-[40px] px-3.5 py-2 bg-[#496B50] text-white text-sm font-semibold rounded-[8px] tabular-nums cursor-pointer"
                         >
                           Accept &amp; Send to Agent
                         </button>

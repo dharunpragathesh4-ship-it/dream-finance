@@ -102,20 +102,20 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
             Expenditure
           </button>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {reportView === 'expenditure' && (
             <>
               <button
                 type="button"
                 onClick={handleExportExpenditures}
-                className="px-4 py-2 bg-white border border-[#B6C9B2] text-[#202C24] text-sm font-semibold rounded-[8px] cursor-pointer"
+                className="min-h-[38px] px-3.5 sm:px-4 py-2 bg-white border border-[#B6C9B2] text-[#202C24] text-xs sm:text-sm font-semibold rounded-[8px] cursor-pointer"
               >
                 Export Excel
               </button>
               <button
                 type="button"
                 onClick={() => setShowExpForm(prev => !prev)}
-                className="px-4 py-2 bg-[#496B50] text-white text-sm font-semibold rounded-[8px] cursor-pointer"
+                className="min-h-[38px] px-3.5 sm:px-4 py-2 bg-[#496B50] text-white text-xs sm:text-sm font-semibold rounded-[8px] cursor-pointer"
               >
                 {showExpForm ? 'Close' : '+ Add Expenditure'}
               </button>
@@ -124,7 +124,7 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
           <button
             type="button"
             onClick={() => window.print()}
-            className="px-4 py-2 bg-[#202C24] text-white text-sm font-semibold rounded-[8px] flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[38px] px-3.5 sm:px-4 py-2 bg-[#202C24] text-white text-xs sm:text-sm font-semibold rounded-[8px] flex items-center gap-1.5 cursor-pointer"
           >
             <span>Print Report</span>
           </button>
@@ -202,17 +202,17 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
                   />
                 </div>
               </div>
-              <div className="flex justify-end gap-2">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowExpForm(false)}
-                  className="px-4 py-2 border border-[#B6C9B2] rounded-[8px] text-sm font-medium text-[#496B50] cursor-pointer"
+                  className="w-full sm:w-auto min-h-[40px] px-4 py-2 border border-[#B6C9B2] rounded-[8px] text-sm font-medium text-[#496B50] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#202C24] text-white rounded-[8px] text-sm font-semibold cursor-pointer"
+                  className="w-full sm:w-auto min-h-[40px] px-5 py-2 bg-[#202C24] text-white rounded-[8px] text-sm font-semibold cursor-pointer"
                 >
                   Save Expenditure
                 </button>
@@ -221,13 +221,13 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
           )}
 
           <div className="bg-white rounded-[20px] border border-[#B6C9B2] overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
+            <div className="px-4 sm:px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
               <h4 className="text-sm font-semibold text-[#202C24]">Company Expenditures</h4>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
                 <select
                   value={expMonth}
                   onChange={e => setExpMonth(e.target.value)}
-                  className="bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-1.5 text-xs font-medium text-[#202C24]"
+                  className="min-h-[38px] bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-1.5 text-xs font-medium text-[#202C24]"
                 >
                   <option value="ALL">All Months ({allExpenditures.length})</option>
                   {expMonths.map(m => (
@@ -353,15 +353,15 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
       </div>
 
       <div className="bg-white rounded-[20px] border border-[#B6C9B2] overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
           <h4 className="text-sm font-semibold text-[#202C24]">Monthly Portfolio</h4>
-          <div className="flex items-center gap-2 text-sm">
-            <label htmlFor="reportMonthSelect" className="text-[#496B50] font-medium">Month</label>
+          <div className="flex items-center gap-2 text-sm w-full sm:w-auto">
+            <label htmlFor="reportMonthSelect" className="text-[#496B50] font-medium shrink-0">Month</label>
             <select
               id="reportMonthSelect"
               value={report.selectedMonth}
               onChange={e => setSelectedReportMonth(e.target.value)}
-              className="bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-1.5 font-medium text-[#202C24]"
+              className="flex-1 sm:flex-initial min-h-[38px] bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-1.5 font-medium text-[#202C24]"
             >
               {report.availableMonths.map(m => (
                 <option key={m} value={m}>{formatMonthLabel(m)} ({m})</option>
