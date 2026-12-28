@@ -1,27 +1,299 @@
-import React from 'react';
-import { formatMonthLabel, formatShortDate } from '../../utils/formatters.js';
+import React, { useState } from 'react';
+import { exportToCsv, formatMonthLabel, formatShortDate } from '../../utils/formatters.js';
+import SelectMenu from '../SelectMenu.jsx';
 
-export default function AdminReportsTab({ store, selectedReportMonth, setSelectedReportMonth }) {
+const EXP_CATEGORY_OPTIONS = [
+  { value: 'Office Rent', label: 'Office Rent' },
+  { value: 'Staff Salary', label: 'Staff Salary' },
+  { value: 'Travel & Fuel', label: 'Travel & Fuel' },
+  { value: 'Stationery & Printing', label: 'Stationery & Printing' },
+  { value: 'Utilities & Internet', label: 'Utilities & Internet' },
+  { value: 'Miscellaneous', label: 'Miscellaneous' },
+  { value: 'Others', label: 'Others' },
+];
+
+const EXP_MODE_OPTIONS = [
+  { value: 'Cash', label: 'Cash' },
+  { value: 'UPI', label: 'UPI' },
+  { value: 'Bank Transfer', label: 'Bank Transfer' },
+];
+
+export default function AdminReportsTab({ state, store, selectedReportMonth, setSelectedReportMonth, showToast }) {
+  const [reportView, setReportView] = useState('portfolio');
+  const [expMonth, setExpMonth] = useState('ALL');
+  const [showExpForm, setShowExpForm] = useState(false);
+  const [expDate, setExpDate] = useState(new Date().toISOString().slice(0, 10));
+  const [expCategory, setExpCategory] = useState('Office Rent');
+  const [expCustomCategory, setExpCustomCategory] = useState('');
+  const [expDesc, setExpDesc] = useState('');
+  const [expMode, setExpMode] = useState('Cash');
+  const [expAmount, setExpAmount] = useState('');
+
   const report = store.getCompanyFinancialReport(selectedReportMonth);
   const summary = report.summary;
   const cm = report.currentMonth;
 
+  const allExpenditures = (state?.expenditures || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  const expMonths = Array.from(new Set(allExpenditures.map(e => String(e.date).slice(0, 7)))).sort((a, b) =>
+    b.localeCompare(a)
+  );
+  const filteredExpenditures =
+    expMonth === 'ALL' ? allExpenditures : allExpenditures.filter(e => String(e.date).startsWith(expMonth));
+  const totalExpenditure = filteredExpenditures.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+
+  const handleAddExpenditure = (e) => {
+    e.preventDefault();
+    const finalCategory = expCategory === 'Others' ? (expCustomCategory.trim() || 'Others') : expCategory;
+    try {
+      store.addExpenditure({
+        date: expDate,
+        category: finalCategory,
+        description: expDesc,
+        mode: expMode,
+        amount: expAmount,
+      });
+      setExpCustomCategory('');
+      setExpDesc('');
+      setExpAmount('');
+      setShowExpForm(false);
+      if (showToast) showToast('Expenditure recorded.', 'success');
+    } catch (err) {
+      if (showToast) showToast(`Error: ${err.message}`, 'error');
+    }
+  };
+
+  const handleExportExpenditures = () => {
+    const headers = ['Date', 'Submitted By', 'Category', 'Description', 'Mode', 'Amount'];
+    const rows = filteredExpenditures.map(e => [
+      formatShortDate(e.date),
+      e.submittedBy || 'Administrator',
+      e.category,
+      e.description,
+      e.mode,
+      e.amount,
+    ]);
+    exportToCsv(`company-expenditures-${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h3 className="text-lg font-semibold text-[#202C24]">Company Reports</h3>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setReportView('portfolio')}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+              reportView === 'portfolio'
+                ? 'bg-[#202C24] text-white'
+                : 'bg-white text-[#496B50] border border-[#B6C9B2]'
+            }`}
+          >
+            Company Portfolio
+          </button>
+          <button
+            type="button"
+            onClick={() => setReportView('expenditure')}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+              reportView === 'expenditure'
+                ? 'bg-[#202C24] text-white'
+                : 'bg-white text-[#496B50] border border-[#B6C9B2]'
+            }`}
+          >
+            Expenditure
+          </button>
         </div>
         <div className="flex items-center gap-2">
+          {reportView === 'expenditure' && (
+            <>
+              <button
+                type="button"
+                onClick={handleExportExpenditures}
+                className="px-4 py-2 bg-white border border-[#B6C9B2] text-[#202C24] text-sm font-semibold rounded-[8px] cursor-pointer"
+              >
+                Export Excel
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowExpForm(prev => !prev)}
+                className="px-4 py-2 bg-[#496B50] text-white text-sm font-semibold rounded-[8px] cursor-pointer"
+              >
+                {showExpForm ? 'Close' : '+ Add Expenditure'}
+              </button>
+            </>
+          )}
           <button
             type="button"
             onClick={() => window.print()}
-            className="px-3.5 py-2 bg-[#202C24] text-white text-sm font-semibold rounded-[8px] flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 bg-[#202C24] text-white text-sm font-semibold rounded-[8px] flex items-center gap-1.5 cursor-pointer"
           >
             <span>Print Report</span>
           </button>
         </div>
       </div>
+
+      {reportView === 'expenditure' ? (
+        <div className="space-y-5">
+          {showExpForm && (
+            <form
+              onSubmit={handleAddExpenditure}
+              className="bg-white rounded-[20px] border border-[#B6C9B2] p-5 md:p-6 space-y-4 no-print"
+            >
+              <h4 className="text-sm font-semibold text-[#202C24]">Record Company Expenditure</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-sm">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">
+                    Date
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={expDate}
+                    onChange={e => setExpDate(e.target.value)}
+                    className="w-full bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-2 text-[#202C24]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">
+                    Category
+                  </label>
+                  <SelectMenu value={expCategory} onChange={setExpCategory} options={EXP_CATEGORY_OPTIONS} />
+                  {expCategory === 'Others' && (
+                    <input
+                      type="text"
+                      required
+                      value={expCustomCategory}
+                      onChange={e => setExpCustomCategory(e.target.value)}
+                      placeholder="Enter custom category"
+                      className="mt-2 w-full bg-white border border-[#B6C9B2] rounded-[10px] px-3 py-2 text-[#202C24]"
+                    />
+                  )}
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">
+                    Description
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={expDesc}
+                    onChange={e => setExpDesc(e.target.value)}
+                    placeholder="Expense details"
+                    className="w-full bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-2 text-[#202C24]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">
+                    Payment Mode
+                  </label>
+                  <SelectMenu value={expMode} onChange={setExpMode} options={EXP_MODE_OPTIONS} />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.04em] text-[#496B50] mb-1">
+                    Amount (₹)
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    required
+                    value={expAmount}
+                    onChange={e => setExpAmount(e.target.value)}
+                    placeholder="0"
+                    className="w-full bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-2 text-[#202C24] tabular-nums"
+                  />
+                </div>
+              </div>
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowExpForm(false)}
+                  className="px-4 py-2 border border-[#B6C9B2] rounded-[8px] text-sm font-medium text-[#496B50] cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 bg-[#202C24] text-white rounded-[8px] text-sm font-semibold cursor-pointer"
+                >
+                  Save Expenditure
+                </button>
+              </div>
+            </form>
+          )}
+
+          <div className="bg-white rounded-[20px] border border-[#B6C9B2] overflow-hidden">
+            <div className="px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
+              <h4 className="text-sm font-semibold text-[#202C24]">Company Expenditures</h4>
+              <div className="flex items-center gap-3">
+                <select
+                  value={expMonth}
+                  onChange={e => setExpMonth(e.target.value)}
+                  className="bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-1.5 text-xs font-medium text-[#202C24]"
+                >
+                  <option value="ALL">All Months ({allExpenditures.length})</option>
+                  {expMonths.map(m => (
+                    <option key={m} value={m}>{formatMonthLabel(m)}</option>
+                  ))}
+                </select>
+                <span className="text-sm font-semibold text-[#202C24] tabular-nums">
+                  Total: ₹{totalExpenditure.toLocaleString('en-IN')}
+                </span>
+              </div>
+            </div>
+
+            {filteredExpenditures.length === 0 ? (
+              <div className="p-10 text-center text-sm text-[#496B50]">
+                No company expenditures recorded yet. Click <strong>+ Add Expenditure</strong> to log one.
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="bg-[#E8EFE5]/70 text-[#496B50] uppercase text-xs tracking-wider border-b border-[#E8EFE5]">
+                      <th className="py-3 pl-6 pr-3 text-left">Date</th>
+                      <th className="py-3 px-3 text-left">Submitted By</th>
+                      <th className="py-3 px-3 text-left">Category</th>
+                      <th className="py-3 px-3 text-left">Description</th>
+                      <th className="py-3 px-3 text-left">Mode</th>
+                      <th className="py-3 px-3 text-right">Amount</th>
+                      <th className="py-3 pl-3 pr-6 text-right no-print">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EFE5]">
+                    {filteredExpenditures.map(exp => (
+                      <tr key={exp.id} className="hover:bg-[#E8EFE5]/40 transition-colors">
+                        <td className="py-3.5 pl-6 pr-3 whitespace-nowrap font-medium text-[#202C24] tabular-nums">
+                          {formatShortDate(exp.date)}
+                        </td>
+                        <td className="py-3.5 px-3 whitespace-nowrap font-medium text-[#202C24]">
+                          {exp.submittedBy || 'Administrator'}
+                        </td>
+                        <td className="py-3.5 px-3 whitespace-nowrap font-semibold text-[#202C24]">
+                          {exp.category}
+                        </td>
+                        <td className="py-3.5 px-3 text-[#496B50]">{exp.description}</td>
+                        <td className="py-3.5 px-3 whitespace-nowrap text-[#496B50]">{exp.mode}</td>
+                        <td className="py-3.5 px-3 text-right whitespace-nowrap font-semibold text-[#202C24] tabular-nums">
+                          ₹{Number(exp.amount).toLocaleString('en-IN')}
+                        </td>
+                        <td className="py-3.5 pl-3 pr-6 text-right whitespace-nowrap no-print">
+                          <button
+                            type="button"
+                            onClick={() => store.deleteExpenditure(exp.id)}
+                            className="text-xs font-medium text-[#B93822] hover:underline cursor-pointer"
+                          >
+                            Remove
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
+        <>
 
       <div className="bg-white rounded-[20px] border border-[#B6C9B2] overflow-hidden">
         <div className="px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-2">
@@ -187,6 +459,8 @@ export default function AdminReportsTab({ store, selectedReportMonth, setSelecte
           </div>
         )}
       </div>
+        </>
+      )}
     </div>
   );
 }

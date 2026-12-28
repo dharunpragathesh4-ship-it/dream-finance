@@ -6,7 +6,7 @@ export const INITIAL_DATA = {
     "tagline": "Empowering Rameswaram Coastal & Rural Communities",
     "regNo": "TN-RMS-MFI-2023-8941",
     "branchAddress": "14/B, Railway Feeder Road, Near Agni Theertham, Rameswaram - 623526",
-    "helpline": "+91 4573 221890",
+    "helpline": "+91 63807 63017",
     "email": "contact@dreamfinancerms.com",
     "lastReconciliationDate": "2026-12-18"
   },

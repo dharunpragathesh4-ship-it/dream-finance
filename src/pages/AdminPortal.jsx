@@ -304,9 +304,11 @@ export default function AdminPortal() {
 
       {activeTab === 'reports' && (
         <AdminReportsTab
+          state={state}
           store={store}
           selectedReportMonth={selectedReportMonth}
           setSelectedReportMonth={setSelectedReportMonth}
+          showToast={showToast}
         />
       )}
 

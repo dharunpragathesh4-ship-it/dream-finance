@@ -103,7 +103,7 @@ export function AppProvider({ children }) {
   }, []);
 
   const LOAN_TABS = ['collections', 'overdue', 'disbursements', 'new_loan'];
-  const REPORT_TABS = ['active_clients', 'day_by_day_report', 'pending_report', 'referral_report', 'cash_recon'];
+  const REPORT_TABS = ['active_clients', 'day_by_day_report', 'pending_report', 'referral_report', 'cash_recon', 'expenses'];
 
   const setAgentSection = useCallback((section) => {
     setAgentSectionState(section);

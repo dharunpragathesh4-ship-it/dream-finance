@@ -15,6 +15,9 @@ export function formatShortDate(dateStr) {
 export function exportToCsv(filename, headers, rows) {
   const escape = (val) => {
     const str = String(val ?? '');
+    if (str.startsWith('="') && str.endsWith('"')) {
+      return str;
+    }
     if (/[",\n\r]/.test(str)) {
       return `"${str.replace(/"/g, '""')}"`;
     }

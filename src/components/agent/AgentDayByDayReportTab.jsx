@@ -67,7 +67,7 @@ export default function AgentDayByDayReportTab({ state, agent }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold text-[#202C24]">
-            Day-by-Day Collection Report · {agent.name}
+            Day-by-Day Collection Report
           </h3>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm">
@@ -82,7 +82,7 @@ export default function AgentDayByDayReportTab({ state, agent }) {
             ))}
           </select>
           <span className="text-xs font-semibold text-[#496B50] tabular-nums">
-            {totalEmis} EMIs · ₹{totalAmount.toLocaleString('en-IN')}
+            {totalEmis} EMIs
           </span>
           <button
             type="button"

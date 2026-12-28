@@ -9,6 +9,7 @@ import AgentReferralReportTab from '../components/agent/AgentReferralReportTab.j
 import AgentCashReconTab from '../components/agent/AgentCashReconTab.jsx';
 import AgentDayByDayReportTab from '../components/agent/AgentDayByDayReportTab.jsx';
 import AgentPendingReportTab from '../components/agent/AgentPendingReportTab.jsx';
+import AgentExpensesTab from '../components/agent/AgentExpensesTab.jsx';
 import AgentModals from '../components/agent/AgentModals.jsx';
 
 function getInitialDenoms(weeklyEmi) {
@@ -304,6 +305,7 @@ export default function AgentPortal() {
           { id: 'pending_report', label: 'Collection Pending Report' },
           { id: 'referral_report', label: 'My Referral Report' },
           { id: 'cash_recon', label: 'Daily Cash Reconciliation' },
+          { id: 'expenses', label: 'Expenses' },
         ];
 
   const collectLoan = collectTarget ? state.loans.find(l => l.id === collectTarget.loanId) : null;
@@ -474,6 +476,9 @@ export default function AgentPortal() {
           />
         )}
         {agentTab === 'cash_recon' && <AgentCashReconTab store={store} agent={agent} />}
+        {agentTab === 'expenses' && (
+          <AgentExpensesTab state={state} store={store} agent={agent} showToast={showToast} />
+        )}
       </div>
 
       <AgentModals

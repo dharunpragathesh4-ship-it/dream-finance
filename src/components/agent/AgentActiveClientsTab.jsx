@@ -1,8 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { exportToCsv } from '../../utils/formatters.js';
+import SelectMenu from '../SelectMenu.jsx';
 
 export default function AgentActiveClientsTab({ store }) {
-  const activeClients = store.getActiveClientsReport().filter(item => Boolean(item.activeLoan));
+  const [selectedCentre, setSelectedCentre] = useState('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const allActiveClients = store.getActiveClientsReport().filter(item => Boolean(item.activeLoan));
+
+  const centreOptions = [
+    { value: 'ALL', label: 'All Centres' },
+    ...Array.from(new Set(allActiveClients.map(item => item.sectorName)))
+      .filter(Boolean)
+      .sort((a, b) => a.localeCompare(b))
+      .map(name => ({ value: name, label: name })),
+  ];
+
+  const q = searchQuery.trim().toLowerCase();
+  const activeClients = allActiveClients.filter(item => {
+    if (selectedCentre !== 'ALL' && item.sectorName !== selectedCentre) return false;
+    if (q && !String(item.client.name || '').toLowerCase().includes(q)) return false;
+    return true;
+  });
 
   const handleExport = () => {
     const headers = ['Client Name', 'Mobile', 'Centre', 'Cycle', 'Principal', 'Weekly EMI', 'Paid / Tenure', 'Outstanding'];
@@ -13,7 +32,7 @@ export default function AgentActiveClientsTab({ store }) {
       activeLoan.cycleName.replace(/\s*\([^)]*\)/g, ''),
       activeLoan.principal,
       activeLoan.weeklyEmi,
-      `${activeLoan.totalPaidWeeks}/${activeLoan.tenureWeeks}`,
+      `="${activeLoan.totalPaidWeeks}/${activeLoan.tenureWeeks}"`,
       activeLoan.totalOutstanding,
     ]);
     exportToCsv(`active-clients-report-${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
@@ -21,7 +40,7 @@ export default function AgentActiveClientsTab({ store }) {
 
   return (
     <div className="bg-white rounded-[12px] p-5 md:p-6 border border-[#B6C9B2]">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="text-base font-semibold text-[#202C24]">Active Clients Report</h3>
         </div>
@@ -36,6 +55,21 @@ export default function AgentActiveClientsTab({ store }) {
           >
             Export Excel
           </button>
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-5">
+        <div className="flex-1">
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            placeholder="Search client by name..."
+            className="w-full bg-white border border-[#B6C9B2] focus:border-[#496B50] focus:outline-none rounded-[10px] px-3.5 py-2 text-sm text-[#202C24] placeholder:text-[#496B50]/70"
+          />
+        </div>
+        <div className="sm:w-64">
+          <SelectMenu value={selectedCentre} onChange={setSelectedCentre} options={centreOptions} />
         </div>
       </div>
 

@@ -17,6 +17,7 @@ export class StateManager {
         if (!Array.isArray(parsed.followUpLogs)) parsed.followUpLogs = JSON.parse(JSON.stringify(INITIAL_DATA.followUpLogs || []));
         if (!Array.isArray(parsed.reassignmentHistory)) parsed.reassignmentHistory = JSON.parse(JSON.stringify(INITIAL_DATA.reassignmentHistory || []));
         if (!Array.isArray(parsed.agentQueryLog)) parsed.agentQueryLog = JSON.parse(JSON.stringify(INITIAL_DATA.agentQueryLog || []));
+        if (!Array.isArray(parsed.expenditures)) parsed.expenditures = [];
         if (Array.isArray(parsed.clients)) {
           parsed.clients.forEach(c => {
             if (!c.referredByAgentId) {
@@ -1346,6 +1347,43 @@ export class StateManager {
     if (status) q.status = status;
     this.saveState();
     return q;
+  }
+
+  addExpenditure({ date, category, description, mode, amount, agentId, agentName }) {
+    const numAmount = Number(amount);
+    if (!Number.isFinite(numAmount) || numAmount <= 0) {
+      throw new Error('Expenditure amount must be greater than 0.');
+    }
+    if (!Array.isArray(this.state.expenditures)) {
+      this.state.expenditures = [];
+    }
+    const submittedBy = agentName || 'Administrator';
+    const exp = {
+      id: `EXP-${Date.now().toString().slice(-6)}`,
+      date: date || new Date().toISOString().slice(0, 10),
+      category: category || 'Miscellaneous',
+      description: (description || '').trim() || category || 'Company Expense',
+      mode: mode || 'Cash',
+      amount: numAmount,
+      agentId: agentId || 'ADMIN',
+      submittedBy,
+    };
+    this.state.expenditures.unshift(exp);
+    this.logAudit({
+      user: agentId ? `${submittedBy} (${agentId})` : 'Administrator',
+      role: agentId ? 'Collection Agent' : 'Administrator',
+      action: 'EXPENDITURE_RECORDED',
+      entity: exp.id,
+      details: `${exp.category}: ₹${numAmount.toLocaleString('en-IN')} (${exp.description})`,
+    });
+    this.saveState();
+    return exp;
+  }
+
+  deleteExpenditure(id) {
+    if (!Array.isArray(this.state.expenditures)) return;
+    this.state.expenditures = this.state.expenditures.filter(e => e.id !== id);
+    this.saveState();
   }
 
   calculateNextWeeklyDate(dateStr, daysAhead = 7) {

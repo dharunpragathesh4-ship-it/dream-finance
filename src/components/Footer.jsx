@@ -2,16 +2,35 @@ import React from 'react';
 import { useApp } from '../context/AppContext.jsx';
 
 export default function Footer() {
-  const { isAuthenticated } = useApp();
-
-  if (!isAuthenticated) return null;
+  const { state } = useApp();
+  const settings = state?.settings || {};
+  const helpline = '+91 63807 63017';
+  const email = settings.email || 'contact@dreamfinancerms.com';
+  const address = settings.branchAddress || '';
+  const regNo = settings.regNo || '';
 
   return (
     <footer id="appFooter" className="no-print bg-white border-t border-[#B6C9B2] py-6 text-center text-xs text-[#496B50]">
       <div className="max-w-7xl mx-auto px-4 space-y-2 flex flex-col items-center">
         <p id="footerText" className="font-semibold text-[#202C24]">
-          Dream Finance System © 2026.
+          {settings.companyName || 'Dream Finance System'} © 2026
         </p>
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[#496B50]">
+          <span>
+            Customer Care &amp; Enquiry:{' '}
+            <a href="tel:+916380763017" className="font-semibold text-[#202C24] hover:underline tabular-nums">
+              {helpline}
+            </a>
+          </span>
+          <span>
+            Email:{' '}
+            <a href={`mailto:${email}`} className="font-medium text-[#202C24] hover:underline">
+              {email}
+            </a>
+          </span>
+          {regNo && <span>Reg No: {regNo}</span>}
+        </div>
+        {address && <p className="text-[11px] text-[#496B50]/90">{address}</p>}
       </div>
     </footer>
   );
