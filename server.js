@@ -71,14 +71,20 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/agent', agentRoutes);
 app.use('/api/state', stateRoutes);
 
-// Serve built React static frontend files
-app.use(express.static(distDir));
-app.use('/assets', express.static(path.join(__dirname, 'assets')));
+// Serve built React static frontend files (local Node server only; Vercel CDN serves dist/)
+if (!process.env.VERCEL) {
+  app.use(express.static(distDir));
+  app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
-// Fallback to dist/index.html for single page application routing
-app.use((req, res) => {
-  res.sendFile(path.join(distDir, 'index.html'));
-});
+  // Fallback to dist/index.html for single page application routing
+  app.use((req, res) => {
+    res.sendFile(path.join(distDir, 'index.html'));
+  });
+} else {
+  app.use('/api', (req, res) => {
+    res.status(404).json({ error: 'API route not found' });
+  });
+}
 
 // Centralized API error handler
 app.use(errorHandler);
