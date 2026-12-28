@@ -9,6 +9,7 @@ const collectEmiSchema = z.object({
   loanId: z.string().min(1),
   weekNumber: z.number().int().positive(),
   mode: z.enum(['Cash', 'UPI', 'Bank Transfer']),
+  amount: z.number().positive().optional(),
   denominations: z.record(z.string(), z.number().int().nonnegative()).optional(),
   referenceId: z.string().optional().default(''),
   idempotencyKey: z.string().min(8).optional(),
@@ -101,6 +102,14 @@ const agentQuerySchema = z.object({
   deadlineDays: z.number().int().positive().default(3),
 });
 
+const expenditureSchema = z.object({
+  date: z.string().min(4),
+  category: z.string().min(1),
+  description: z.string().optional().default(''),
+  mode: z.string().optional().default('Cash'),
+  amount: z.number().positive(),
+});
+
 module.exports = {
   loginSchema,
   collectEmiSchema,
@@ -113,4 +122,5 @@ module.exports = {
   addSectorSchema,
   followUpSchema,
   agentQuerySchema,
+  expenditureSchema,
 };

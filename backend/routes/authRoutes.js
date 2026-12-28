@@ -12,7 +12,10 @@ router.post(
   '/login',
   asyncHandler(async (req, res) => {
     const { username, password } = loginSchema.parse(req.body);
-    const user = await User.findOne({ username, active: true });
+    const clean = username.trim().toLowerCase();
+    const aliasMap = { agent: 'agt-01', doss: 'agt-01', vinith: 'agt-02', client: 'cli-001' };
+    const lookup = aliasMap[clean] || clean;
+    const user = await User.findOne({ username: lookup, active: true });
 
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       throw new AppError('Invalid credentials', 401);

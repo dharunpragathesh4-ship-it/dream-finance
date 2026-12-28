@@ -1,5 +1,6 @@
 // Dream Finance System - Central Reactive State Store & Business Logic
 import { INITIAL_DATA } from '../data/excelData.js';
+import { apiFetchState, apiRequest, getAuthToken } from '../services/api.js';
 
 export class StateManager {
   constructor() {
@@ -48,6 +49,33 @@ export class StateManager {
     this.state = JSON.parse(JSON.stringify(INITIAL_DATA));
     this.initSchedulesIfNeeded();
     this.saveState();
+  }
+
+  async syncFromServer() {
+    if (!getAuthToken()) return false;
+    try {
+      const serverState = await apiFetchState();
+      if (serverState && Array.isArray(serverState.loans)) {
+        this.state = {
+          ...JSON.parse(JSON.stringify(INITIAL_DATA)),
+          ...serverState,
+          expenditures: Array.isArray(serverState.expenditures) ? serverState.expenditures : [],
+        };
+        this.initSchedulesIfNeeded();
+        this.saveState();
+        return true;
+      }
+    } catch (err) {
+      console.warn('[API] Could not sync from server, using local state:', err.message);
+    }
+    return false;
+  }
+
+  syncMutation(method, path, body) {
+    if (!getAuthToken()) return;
+    apiRequest(method, path, body).catch(err => {
+      console.warn(`[API] Background sync failed (${method} ${path}):`, err.message);
+    });
   }
 
   subscribe(callback) {
@@ -259,6 +287,14 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('POST', '/api/loans/collect', {
+      loanId,
+      weekNumber: Number(weekNumber),
+      mode,
+      amount: collectAmt,
+      denominations: denominations || {},
+      referenceId: inst.refId,
+    });
     return receipt;
   }
 
@@ -303,6 +339,13 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('POST', '/api/loans/non-payment', {
+      loanId,
+      weekNumber: Number(weekNumber),
+      reason,
+      followUpDate,
+      remarks: remarks || '',
+    });
     return npRecord;
   }
 
@@ -370,6 +413,18 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('POST', '/api/loans/requests', {
+      sectorId: sector ? sector.id : 'SEC-01',
+      cycleId: cycle.id,
+      principal: selectedPrincipal,
+      clientData: {
+        name: client.name,
+        mobile: client.mobile,
+        address: clientData.address || '',
+        occupation: clientData.occupation || '',
+      },
+      visit: { fieldNote: visit?.agentRecommendation || '' },
+    });
     return newRequest;
   }
 
@@ -390,6 +445,7 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('POST', `/api/loans/requests/${requestId}/accept`, { disbursementMode });
     return req;
   }
 
@@ -412,6 +468,10 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('POST', `/api/loans/requests/${requestId}/agent-disburse`, {
+      disbursedDate: finalDate,
+      note: disbursementNote,
+    });
     return req;
   }
 
@@ -488,6 +548,10 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('POST', `/api/loans/requests/${requestId}/approve`, {
+      disbursementMode: finalMode,
+      disbursementRef,
+    });
     return newLoan;
   }
 
@@ -508,6 +572,7 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('POST', `/api/loans/requests/${requestId}/reject`, { reason });
     return req;
   }
 
@@ -536,6 +601,12 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('POST', '/api/admin/agents', {
+      name,
+      mobile,
+      email: newAgent.email,
+      assignedSectors: assignedSectors || [],
+    });
     return newAgent;
   }
 
@@ -562,6 +633,7 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('PATCH', `/api/admin/agents/${agentId}/status`, { reason: reason || '' });
     return agent;
   }
 
@@ -586,6 +658,12 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('POST', '/api/admin/sectors', {
+      name,
+      locality: newSector.locality,
+      collectionDays: newSector.collectionDays,
+      defaultAgentId: newSector.defaultAgentId,
+    });
     return newSector;
   }
 
@@ -626,6 +704,14 @@ export class StateManager {
     });
 
     this.saveState();
+    this.syncMutation('POST', '/api/admin/cycles', {
+      name,
+      principal: p,
+      interest: i,
+      tenureWeeks: weeks,
+      weeklyEmi: emi,
+      description: newCycle.description,
+    });
     return newCycle;
   }
 
@@ -1305,6 +1391,13 @@ export class StateManager {
     };
     this.state.followUpLogs.unshift(entry);
     this.saveState();
+    this.syncMutation('POST', '/api/agent/followups', {
+      clientId,
+      loanId,
+      type: entry.type,
+      outcome: entry.outcome,
+      reasonCode: entry.reasonCode,
+    });
     return entry;
   }
 
@@ -1335,6 +1428,14 @@ export class StateManager {
       details: issue
     });
     this.saveState();
+    this.syncMutation('POST', '/api/agent/queries', {
+      agentId,
+      clientId,
+      loanId,
+      borrowerName,
+      issue,
+      deadlineDays: Number(deadlineDays || 3),
+    });
     return entry;
   }
 
@@ -1346,6 +1447,12 @@ export class StateManager {
     if (adminRemark !== undefined) q.adminRemark = adminRemark;
     if (status) q.status = status;
     this.saveState();
+    this.syncMutation('PATCH', `/api/agent/queries/${queryId}`, {
+      agentResponse,
+      actionPlan,
+      adminRemark,
+      status,
+    });
     return q;
   }
 
@@ -1377,6 +1484,13 @@ export class StateManager {
       details: `${exp.category}: ₹${numAmount.toLocaleString('en-IN')} (${exp.description})`,
     });
     this.saveState();
+    this.syncMutation('POST', '/api/agent/expenses', {
+      date: exp.date,
+      category: exp.category,
+      description: exp.description,
+      mode: exp.mode,
+      amount: exp.amount,
+    });
     return exp;
   }
 
@@ -1384,6 +1498,7 @@ export class StateManager {
     if (!Array.isArray(this.state.expenditures)) return;
     this.state.expenditures = this.state.expenditures.filter(e => e.id !== id);
     this.saveState();
+    this.syncMutation('DELETE', `/api/agent/expenses/${id}`);
   }
 
   calculateNextWeeklyDate(dateStr, daysAhead = 7) {

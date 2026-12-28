@@ -7,12 +7,14 @@ const installmentSchema = new mongoose.Schema(
     amountDue: { type: Number, required: true },
     status: {
       type: String,
-      enum: ['Upcoming', 'Due', 'Overdue', 'Paid'],
+      enum: ['Upcoming', 'Due', 'Overdue', 'Partial', 'Paid'],
       default: 'Upcoming',
     },
+    paidAmount: { type: Number, default: 0 },
     paidDate: { type: String, default: null },
     receiptNo: { type: String, default: null },
     nonPaymentReason: { type: String, default: null },
+    missedReason: { type: String, default: null },
     followUpDate: { type: String, default: null },
   },
   { _id: false }

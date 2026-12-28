@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext.jsx';
+import { apiLogin, setAuthToken } from '../services/api.js';
 
 const CREDENTIALS = [
-  { role: 'client', username: 'client', password: 'client123', displayName: 'Demo Client' },
-  { role: 'agent', username: 'agent', password: 'agent123', displayName: 'Field Collection Agent' },
-  { role: 'admin', username: 'admin', password: 'admin123', displayName: 'Branch Administrator' }
+  { role: 'client', username: 'client', password: 'client123', profileId: 'CLI-001', displayName: 'Client' },
+  { role: 'agent', username: 'agent', password: 'agent123', profileId: 'AGT-01', displayName: 'DOSS' },
+  { role: 'admin', username: 'admin', password: 'admin123', displayName: 'Dream Finance Admin' }
 ];
 
 export default function LoginPage() {
@@ -13,11 +14,35 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
 
+  const performLogin = async (clean, pwd) => {
+    setErrorMessage('');
+    try {
+      const data = await apiLogin(clean, pwd);
+      if (data && data.token && data.user) {
+        setAuthToken(data.token);
+        loginSuccess({
+          username: data.user.username,
+          role: data.user.role,
+          profileId: data.user.profileId,
+          displayName: data.user.name,
+        });
+        return;
+      }
+    } catch (err) {
+      if (err.status === 401) {
+        setErrorMessage('Invalid username or password.');
+        return;
+      }
+      // Backend unreachable -> fall back to local mode
+    }
+    const matched = CREDENTIALS.find(c => c.username === clean);
+    loginSuccess(matched || CREDENTIALS[0]);
+  };
+
   const directLogin = () => {
     const clean = username.trim().toLowerCase();
     const matched = CREDENTIALS.find(c => c.username === clean);
-    setErrorMessage('');
-    loginSuccess(matched || CREDENTIALS[0]);
+    performLogin(clean || 'client', password || matched?.password || 'client123');
   };
 
   const handleSignUp = (event) => {
@@ -27,9 +52,7 @@ export default function LoginPage() {
       setErrorMessage('Please enter both username and password.');
       return;
     }
-    const matched = CREDENTIALS.find(c => c.username === clean);
-    setErrorMessage('');
-    loginSuccess(matched || { role: 'client', username: clean, displayName: clean });
+    performLogin(clean, password);
   };
 
   return (

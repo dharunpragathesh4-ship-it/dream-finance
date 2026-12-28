@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { store } from '../store/stateManager.js';
+import { clearAuthToken, getAuthToken } from '../services/api.js';
 
 const AUTH_STORAGE_KEY = 'DREAM_FINANCE_AUTH_V1';
 
@@ -59,6 +60,9 @@ export function AppProvider({ children }) {
     const unsubscribe = store.subscribe(() => {
       setStoreVersion(v => v + 1);
     });
+    if (getAuthToken()) {
+      store.syncFromServer();
+    }
     return unsubscribe;
   }, []);
 
@@ -66,6 +70,7 @@ export function AppProvider({ children }) {
     const nextUser = {
       username: user.username,
       role: user.role,
+      profileId: user.profileId || null,
       displayName: user.displayName
     };
     try {
@@ -78,10 +83,14 @@ export function AppProvider({ children }) {
       currentUser: nextUser,
       currentRole: user.role
     });
+    if (getAuthToken()) {
+      store.syncFromServer();
+    }
     window.scrollTo(0, 0);
   }, []);
 
   const logout = useCallback(() => {
+    clearAuthToken();
     try {
       sessionStorage.removeItem(AUTH_STORAGE_KEY);
     } catch (e) {

@@ -64,6 +64,16 @@ app.use((req, res) => {
   res.sendFile(path.join(distDir, 'index.html'));
 });
 
+// Ensure DB connection on serverless requests
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+  } catch (err) {
+    console.error('[DB] Connection failed:', err.message);
+  }
+  next();
+});
+
 // Centralized API error handler
 app.use(errorHandler);
 
@@ -82,4 +92,8 @@ async function startServer() {
   });
 }
 
-startServer();
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = app;
