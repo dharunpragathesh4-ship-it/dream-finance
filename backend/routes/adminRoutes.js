@@ -1,9 +1,13 @@
 const express = require('express');
-const { Agent, Sector, LoanCycle, AuditLog } = require('../models');
+const { Agent, Sector, LoanCycle, AuditLog, BalanceLog } = require('../models');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const { asyncHandler, AppError } = require('../middleware/errorHandler');
-const { addCycleSchema, addAgentSchema, addSectorSchema } = require('../validators/schemas');
-const { getCompanyPortfolioReport } = require('../services/financeService');
+const { addCycleSchema, addAgentSchema, addSectorSchema, balanceLogSchema } = require('../validators/schemas');
+const {
+  getCompanyPortfolioReport,
+  getCompanyBalanceSheet,
+  upsertBalanceLog,
+} = require('../services/financeService');
 
 const router = express.Router();
 router.use(requireAuth);
@@ -128,6 +132,59 @@ router.get(
   asyncHandler(async (req, res) => {
     const portfolio = await getCompanyPortfolioReport();
     res.json({ portfolio });
+  })
+);
+
+router.get(
+  '/reports/balance-sheet',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const report = await getCompanyBalanceSheet({ year: req.query.year });
+    res.json(report);
+  })
+);
+
+router.get(
+  '/balance-log',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const balanceLogs = await BalanceLog.find().sort({ month: -1 }).lean();
+    res.json({ balanceLogs });
+  })
+);
+
+router.post(
+  '/balance-log',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const payload = balanceLogSchema.parse(req.body);
+    const balanceLog = await upsertBalanceLog({
+      month: payload.month,
+      notes: payload.notes,
+      actor: req.user,
+    });
+    res.status(201).json({ balanceLog });
+  })
+);
+
+router.delete(
+  '/balance-log/:month',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const deleted = await BalanceLog.findOneAndDelete({
+      $or: [{ month: req.params.month }, { balanceLogId: req.params.month }],
+    });
+    if (!deleted) throw new AppError('Balance log entry not found', 404);
+
+    await AuditLog.create({
+      user: req.user.name,
+      role: req.user.role,
+      action: 'BALANCE_LOG_DELETED',
+      entity: deleted.balanceLogId,
+      details: `Removed balance log for ${deleted.month}`,
+    });
+
+    res.json({ deleted: true, month: deleted.month });
   })
 );
 

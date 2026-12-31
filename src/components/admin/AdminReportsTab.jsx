@@ -20,6 +20,7 @@ const EXP_MODE_OPTIONS = [
 
 export default function AdminReportsTab({ state, store, selectedReportMonth, setSelectedReportMonth, showToast }) {
   const [reportView, setReportView] = useState('portfolio');
+  const [balanceYear, setBalanceYear] = useState('ALL');
   const [expMonth, setExpMonth] = useState('ALL');
   const [showExpForm, setShowExpForm] = useState(false);
   const [expDate, setExpDate] = useState(new Date().toISOString().slice(0, 10));
@@ -75,6 +76,60 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
     exportToCsv(`company-expenditures-${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
   };
 
+  const formatSignedCurrency = (val) => {
+    const num = Number(val || 0);
+    const abs = Math.abs(num).toLocaleString('en-IN');
+    return num < 0 ? `-₹${abs}` : `₹${abs}`;
+  };
+
+  const monthlyBalanceRows = report.monthlyHistory || [];
+  const balanceYears = Array.from(new Set(monthlyBalanceRows.map(m => String(m.month).slice(0, 4)))).sort((a, b) =>
+    b.localeCompare(a)
+  );
+  const filteredBalanceRows =
+    balanceYear === 'ALL'
+      ? monthlyBalanceRows
+      : monthlyBalanceRows.filter(m => String(m.month).startsWith(balanceYear));
+
+  const balanceTotals = filteredBalanceRows.reduce(
+    (acc, m) => {
+      acc.interest += Number(m.totalInterest || 0);
+      acc.expenses += Number(m.totalExpenses || 0);
+      acc.net += Number(m.netBalance || 0);
+      if (Number(m.netBalance || 0) > 0) acc.profitMonths += 1;
+      return acc;
+    },
+    { interest: 0, expenses: 0, net: 0, profitMonths: 0 }
+  );
+
+  const handleExportBalanceSheet = () => {
+    const headers = [
+      'Month',
+      'Month Code',
+      'Monthly Interest Recovered',
+      'Total Monthly Company Expenses',
+      'Net Balance (Profit/Loss)',
+      'Status',
+    ];
+    const rows = filteredBalanceRows.map(m => [
+      formatMonthLabel(m.month),
+      m.month,
+      m.totalInterest,
+      m.totalExpenses,
+      m.netBalance,
+      m.netBalance > 0 ? 'Profit' : m.netBalance < 0 ? 'Loss' : 'Break-even',
+    ]);
+    rows.push([
+      'Total',
+      balanceYear === 'ALL' ? 'All Years' : balanceYear,
+      balanceTotals.interest,
+      balanceTotals.expenses,
+      balanceTotals.net,
+      balanceTotals.net > 0 ? 'Profit' : balanceTotals.net < 0 ? 'Loss' : 'Break-even',
+    ]);
+    exportToCsv(`company-balance-sheet-${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -92,6 +147,17 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
           </button>
           <button
             type="button"
+            onClick={() => setReportView('balance_sheet')}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+              reportView === 'balance_sheet'
+                ? 'bg-[#202C24] text-white'
+                : 'bg-white text-[#496B50] border border-[#B6C9B2]'
+            }`}
+          >
+            Balance Sheet
+          </button>
+          <button
+            type="button"
             onClick={() => setReportView('expenditure')}
             className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
               reportView === 'expenditure'
@@ -103,6 +169,15 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
           </button>
         </div>
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          {reportView === 'balance_sheet' && (
+            <button
+              type="button"
+              onClick={handleExportBalanceSheet}
+              className="min-h-[38px] px-3.5 sm:px-4 py-2 bg-white border border-[#B6C9B2] text-[#202C24] text-xs sm:text-sm font-semibold rounded-[8px] cursor-pointer"
+            >
+              Export Excel
+            </button>
+          )}
           {reportView === 'expenditure' && (
             <>
               <button
@@ -131,7 +206,127 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
         </div>
       </div>
 
-      {reportView === 'expenditure' ? (
+      {reportView === 'balance_sheet' ? (
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white rounded-[16px] border border-[#B6C9B2] p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#496B50]">
+                Total Interest Recovered
+              </p>
+              <p className="mt-1.5 text-xl sm:text-2xl font-semibold text-[#496B50] tabular-nums">
+                ₹{balanceTotals.interest.toLocaleString('en-IN')}
+              </p>
+            </div>
+            <div className="bg-white rounded-[16px] border border-[#B6C9B2] p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#496B50]">
+                Total Company Expenses
+              </p>
+              <p className="mt-1.5 text-xl sm:text-2xl font-semibold text-[#202C24] tabular-nums">
+                ₹{balanceTotals.expenses.toLocaleString('en-IN')}
+              </p>
+            </div>
+            <div className="bg-white rounded-[16px] border border-[#B6C9B2] p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#496B50]">
+                Net Balance (Profit)
+              </p>
+              <p
+                className={`mt-1.5 text-xl sm:text-2xl font-semibold tabular-nums ${
+                  balanceTotals.net < 0 ? 'text-[#B93822]' : 'text-[#496B50]'
+                }`}
+              >
+                {formatSignedCurrency(balanceTotals.net)}
+              </p>
+            </div>
+            <div className="bg-white rounded-[16px] border border-[#B6C9B2] p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#496B50]">
+                Profitable Months
+              </p>
+              <p className="mt-1.5 text-xl sm:text-2xl font-semibold text-[#202C24] tabular-nums">
+                {balanceTotals.profitMonths} / {filteredBalanceRows.length}
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-[20px] border border-[#B6C9B2] overflow-hidden">
+            <div className="px-4 sm:px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-sm font-semibold text-[#202C24]">Monthly Balance Sheet (Profit &amp; Loss)</h4>
+              {balanceYears.length > 1 && (
+                <select
+                  value={balanceYear}
+                  onChange={e => setBalanceYear(e.target.value)}
+                  className="min-h-[36px] bg-white border border-[#B6C9B2] rounded-[8px] px-3 py-1 text-xs font-medium text-[#202C24]"
+                >
+                  <option value="ALL">All Years ({monthlyBalanceRows.length} Months)</option>
+                  {balanceYears.map(y => (
+                    <option key={y} value={y}>{y}</option>
+                  ))}
+                </select>
+              )}
+            </div>
+
+            {filteredBalanceRows.length === 0 ? (
+              <div className="p-10 text-center text-sm text-[#496B50]">
+                No monthly interest or expense records found yet.
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="bg-[#E8EFE5]/70 text-[#496B50] uppercase text-xs tracking-wider border-b border-[#E8EFE5]">
+                      <th className="py-3 pl-6 pr-3 text-left whitespace-nowrap">Month</th>
+                      <th className="py-3 px-3 text-right whitespace-nowrap">Monthly Interest Recovered</th>
+                      <th className="py-3 px-3 text-right whitespace-nowrap">Total Monthly Company Expenses</th>
+                      <th className="py-3 pl-3 pr-6 text-right whitespace-nowrap">Net Balance (Profit)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EFE5]">
+                    {filteredBalanceRows.map(m => {
+                      const isLoss = m.netBalance < 0;
+                      return (
+                        <tr key={m.month} className="hover:bg-[#E8EFE5]/40 transition-colors">
+                          <td className="py-3.5 pl-6 pr-3 whitespace-nowrap">
+                            <div className="font-semibold text-[#202C24]">{formatMonthLabel(m.month)}</div>
+                            <div className="text-xs text-[#496B50] tabular-nums">{m.month}</div>
+                          </td>
+                          <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-semibold text-[#496B50]">
+                            ₹{Number(m.totalInterest || 0).toLocaleString('en-IN')}
+                          </td>
+                          <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-medium text-[#202C24]">
+                            ₹{Number(m.totalExpenses || 0).toLocaleString('en-IN')}
+                          </td>
+                          <td
+                            className={`py-3.5 pl-3 pr-6 text-right whitespace-nowrap tabular-nums font-semibold ${
+                              isLoss ? 'text-[#B93822]' : 'text-[#496B50]'
+                            }`}
+                          >
+                            {formatSignedCurrency(m.netBalance)}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    <tr className="bg-[#E8EFE5]/45 border-t border-[#B6C9B2]">
+                      <td className="py-3.5 pl-6 pr-3 font-semibold text-[#202C24]">Total</td>
+                      <td className="py-3.5 px-3 text-right tabular-nums font-semibold text-[#496B50]">
+                        ₹{balanceTotals.interest.toLocaleString('en-IN')}
+                      </td>
+                      <td className="py-3.5 px-3 text-right tabular-nums font-semibold text-[#202C24]">
+                        ₹{balanceTotals.expenses.toLocaleString('en-IN')}
+                      </td>
+                      <td
+                        className={`py-3.5 pl-3 pr-6 text-right tabular-nums font-semibold ${
+                          balanceTotals.net < 0 ? 'text-[#B93822]' : 'text-[#496B50]'
+                        }`}
+                      >
+                        {formatSignedCurrency(balanceTotals.net)}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : reportView === 'expenditure' ? (
         <div className="space-y-5">
           {showExpForm && (
             <form

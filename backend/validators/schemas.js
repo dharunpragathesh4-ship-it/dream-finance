@@ -110,6 +110,11 @@ const expenditureSchema = z.object({
   amount: z.number().positive(),
 });
 
+const balanceLogSchema = z.object({
+  month: z.string().regex(/^\d{4}-\d{2}$/, 'Month must be in YYYY-MM format'),
+  notes: z.string().max(500).optional().default(''),
+});
+
 module.exports = {
   loginSchema,
   collectEmiSchema,
@@ -123,4 +128,5 @@ module.exports = {
   followUpSchema,
   agentQuerySchema,
   expenditureSchema,
+  balanceLogSchema,
 };

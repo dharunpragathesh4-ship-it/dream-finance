@@ -103,6 +103,19 @@ const expenditureSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+const balanceLogSchema = new mongoose.Schema(
+  {
+    balanceLogId: { type: String, required: true, unique: true, index: true },
+    month: { type: String, required: true, unique: true, index: true }, // YYYY-MM
+    monthlyInterestRecovered: { type: Number, required: true, default: 0 },
+    totalMonthlyExpenses: { type: Number, required: true, default: 0 },
+    netBalance: { type: Number, required: true, default: 0 },
+    notes: { type: String, default: '', trim: true },
+    recordedBy: { type: String, default: 'Administrator' },
+  },
+  { timestamps: true }
+);
+
 module.exports = {
   FollowUpLog: mongoose.model('FollowUpLog', followUpLogSchema),
   AgentQuery: mongoose.model('AgentQuery', agentQuerySchema),
@@ -111,4 +124,5 @@ module.exports = {
   NonPayment: mongoose.model('NonPayment', nonPaymentSchema),
   ReassignmentHistory: mongoose.model('ReassignmentHistory', reassignmentHistorySchema),
   Expenditure: mongoose.model('Expenditure', expenditureSchema),
+  BalanceLog: mongoose.model('BalanceLog', balanceLogSchema),
 };

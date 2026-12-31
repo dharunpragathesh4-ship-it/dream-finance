@@ -14,6 +14,7 @@ const {
   AgentQuery,
   AuditLog,
   Expenditure,
+  BalanceLog,
 } = require('../models');
 const { requireAuth } = require('../middleware/auth');
 const { asyncHandler } = require('../middleware/errorHandler');
@@ -55,6 +56,7 @@ router.get(
       queryDocs,
       auditDocs,
       expenditureDocs,
+      balanceLogDocs,
     ] = await Promise.all([
       AppSetting.findOne({ key: 'default' }).lean(),
       Sector.find().sort({ sectorId: 1 }).lean(),
@@ -74,6 +76,7 @@ router.get(
       isClient
         ? Promise.resolve([])
         : Expenditure.find(isAgent ? { agentId: req.user.profileId } : {}).sort({ date: -1, createdAt: -1 }).lean(),
+      req.user.role === 'admin' ? BalanceLog.find().sort({ month: -1 }).lean() : Promise.resolve([]),
     ]);
 
     const clientMap = new Map(clientDocs.map(c => [c.clientId, c]));
@@ -302,6 +305,17 @@ router.get(
       submittedBy: e.submittedBy || 'Administrator',
     }));
 
+    const balanceLogs = balanceLogDocs.map(b => ({
+      id: b.balanceLogId,
+      month: b.month,
+      monthlyInterestRecovered: b.monthlyInterestRecovered,
+      totalMonthlyExpenses: b.totalMonthlyExpenses,
+      netBalance: b.netBalance,
+      notes: b.notes || '',
+      recordedBy: b.recordedBy || 'Administrator',
+      updatedAt: b.updatedAt,
+    }));
+
     res.json({
       settings: settingsDoc || {},
       sectors,
@@ -317,6 +331,7 @@ router.get(
       agentQueryLog,
       auditLog: auditDocs,
       expenditures,
+      balanceLogs,
     });
   })
 );

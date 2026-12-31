@@ -14,6 +14,7 @@ const {
   NonPayment,
   ReassignmentHistory,
   Expenditure,
+  BalanceLog,
 } = require('./Operations');
 
 module.exports = {
@@ -32,4 +33,5 @@ module.exports = {
   NonPayment,
   ReassignmentHistory,
   Expenditure,
+  BalanceLog,
 };

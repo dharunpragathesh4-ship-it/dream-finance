@@ -879,7 +879,9 @@ export class StateManager {
       totalCollected: cyclesData.reduce((acc, c) => acc + c.totalEmiCollected, 0),
       totalOutstandingPrincipal: cyclesData.reduce((acc, c) => acc + c.outstandingPrincipal, 0),
       totalOutstandingInterest: cyclesData.reduce((acc, c) => acc + c.outstandingInterest, 0),
-      grandTotalOutstanding: 0
+      grandTotalOutstanding: 0,
+      totalExpenses: 0,
+      netBalance: 0
     };
     overall.grandTotalOutstanding = overall.totalOutstandingPrincipal + overall.totalOutstandingInterest;
 
@@ -928,7 +930,10 @@ export class StateManager {
           installmentsCount: 0,
           disbursedCount: 0,
           disbursedAmount: 0,
-          closedCount: 0
+          closedCount: 0,
+          totalExpenses: 0,
+          expenseCount: 0,
+          netBalance: 0
         };
       }
       return monthMap[key];
@@ -983,6 +988,23 @@ export class StateManager {
       }
     });
 
+    (this.state.expenditures || []).forEach(exp => {
+      const m = ensureMonth(exp.date);
+      const amt = Number(exp.amount || 0);
+      if (m && Number.isFinite(amt)) {
+        m.totalExpenses += amt;
+        m.expenseCount++;
+      }
+      if (Number.isFinite(amt)) {
+        overall.totalExpenses += amt;
+      }
+    });
+
+    Object.values(monthMap).forEach(m => {
+      m.netBalance = m.totalInterest - m.totalExpenses;
+    });
+    overall.netBalance = overall.totalInterest - overall.totalExpenses;
+
     const monthlyHistory = Object.values(monthMap).sort((a, b) => b.month.localeCompare(a.month));
     const availableMonths = monthlyHistory.map(m => m.month);
     const activeMonthKey = (selectedMonth && monthMap[selectedMonth]) ? selectedMonth : (availableMonths[0] || new Date().toISOString().slice(0, 7));
@@ -998,7 +1020,10 @@ export class StateManager {
       installmentsCount: 0,
       disbursedCount: 0,
       disbursedAmount: 0,
-      closedCount: 0
+      closedCount: 0,
+      totalExpenses: 0,
+      expenseCount: 0,
+      netBalance: 0
     };
 
     const currentMonthCycles = this.state.loanCycles.map(cycle => {

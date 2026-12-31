@@ -8,6 +8,8 @@ const {
   Receipt,
   Agent,
   AuditLog,
+  Expenditure,
+  BalanceLog,
 } = require('../models');
 const { AppError } = require('../middleware/errorHandler');
 
@@ -247,9 +249,130 @@ async function getCompanyPortfolioReport() {
   return rows;
 }
 
+async function getCompanyBalanceSheet({ year } = {}) {
+  const [loans, expenditures, balanceLogs] = await Promise.all([
+    Loan.find({}, 'interest totalPayable schedule status disbursedDate').lean(),
+    Expenditure.find({}, 'date amount').lean(),
+    BalanceLog.find().sort({ month: -1 }).lean(),
+  ]);
+
+  const monthMap = new Map();
+  const ensureMonth = (dateStr) => {
+    if (!dateStr || typeof dateStr !== 'string' || dateStr.length < 7) return null;
+    const key = dateStr.slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(key)) return null;
+    if (!monthMap.has(key)) {
+      monthMap.set(key, {
+        month: key,
+        monthlyInterestRecovered: 0,
+        totalMonthlyExpenses: 0,
+        netBalance: 0,
+        expenseCount: 0,
+      });
+    }
+    return monthMap.get(key);
+  };
+
+  for (const loan of loans) {
+    const interestRatio = loan.totalPayable > 0 ? Number(loan.interest || 0) / Number(loan.totalPayable) : 0;
+    if (Array.isArray(loan.schedule) && loan.schedule.length > 0) {
+      for (const inst of loan.schedule) {
+        if (inst.status === 'Paid' && inst.paidDate) {
+          const entry = ensureMonth(inst.paidDate);
+          if (entry) {
+            const paidAmt = Number(inst.paidAmount || inst.amountDue || 0);
+            entry.monthlyInterestRecovered += Math.round(paidAmt * interestRatio);
+          }
+        }
+      }
+    } else if (loan.status === 'Closed' && loan.disbursedDate) {
+      const entry = ensureMonth(loan.disbursedDate);
+      if (entry) {
+        entry.monthlyInterestRecovered += Number(loan.interest || 0);
+      }
+    }
+  }
+
+  for (const exp of expenditures) {
+    const entry = ensureMonth(exp.date);
+    const amt = Number(exp.amount || 0);
+    if (entry && Number.isFinite(amt)) {
+      entry.totalMonthlyExpenses += amt;
+      entry.expenseCount += 1;
+    }
+  }
+
+  let months = Array.from(monthMap.values())
+    .map((m) => ({
+      ...m,
+      netBalance: m.monthlyInterestRecovered - m.totalMonthlyExpenses,
+    }))
+    .sort((a, b) => b.month.localeCompare(a.month));
+
+  if (year && /^\d{4}$/.test(String(year))) {
+    months = months.filter((m) => m.month.startsWith(String(year)));
+  }
+
+  const totals = months.reduce(
+    (acc, m) => {
+      acc.totalInterestRecovered += m.monthlyInterestRecovered;
+      acc.totalCompanyExpenses += m.totalMonthlyExpenses;
+      acc.netBalance += m.netBalance;
+      if (m.netBalance > 0) acc.profitableMonths += 1;
+      return acc;
+    },
+    {
+      totalInterestRecovered: 0,
+      totalCompanyExpenses: 0,
+      netBalance: 0,
+      profitableMonths: 0,
+      totalMonths: months.length,
+    }
+  );
+
+  return { months, totals, balanceLogs };
+}
+
+async function upsertBalanceLog({ month, notes = '', actor }) {
+  const { months } = await getCompanyBalanceSheet();
+  const matched = months.find((m) => m.month === month) || {
+    month,
+    monthlyInterestRecovered: 0,
+    totalMonthlyExpenses: 0,
+    netBalance: 0,
+  };
+
+  const balanceLogId = `BAL-${month}`;
+  const balanceLog = await BalanceLog.findOneAndUpdate(
+    { month },
+    {
+      balanceLogId,
+      month,
+      monthlyInterestRecovered: matched.monthlyInterestRecovered,
+      totalMonthlyExpenses: matched.totalMonthlyExpenses,
+      netBalance: matched.netBalance,
+      notes,
+      recordedBy: actor?.name || 'Administrator',
+    },
+    { upsert: true, new: true, setDefaultsOnInsert: true }
+  );
+
+  await AuditLog.create({
+    user: actor?.name || 'Administrator',
+    role: actor?.role || 'admin',
+    action: 'BALANCE_LOG_SAVED',
+    entity: balanceLogId,
+    details: `${month}: Interest ₹${matched.monthlyInterestRecovered} - Expenses ₹${matched.totalMonthlyExpenses} = Net ₹${matched.netBalance}`,
+  });
+
+  return balanceLog;
+}
+
 module.exports = {
   generateSchedule,
   recordCollection,
   approveLoanRequest,
   getCompanyPortfolioReport,
+  getCompanyBalanceSheet,
+  upsertBalanceLog,
 };
