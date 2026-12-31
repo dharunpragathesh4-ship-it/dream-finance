@@ -19,6 +19,9 @@ export class StateManager {
         if (!Array.isArray(parsed.reassignmentHistory)) parsed.reassignmentHistory = JSON.parse(JSON.stringify(INITIAL_DATA.reassignmentHistory || []));
         if (!Array.isArray(parsed.agentQueryLog)) parsed.agentQueryLog = JSON.parse(JSON.stringify(INITIAL_DATA.agentQueryLog || []));
         if (!Array.isArray(parsed.expenditures)) parsed.expenditures = [];
+        if (!Array.isArray(parsed.capitalRecords)) parsed.capitalRecords = [];
+        if (!Array.isArray(parsed.badDebtRecords)) parsed.badDebtRecords = [];
+        if (!Array.isArray(parsed.financialReports)) parsed.financialReports = [];
         if (Array.isArray(parsed.clients)) {
           parsed.clients.forEach(c => {
             if (!c.referredByAgentId) {
@@ -60,6 +63,9 @@ export class StateManager {
           ...JSON.parse(JSON.stringify(INITIAL_DATA)),
           ...serverState,
           expenditures: Array.isArray(serverState.expenditures) ? serverState.expenditures : [],
+          capitalRecords: Array.isArray(serverState.capitalRecords) ? serverState.capitalRecords : [],
+          badDebtRecords: Array.isArray(serverState.badDebtRecords) ? serverState.badDebtRecords : [],
+          financialReports: Array.isArray(serverState.financialReports) ? serverState.financialReports : [],
         };
         this.initSchedulesIfNeeded();
         this.saveState();
@@ -1524,6 +1530,511 @@ export class StateManager {
     this.state.expenditures = this.state.expenditures.filter(e => e.id !== id);
     this.saveState();
     this.syncMutation('DELETE', `/api/agent/expenses/${id}`);
+  }
+
+  getFinancialYearFromDate(dateStr) {
+    if (!dateStr || typeof dateStr !== 'string' || dateStr.length < 7) return '';
+    const year = Number(dateStr.slice(0, 4));
+    const month = Number(dateStr.slice(5, 7));
+    if (!Number.isFinite(year) || !Number.isFinite(month)) return '';
+    const startYear = month >= 4 ? year : year - 1;
+    return `${startYear}-${String((startYear + 1) % 100).padStart(2, '0')}`;
+  }
+
+  getFinancialYearBounds(fy) {
+    const match = /^(\d{4})-(\d{2})$/.exec(String(fy || ''));
+    if (!match) return null;
+    const startYear = Number(match[1]);
+    return {
+      startDate: `${startYear}-04-01`,
+      endDate: `${startYear + 1}-03-31`,
+    };
+  }
+
+  extractInterestEvents() {
+    const receipts = this.state.receipts || [];
+    const loans = this.state.loans || [];
+    const events = [];
+    const seenReceiptNos = new Set();
+
+    receipts.forEach(r => {
+      const receiptNo = r.receiptNumber || r.receiptNo;
+      if (receiptNo) seenReceiptNos.add(receiptNo);
+      const date = r.collectedDate || r.date;
+      const interest = Number(r.interestPart ?? r.interestComponent ?? r.interestPaid ?? 0);
+      if (date && Number.isFinite(interest) && interest > 0) {
+        events.push({ date: String(date).slice(0, 10), interest });
+      }
+    });
+
+    loans.forEach(loan => {
+      const totalRepay = Number(loan.totalRepayable || loan.totalPayable || 0);
+      const interestRatio = totalRepay > 0 ? Number(loan.interest || 0) / totalRepay : 0;
+
+      if (Array.isArray(loan.schedule) && loan.schedule.length > 0) {
+        loan.schedule.forEach(inst => {
+          if (inst.status === 'Paid' && inst.paidDate) {
+            if (inst.receiptNumber && seenReceiptNos.has(inst.receiptNumber)) return;
+            if (inst.receiptNo && seenReceiptNos.has(inst.receiptNo)) return;
+            const explicitI = inst.interest != null ? Number(inst.interest) : null;
+            const paidAmt = Number(inst.paidAmount || inst.amountDue || inst.emi || 0);
+            const interest = explicitI != null && Number.isFinite(explicitI)
+              ? explicitI
+              : Math.round(paidAmt * interestRatio);
+            if (interest > 0) {
+              events.push({ date: String(inst.paidDate).slice(0, 10), interest });
+            }
+          }
+        });
+      } else if (loan.status === 'Closed') {
+        const hasLoanReceipts = receipts.some(r => r.loanId === (loan.id || loan.loanId));
+        if (!hasLoanReceipts) {
+          const refDate = loan.closureDate || loan.disbursedDate;
+          const interest = Number(loan.paidInterest ?? loan.interest ?? 0);
+          if (refDate && interest > 0) {
+            events.push({ date: String(refDate).slice(0, 10), interest });
+          }
+        }
+      }
+    });
+
+    return events;
+  }
+
+  getAnnualCapitalProfitability({ financialYear, startDate, endDate } = {}) {
+    const capitalRecords = (this.state.capitalRecords || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const loans = this.state.loans || [];
+    const interestEvents = this.extractInterestEvents();
+    const history = (this.state.financialReports || [])
+      .filter(r => r.reportType === 'ANNUAL_CAPITAL')
+      .slice()
+      .sort((a, b) => String(b.periodKey).localeCompare(String(a.periodKey)));
+
+    const fySet = new Set();
+    capitalRecords.forEach(c => {
+      const fy = c.financialYear || this.getFinancialYearFromDate(c.date);
+      if (fy) fySet.add(fy);
+    });
+    loans.forEach(l => {
+      const fy = this.getFinancialYearFromDate(l.disbursedDate);
+      if (fy) fySet.add(fy);
+    });
+    interestEvents.forEach(e => {
+      const fy = this.getFinancialYearFromDate(e.date);
+      if (fy) fySet.add(fy);
+    });
+    const currentFy = this.getFinancialYearFromDate(new Date().toISOString().slice(0, 10));
+    if (currentFy) fySet.add(currentFy);
+
+    const availableFinancialYears = Array.from(fySet).sort((a, b) => b.localeCompare(a));
+
+    const computeForBounds = (b) => {
+      const manualCapital = capitalRecords
+        .filter(c => c.date <= b.endDate)
+        .reduce((sum, c) => sum + (c.type === 'Withdrawal' ? -Number(c.amount || 0) : Number(c.amount || 0)), 0);
+
+      const disbursedCapital = loans
+        .filter(l => !l.disbursedDate || l.disbursedDate <= b.endDate)
+        .reduce((sum, l) => sum + Number(l.principal || 0), 0);
+
+      const totalCapital = Math.max(0, manualCapital > 0 ? manualCapital : disbursedCapital);
+      const interestRecovered12M = interestEvents
+        .filter(e => e.date >= b.startDate && e.date <= b.endDate)
+        .reduce((sum, e) => sum + Number(e.interest || 0), 0);
+
+      const annualInterestReturnPct = totalCapital > 0
+        ? Number(((interestRecovered12M / totalCapital) * 100).toFixed(2))
+        : 0;
+
+      return { totalCapital, interestRecovered12M, annualInterestReturnPct };
+    };
+
+    const yearlyRows = availableFinancialYears.map(fy => {
+      const b = this.getFinancialYearBounds(fy);
+      return {
+        financialYear: fy,
+        startDate: b.startDate,
+        endDate: b.endDate,
+        ...computeForBounds(b),
+      };
+    });
+
+    const activeFy = financialYear && availableFinancialYears.includes(financialYear)
+      ? financialYear
+      : (availableFinancialYears[0] || currentFy);
+
+    const bounds = (startDate && endDate)
+      ? { startDate, endDate }
+      : (this.getFinancialYearBounds(activeFy) || {
+          startDate: `${new Date().getFullYear()}-04-01`,
+          endDate: `${new Date().getFullYear() + 1}-03-31`,
+        });
+
+    const activeMetrics = computeForBounds(bounds);
+
+    return {
+      selectedFinancialYear: activeFy,
+      startDate: bounds.startDate,
+      endDate: bounds.endDate,
+      availableFinancialYears,
+      totalCapital: activeMetrics.totalCapital,
+      interestRecovered12M: activeMetrics.interestRecovered12M,
+      annualInterestReturnPct: activeMetrics.annualInterestReturnPct,
+      yearlyRows,
+      capitalRecords,
+      history,
+    };
+  }
+
+  extractOverdueBadDebtLosses() {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayMs = new Date(todayStr).getTime();
+    const msPerDay = 86400000;
+    const loans = this.state.loans || [];
+    const badDebtRecords = this.state.badDebtRecords || [];
+    const seenLoanIds = new Set();
+    const overdueLosses = [];
+
+    badDebtRecords.forEach(bd => {
+      if (seenLoanIds.has(bd.loanId)) return;
+      seenLoanIds.add(bd.loanId);
+      overdueLosses.push({
+        id: bd.id,
+        loanId: bd.loanId,
+        clientName: bd.clientName || bd.clientId,
+        recognizedDate: bd.recognizedDate,
+        financialYear: bd.financialYear || this.getFinancialYearFromDate(bd.recognizedDate),
+        daysOverdue: 0,
+        overdueInstallments: 0,
+        amount: Number(bd.amount || 0),
+        reason: bd.reason || 'Recognized Bad Debt',
+      });
+    });
+
+    loans.forEach(loan => {
+      const lid = loan.id || loan.loanId;
+      if (seenLoanIds.has(lid) || loan.status === 'Closed') return;
+
+      let overdueAmount = 0;
+      let overdueInstallments = 0;
+      let maxDaysOverdue = 0;
+      let earliestOverdueDate = '';
+
+      if (Array.isArray(loan.schedule) && loan.schedule.length > 0) {
+        loan.schedule.forEach(inst => {
+          if (inst.status === 'Paid') return;
+          if (inst.dueDate && inst.dueDate < todayStr) {
+            const dueAmt = Number(inst.emi ?? inst.amountDue ?? loan.weeklyEmi ?? 0);
+            const paidAmt = Number(inst.paidAmount || 0);
+            const unpaid = Math.max(0, dueAmt - paidAmt);
+            if (unpaid > 0) {
+              overdueAmount += unpaid;
+              overdueInstallments += 1;
+              const days = Math.floor((todayMs - new Date(inst.dueDate).getTime()) / msPerDay);
+              if (days > maxDaysOverdue) maxDaysOverdue = days;
+              if (!earliestOverdueDate || inst.dueDate < earliestOverdueDate) {
+                earliestOverdueDate = inst.dueDate;
+              }
+            }
+          }
+        });
+      }
+
+      if (overdueAmount > 0) {
+        seenLoanIds.add(lid);
+        overdueLosses.push({
+          id: `OD-${lid}`,
+          loanId: lid,
+          clientName: loan.clientName || loan.clientId,
+          recognizedDate: earliestOverdueDate,
+          financialYear: this.getFinancialYearFromDate(earliestOverdueDate),
+          daysOverdue: maxDaysOverdue,
+          overdueInstallments,
+          amount: overdueAmount,
+          reason: `${overdueInstallments} overdue EMI(s) · ${maxDaysOverdue}d overdue`,
+        });
+      }
+    });
+
+    return overdueLosses.sort((a, b) => String(b.recognizedDate).localeCompare(String(a.recognizedDate)));
+  }
+
+  getNetProfitReport({ periodType = 'Monthly', financialYear = 'ALL', startDate = '', endDate = '' } = {}) {
+    const validPeriodType = ['Monthly', 'Quarterly', 'Yearly', 'FY'].includes(periodType) ? periodType : 'Monthly';
+    const interestEvents = this.extractInterestEvents();
+    const expenditures = this.state.expenditures || [];
+    const badDebtRecords = this.extractOverdueBadDebtLosses();
+    const history = (this.state.financialReports || [])
+      .filter(r => r.reportType === 'NET_PROFIT')
+      .slice()
+      .sort((a, b) => String(b.periodKey).localeCompare(String(a.periodKey)));
+
+    const fyBounds = financialYear && financialYear !== 'ALL' ? this.getFinancialYearBounds(financialYear) : null;
+    const inRange = (d) => {
+      if (!d) return false;
+      if (startDate && d < startDate) return false;
+      if (endDate && d > endDate) return false;
+      if (fyBounds && (d < fyBounds.startDate || d > fyBounds.endDate)) return false;
+      return true;
+    };
+
+    const getPeriodKey = (d) => {
+      if (!d || d.length < 7) return null;
+      const y = d.slice(0, 4);
+      const m = Number(d.slice(5, 7));
+      if (validPeriodType === 'Monthly') return d.slice(0, 7);
+      if (validPeriodType === 'Quarterly') return `${y}-Q${Math.ceil(m / 3)}`;
+      if (validPeriodType === 'Yearly') return y;
+      return this.getFinancialYearFromDate(d);
+    };
+
+    const fySet = new Set();
+    interestEvents.forEach(e => { const fy = this.getFinancialYearFromDate(e.date); if (fy) fySet.add(fy); });
+    expenditures.forEach(e => { const fy = this.getFinancialYearFromDate(e.date); if (fy) fySet.add(fy); });
+    badDebtRecords.forEach(b => { const fy = this.getFinancialYearFromDate(b.recognizedDate); if (fy) fySet.add(fy); });
+    const availableFinancialYears = Array.from(fySet).sort((a, b) => b.localeCompare(a));
+
+    const bucketMap = new Map();
+    const ensureBucket = (d) => {
+      const key = getPeriodKey(d);
+      if (!key) return null;
+      if (!bucketMap.has(key)) {
+        bucketMap.set(key, {
+          periodKey: key,
+          interestRecovered: 0,
+          totalCompanyExpenses: 0,
+          badDebtLosses: 0,
+          netProfit: 0,
+        });
+      }
+      return bucketMap.get(key);
+    };
+
+    interestEvents.forEach(ev => {
+      if (!inRange(ev.date)) return;
+      const b = ensureBucket(ev.date);
+      if (b) b.interestRecovered += Number(ev.interest || 0);
+    });
+
+    expenditures.forEach(exp => {
+      if (!inRange(exp.date)) return;
+      const b = ensureBucket(exp.date);
+      if (b) b.totalCompanyExpenses += Number(exp.amount || 0);
+    });
+
+    const filteredBadDebtRecords = badDebtRecords.filter(bd => inRange(bd.recognizedDate));
+    filteredBadDebtRecords.forEach(bd => {
+      const b = ensureBucket(bd.recognizedDate);
+      if (b) b.badDebtLosses += Number(bd.amount || 0);
+    });
+
+    const rows = Array.from(bucketMap.values())
+      .map(r => ({
+        ...r,
+        netProfit: r.interestRecovered - r.totalCompanyExpenses - r.badDebtLosses,
+      }))
+      .sort((a, b) => b.periodKey.localeCompare(a.periodKey));
+
+    const summary = rows.reduce(
+      (acc, r) => {
+        acc.totalInterestRecovered += r.interestRecovered;
+        acc.totalCompanyExpenses += r.totalCompanyExpenses;
+        acc.badDebtLosses += r.badDebtLosses;
+        acc.netProfit += r.netProfit;
+        return acc;
+      },
+      {
+        totalInterestRecovered: 0,
+        totalCompanyExpenses: 0,
+        badDebtLosses: 0,
+        netProfit: 0,
+      }
+    );
+
+    return {
+      periodType: validPeriodType,
+      financialYear,
+      startDate,
+      endDate,
+      availableFinancialYears,
+      summary,
+      rows,
+      badDebtRecords: filteredBadDebtRecords,
+      history,
+    };
+  }
+
+  addCapitalRecord({ date, type = 'Infusion', amount, source = 'Owner Capital', notes = '' }) {
+    const numAmount = Number(amount);
+    if (!Number.isFinite(numAmount) || numAmount <= 0) {
+      throw new Error('Capital amount must be greater than 0.');
+    }
+    const cleanDate = date || new Date().toISOString().slice(0, 10);
+    const financialYear = this.getFinancialYearFromDate(cleanDate);
+    if (!financialYear) throw new Error('Invalid date.');
+
+    if (!Array.isArray(this.state.capitalRecords)) this.state.capitalRecords = [];
+    const record = {
+      id: `CAP-${Date.now().toString().slice(-6)}`,
+      date: cleanDate,
+      financialYear,
+      type,
+      amount: numAmount,
+      source: (source || '').trim() || 'Owner Capital',
+      notes: (notes || '').trim(),
+      recordedBy: 'Administrator',
+    };
+    this.state.capitalRecords.unshift(record);
+    this.logAudit({
+      user: 'Administrator',
+      role: 'Administrator',
+      action: 'CAPITAL_RECORD_ADDED',
+      entity: record.id,
+      details: `${type} ₹${numAmount.toLocaleString('en-IN')} (${record.source})`,
+    });
+    this.saveState();
+    this.syncMutation('POST', '/api/admin/capital', {
+      date: record.date,
+      type: record.type,
+      amount: record.amount,
+      source: record.source,
+      notes: record.notes,
+    });
+    return record;
+  }
+
+  deleteCapitalRecord(id) {
+    if (!Array.isArray(this.state.capitalRecords)) return;
+    this.state.capitalRecords = this.state.capitalRecords.filter(c => c.id !== id);
+    this.saveState();
+    this.syncMutation('DELETE', `/api/admin/capital/${id}`);
+  }
+
+  addBadDebtRecord({ loanId, recognizedDate, amount, reason }) {
+    const numAmount = Number(amount);
+    if (!loanId) throw new Error('Loan ID is required.');
+    if (!Number.isFinite(numAmount) || numAmount <= 0) {
+      throw new Error('Bad debt amount must be greater than 0.');
+    }
+    const cleanReason = (reason || '').trim();
+    if (cleanReason.length < 2) throw new Error('Reason is required.');
+
+    if (!Array.isArray(this.state.badDebtRecords)) this.state.badDebtRecords = [];
+    if (this.state.badDebtRecords.some(b => b.loanId === loanId)) {
+      throw new Error(`Bad debt already recognized for loan ${loanId}.`);
+    }
+    const loan = (this.state.loans || []).find(l => l.id === loanId || l.loanId === loanId);
+    if (!loan) throw new Error(`Loan ${loanId} not found.`);
+
+    const cleanDate = recognizedDate || new Date().toISOString().slice(0, 10);
+    const record = {
+      id: `BD-${Date.now().toString().slice(-6)}`,
+      loanId,
+      clientId: loan.clientId,
+      recognizedDate: cleanDate,
+      financialYear: this.getFinancialYearFromDate(cleanDate),
+      amount: numAmount,
+      reason: cleanReason,
+      recordedBy: 'Administrator',
+    };
+    this.state.badDebtRecords.unshift(record);
+    this.logAudit({
+      user: 'Administrator',
+      role: 'Administrator',
+      action: 'BAD_DEBT_RECOGNIZED',
+      entity: record.id,
+      details: `Loan ${loanId}: ₹${numAmount.toLocaleString('en-IN')} (${cleanReason})`,
+    });
+    this.saveState();
+    this.syncMutation('POST', '/api/admin/bad-debt', {
+      loanId: record.loanId,
+      recognizedDate: record.recognizedDate,
+      amount: record.amount,
+      reason: record.reason,
+    });
+    return record;
+  }
+
+  deleteBadDebtRecord(id) {
+    if (!Array.isArray(this.state.badDebtRecords)) return;
+    this.state.badDebtRecords = this.state.badDebtRecords.filter(b => b.id !== id);
+    this.saveState();
+    this.syncMutation('DELETE', `/api/admin/bad-debt/${id}`);
+  }
+
+  saveFinancialReportSnapshot({ reportType, periodType, periodKey, startDate = '', endDate = '', notes = '' }) {
+    if (!Array.isArray(this.state.financialReports)) this.state.financialReports = [];
+    let metrics;
+    if (reportType === 'ANNUAL_CAPITAL') {
+      const cap = this.getAnnualCapitalProfitability({
+        financialYear: periodType === 'FY' ? periodKey : undefined,
+        startDate: startDate || undefined,
+        endDate: endDate || undefined,
+      });
+      metrics = {
+        startDate: cap.startDate,
+        endDate: cap.endDate,
+        totalCapital: cap.totalCapital,
+        interestRecovered: cap.interestRecovered12M,
+        annualInterestReturnPct: cap.annualInterestReturnPct,
+        totalCompanyExpenses: 0,
+        badDebtLosses: 0,
+        netProfit: 0,
+      };
+    } else {
+      const np = this.getNetProfitReport({
+        periodType,
+        financialYear: periodType === 'FY' ? periodKey : 'ALL',
+        startDate,
+        endDate,
+      });
+      const row = np.rows.find(r => r.periodKey === periodKey);
+      metrics = {
+        startDate,
+        endDate,
+        totalCapital: 0,
+        interestRecovered: row ? row.interestRecovered : np.summary.totalInterestRecovered,
+        annualInterestReturnPct: 0,
+        totalCompanyExpenses: row ? row.totalCompanyExpenses : np.summary.totalCompanyExpenses,
+        badDebtLosses: row ? row.badDebtLosses : np.summary.badDebtLosses,
+        netProfit: row ? row.netProfit : np.summary.netProfit,
+      };
+    }
+
+    const report = {
+      id: `REP-${reportType === 'ANNUAL_CAPITAL' ? 'CAP' : 'NP'}-${periodKey}`,
+      reportType,
+      periodType,
+      periodKey,
+      ...metrics,
+      notes: (notes || '').trim(),
+      generatedBy: 'Administrator',
+      updatedAt: new Date().toISOString(),
+    };
+
+    const idx = this.state.financialReports.findIndex(
+      r => r.reportType === reportType && r.periodType === periodType && r.periodKey === periodKey
+    );
+    if (idx >= 0) this.state.financialReports[idx] = report;
+    else this.state.financialReports.unshift(report);
+
+    this.logAudit({
+      user: 'Administrator',
+      role: 'Administrator',
+      action: 'FINANCIAL_REPORT_SAVED',
+      entity: report.id,
+      details: `Saved ${reportType} (${periodType}: ${periodKey})`,
+    });
+    this.saveState();
+    this.syncMutation('POST', '/api/admin/reports/snapshot', {
+      reportType,
+      periodType,
+      periodKey,
+      startDate,
+      endDate,
+      notes,
+    });
+    return report;
   }
 
   calculateNextWeeklyDate(dateStr, daysAhead = 7) {

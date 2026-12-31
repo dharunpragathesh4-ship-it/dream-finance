@@ -15,6 +15,9 @@ const {
   ReassignmentHistory,
   Expenditure,
   BalanceLog,
+  CapitalRecord,
+  BadDebtRecord,
+  FinancialReport,
 } = require('./Operations');
 
 module.exports = {
@@ -34,4 +37,7 @@ module.exports = {
   ReassignmentHistory,
   Expenditure,
   BalanceLog,
+  CapitalRecord,
+  BadDebtRecord,
+  FinancialReport,
 };

@@ -1,12 +1,36 @@
 const express = require('express');
-const { Agent, Sector, LoanCycle, AuditLog, BalanceLog } = require('../models');
+const {
+  Agent,
+  Sector,
+  LoanCycle,
+  AuditLog,
+  BalanceLog,
+  CapitalRecord,
+  BadDebtRecord,
+  FinancialReport,
+} = require('../models');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const { asyncHandler, AppError } = require('../middleware/errorHandler');
-const { addCycleSchema, addAgentSchema, addSectorSchema, balanceLogSchema } = require('../validators/schemas');
+const {
+  addCycleSchema,
+  addAgentSchema,
+  addSectorSchema,
+  balanceLogSchema,
+  capitalRecordSchema,
+  badDebtSchema,
+  financialReportSnapshotSchema,
+} = require('../validators/schemas');
 const {
   getCompanyPortfolioReport,
   getCompanyBalanceSheet,
   upsertBalanceLog,
+  getAnnualCapitalProfitability,
+  getNetProfitReport,
+  createCapitalRecord,
+  deleteCapitalRecord,
+  createBadDebtRecord,
+  deleteBadDebtRecord,
+  saveFinancialReportSnapshot,
 } = require('../services/financeService');
 
 const router = express.Router();
@@ -185,6 +209,115 @@ router.delete(
     });
 
     res.json({ deleted: true, month: deleted.month });
+  })
+);
+
+router.get(
+  '/reports/capital-profitability',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const report = await getAnnualCapitalProfitability({
+      financialYear: req.query.financialYear,
+      startDate: req.query.startDate,
+      endDate: req.query.endDate,
+    });
+    res.json(report);
+  })
+);
+
+router.get(
+  '/reports/net-profit',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const report = await getNetProfitReport({
+      periodType: req.query.periodType,
+      financialYear: req.query.financialYear,
+      startDate: req.query.startDate,
+      endDate: req.query.endDate,
+    });
+    res.json(report);
+  })
+);
+
+router.get(
+  '/reports/history',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const filter = req.query.reportType ? { reportType: req.query.reportType } : {};
+    const reports = await FinancialReport.find(filter).sort({ periodKey: -1, createdAt: -1 }).lean();
+    res.json({ reports });
+  })
+);
+
+router.post(
+  '/reports/snapshot',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const payload = financialReportSnapshotSchema.parse(req.body);
+    const report = await saveFinancialReportSnapshot({ ...payload, actor: req.user });
+    res.status(201).json({ report });
+  })
+);
+
+router.get(
+  '/capital',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const capitalRecords = await CapitalRecord.find().sort({ date: -1, createdAt: -1 }).lean();
+    res.json({ capitalRecords });
+  })
+);
+
+router.post(
+  '/capital',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const payload = capitalRecordSchema.parse({
+      ...req.body,
+      amount: Number(req.body?.amount),
+    });
+    const record = await createCapitalRecord({ ...payload, actor: req.user });
+    res.status(201).json({ capitalRecord: record });
+  })
+);
+
+router.delete(
+  '/capital/:capitalId',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const deleted = await deleteCapitalRecord({ capitalId: req.params.capitalId, actor: req.user });
+    res.json({ deleted: true, capitalId: deleted.capitalId });
+  })
+);
+
+router.get(
+  '/bad-debt',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const badDebtRecords = await BadDebtRecord.find().sort({ recognizedDate: -1, createdAt: -1 }).lean();
+    res.json({ badDebtRecords });
+  })
+);
+
+router.post(
+  '/bad-debt',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const payload = badDebtSchema.parse({
+      ...req.body,
+      amount: Number(req.body?.amount),
+    });
+    const record = await createBadDebtRecord({ ...payload, actor: req.user });
+    res.status(201).json({ badDebtRecord: record });
+  })
+);
+
+router.delete(
+  '/bad-debt/:badDebtId',
+  requireRole('admin'),
+  asyncHandler(async (req, res) => {
+    const deleted = await deleteBadDebtRecord({ badDebtId: req.params.badDebtId, actor: req.user });
+    res.json({ deleted: true, badDebtId: deleted.badDebtId });
   })
 );
 

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { exportToCsv, formatMonthLabel, formatShortDate } from '../../utils/formatters.js';
 import SelectMenu from '../SelectMenu.jsx';
+import AdminCapitalProfitabilitySection from './AdminCapitalProfitabilitySection.jsx';
+import AdminNetProfitSection from './AdminNetProfitSection.jsx';
 
 const EXP_CATEGORY_OPTIONS = [
   { value: 'Office Rent', label: 'Office Rent' },
@@ -158,6 +160,28 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
           </button>
           <button
             type="button"
+            onClick={() => setReportView('capital_profitability')}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+              reportView === 'capital_profitability'
+                ? 'bg-[#202C24] text-white'
+                : 'bg-white text-[#496B50] border border-[#B6C9B2]'
+            }`}
+          >
+            Capital Profitability
+          </button>
+          <button
+            type="button"
+            onClick={() => setReportView('net_profit')}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+              reportView === 'net_profit'
+                ? 'bg-[#202C24] text-white'
+                : 'bg-white text-[#496B50] border border-[#B6C9B2]'
+            }`}
+          >
+            Net Profit
+          </button>
+          <button
+            type="button"
             onClick={() => setReportView('expenditure')}
             className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
               reportView === 'expenditure'
@@ -206,7 +230,11 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
         </div>
       </div>
 
-      {reportView === 'balance_sheet' ? (
+      {reportView === 'capital_profitability' ? (
+        <AdminCapitalProfitabilitySection store={store} showToast={showToast} />
+      ) : reportView === 'net_profit' ? (
+        <AdminNetProfitSection state={state} store={store} showToast={showToast} />
+      ) : reportView === 'balance_sheet' ? (
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white rounded-[16px] border border-[#B6C9B2] p-4 sm:p-5">

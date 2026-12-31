@@ -115,6 +115,30 @@ const balanceLogSchema = z.object({
   notes: z.string().max(500).optional().default(''),
 });
 
+const capitalRecordSchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be in YYYY-MM-DD format'),
+  type: z.enum(['Infusion', 'Withdrawal']).default('Infusion'),
+  amount: z.number().positive('Amount must be greater than 0'),
+  source: z.string().min(1).max(120).optional().default('Owner Capital'),
+  notes: z.string().max(500).optional().default(''),
+});
+
+const badDebtSchema = z.object({
+  loanId: z.string().min(1, 'Loan ID is required'),
+  recognizedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be in YYYY-MM-DD format'),
+  amount: z.number().positive('Bad debt amount must be greater than 0'),
+  reason: z.string().min(2, 'Reason is required').max(500),
+});
+
+const financialReportSnapshotSchema = z.object({
+  reportType: z.enum(['ANNUAL_CAPITAL', 'NET_PROFIT']),
+  periodType: z.enum(['FY', 'Yearly', 'Quarterly', 'Monthly']),
+  periodKey: z.string().min(4).max(20),
+  startDate: z.string().optional().default(''),
+  endDate: z.string().optional().default(''),
+  notes: z.string().max(500).optional().default(''),
+});
+
 module.exports = {
   loginSchema,
   collectEmiSchema,
@@ -129,4 +153,7 @@ module.exports = {
   agentQuerySchema,
   expenditureSchema,
   balanceLogSchema,
+  capitalRecordSchema,
+  badDebtSchema,
+  financialReportSnapshotSchema,
 };

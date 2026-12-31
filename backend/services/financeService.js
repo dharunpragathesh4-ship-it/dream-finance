@@ -10,6 +10,9 @@ const {
   AuditLog,
   Expenditure,
   BalanceLog,
+  CapitalRecord,
+  BadDebtRecord,
+  FinancialReport,
 } = require('../models');
 const { AppError } = require('../middleware/errorHandler');
 
@@ -368,6 +371,506 @@ async function upsertBalanceLog({ month, notes = '', actor }) {
   return balanceLog;
 }
 
+function getFinancialYearFromDate(dateStr) {
+  if (!dateStr || typeof dateStr !== 'string' || dateStr.length < 7) return '';
+  const year = Number(dateStr.slice(0, 4));
+  const month = Number(dateStr.slice(5, 7));
+  if (!Number.isFinite(year) || !Number.isFinite(month)) return '';
+  const startYear = month >= 4 ? year : year - 1;
+  return `${startYear}-${String((startYear + 1) % 100).padStart(2, '0')}`;
+}
+
+function getFinancialYearBounds(fy) {
+  const match = /^(\d{4})-(\d{2})$/.exec(String(fy || ''));
+  if (!match) return null;
+  const startYear = Number(match[1]);
+  return {
+    startDate: `${startYear}-04-01`,
+    endDate: `${startYear + 1}-03-31`,
+  };
+}
+
+function getPeriodKeyFromDate(dateStr, periodType) {
+  if (!dateStr || dateStr.length < 7) return null;
+  const year = dateStr.slice(0, 4);
+  const monthNum = Number(dateStr.slice(5, 7));
+  if (periodType === 'Monthly') return dateStr.slice(0, 7);
+  if (periodType === 'Quarterly') return `${year}-Q${Math.ceil(monthNum / 3)}`;
+  if (periodType === 'Yearly') return year;
+  return getFinancialYearFromDate(dateStr);
+}
+
+function extractInterestEvents({ receipts = [], loans = [] }) {
+  const events = [];
+  const seenReceiptNos = new Set();
+
+  for (const r of receipts) {
+    const receiptNo = r.receiptNo || r.receiptNumber;
+    if (receiptNo) seenReceiptNos.add(receiptNo);
+    const date = r.collectedDate || r.date;
+    const interest = Number(r.interestComponent ?? r.interestPart ?? r.interestPaid ?? 0);
+    if (date && Number.isFinite(interest) && interest > 0) {
+      events.push({ date: String(date).slice(0, 10), interest });
+    }
+  }
+
+  for (const loan of loans) {
+    const totalRepay = Number(loan.totalPayable || loan.totalRepayable || 0);
+    const interestRatio = totalRepay > 0 ? Number(loan.interest || 0) / totalRepay : 0;
+
+    if (Array.isArray(loan.schedule) && loan.schedule.length > 0) {
+      for (const inst of loan.schedule) {
+        if (inst.status === 'Paid' && inst.paidDate) {
+          if (inst.receiptNo && seenReceiptNos.has(inst.receiptNo)) continue;
+          const explicitI = inst.interest != null ? Number(inst.interest) : null;
+          const paidAmt = Number(inst.paidAmount || inst.amountDue || inst.emi || 0);
+          const interest = explicitI != null && Number.isFinite(explicitI)
+            ? explicitI
+            : Math.round(paidAmt * interestRatio);
+          if (interest > 0) {
+            events.push({ date: String(inst.paidDate).slice(0, 10), interest });
+          }
+        }
+      }
+    } else if (loan.status === 'Closed') {
+      const hasLoanReceipts = receipts.some((r) => r.loanId === (loan.loanId || loan.id));
+      if (!hasLoanReceipts) {
+        const refDate = loan.closureDate || loan.disbursedDate;
+        const interest = Number(loan.paidInterest ?? loan.interest ?? 0);
+        if (refDate && interest > 0) {
+          events.push({ date: String(refDate).slice(0, 10), interest });
+        }
+      }
+    }
+  }
+
+  return events;
+}
+
+async function getAnnualCapitalProfitability({ financialYear, startDate, endDate } = {}) {
+  const [capitalRecords, receipts, loans, history] = await Promise.all([
+    CapitalRecord.find().sort({ date: -1, createdAt: -1 }).lean(),
+    Receipt.find({}, 'receiptNo loanId collectedDate interestComponent').lean(),
+    Loan.find({}, 'loanId principal interest totalPayable schedule status disbursedDate').lean(),
+    FinancialReport.find({ reportType: 'ANNUAL_CAPITAL' }).sort({ periodKey: -1 }).lean(),
+  ]);
+
+  const interestEvents = extractInterestEvents({ receipts, loans });
+
+  // Determine available financial years from loans, capital records, and interest events
+  const fySet = new Set();
+  capitalRecords.forEach((c) => { if (c.financialYear) fySet.add(c.financialYear); });
+  loans.forEach((l) => {
+    const fy = getFinancialYearFromDate(l.disbursedDate);
+    if (fy) fySet.add(fy);
+  });
+  interestEvents.forEach((e) => {
+    const fy = getFinancialYearFromDate(e.date);
+    if (fy) fySet.add(fy);
+  });
+  const currentFy = getFinancialYearFromDate(new Date().toISOString().slice(0, 10));
+  if (currentFy) fySet.add(currentFy);
+
+  const availableFinancialYears = Array.from(fySet).sort((a, b) => b.localeCompare(a));
+
+  const computeForBounds = (b) => {
+    const manualCapital = capitalRecords
+      .filter((c) => c.date <= b.endDate)
+      .reduce((sum, c) => sum + (c.type === 'Withdrawal' ? -Number(c.amount || 0) : Number(c.amount || 0)), 0);
+
+    // Automatically compute capital from disbursed loan principals if no manual capital records exist
+    const disbursedCapital = loans
+      .filter((l) => !l.disbursedDate || l.disbursedDate <= b.endDate)
+      .reduce((sum, l) => sum + Number(l.principal || 0), 0);
+
+    const safeTotalCapital = Math.max(0, manualCapital > 0 ? manualCapital : disbursedCapital);
+    const interestRecovered12M = interestEvents
+      .filter((e) => e.date >= b.startDate && e.date <= b.endDate)
+      .reduce((sum, e) => sum + Number(e.interest || 0), 0);
+
+    const annualInterestReturnPct = safeTotalCapital > 0
+      ? Number(((interestRecovered12M / safeTotalCapital) * 100).toFixed(2))
+      : 0;
+
+    return { totalCapital: safeTotalCapital, interestRecovered12M, annualInterestReturnPct };
+  };
+
+  const yearlyRows = availableFinancialYears.map((fy) => {
+    const b = getFinancialYearBounds(fy);
+    const metrics = computeForBounds(b);
+    return {
+      financialYear: fy,
+      startDate: b.startDate,
+      endDate: b.endDate,
+      ...metrics,
+    };
+  });
+
+  const activeFy = financialYear && availableFinancialYears.includes(financialYear)
+    ? financialYear
+    : availableFinancialYears[0] || currentFy;
+
+  const bounds = (startDate && endDate)
+    ? { startDate, endDate }
+    : getFinancialYearBounds(activeFy) || { startDate: `${new Date().getFullYear()}-04-01`, endDate: `${new Date().getFullYear() + 1}-03-31` };
+
+  const activeMetrics = computeForBounds(bounds);
+
+  return {
+    selectedFinancialYear: activeFy,
+    startDate: bounds.startDate,
+    endDate: bounds.endDate,
+    availableFinancialYears,
+    totalCapital: activeMetrics.totalCapital,
+    interestRecovered12M: activeMetrics.interestRecovered12M,
+    annualInterestReturnPct: activeMetrics.annualInterestReturnPct,
+    yearlyRows,
+    capitalRecords,
+    history,
+  };
+}
+
+function extractOverdueBadDebtLosses({ loans = [], badDebtRecords = [], clients = [] }) {
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayMs = new Date(todayStr).getTime();
+  const msPerDay = 86400000;
+  const clientNameMap = new Map(clients.map((c) => [c.clientId || c.id, c.name]));
+  const seenLoanIds = new Set();
+  const overdueLosses = [];
+
+  for (const bd of badDebtRecords) {
+    const lid = bd.loanId;
+    if (seenLoanIds.has(lid)) continue;
+    seenLoanIds.add(lid);
+    overdueLosses.push({
+      id: bd.badDebtId || bd.id,
+      loanId: lid,
+      clientName: clientNameMap.get(bd.clientId) || bd.clientId,
+      recognizedDate: bd.recognizedDate,
+      financialYear: bd.financialYear || getFinancialYearFromDate(bd.recognizedDate),
+      daysOverdue: 0,
+      overdueInstallments: 0,
+      amount: Number(bd.amount || 0),
+      reason: bd.reason || 'Recognized Bad Debt',
+    });
+  }
+
+  for (const loan of loans) {
+    const lid = loan.loanId || loan.id;
+    if (seenLoanIds.has(lid) || loan.status === 'Closed') continue;
+
+    let overdueAmount = 0;
+    let overdueInstallments = 0;
+    let maxDaysOverdue = 0;
+    let earliestOverdueDate = '';
+
+    if (Array.isArray(loan.schedule) && loan.schedule.length > 0) {
+      for (const inst of loan.schedule) {
+        if (inst.status === 'Paid') continue;
+        if (inst.dueDate && inst.dueDate < todayStr) {
+          const dueAmt = Number(inst.amountDue ?? inst.emi ?? loan.weeklyEmi ?? 0);
+          const paidAmt = Number(inst.paidAmount || 0);
+          const unpaid = Math.max(0, dueAmt - paidAmt);
+          if (unpaid > 0) {
+            overdueAmount += unpaid;
+            overdueInstallments += 1;
+            const days = Math.floor((todayMs - new Date(inst.dueDate).getTime()) / msPerDay);
+            if (days > maxDaysOverdue) maxDaysOverdue = days;
+            if (!earliestOverdueDate || inst.dueDate < earliestOverdueDate) {
+              earliestOverdueDate = inst.dueDate;
+            }
+          }
+        }
+      }
+    }
+
+    if (overdueAmount > 0) {
+      seenLoanIds.add(lid);
+      overdueLosses.push({
+        id: `OD-${lid}`,
+        loanId: lid,
+        clientName: loan.clientName || clientNameMap.get(loan.clientId) || loan.clientId,
+        recognizedDate: earliestOverdueDate,
+        financialYear: getFinancialYearFromDate(earliestOverdueDate),
+        daysOverdue: maxDaysOverdue,
+        overdueInstallments,
+        amount: overdueAmount,
+        reason: `${overdueInstallments} overdue EMI(s) · ${maxDaysOverdue}d overdue`,
+      });
+    }
+  }
+
+  return overdueLosses.sort((a, b) => String(b.recognizedDate).localeCompare(String(a.recognizedDate)));
+}
+
+async function getNetProfitReport({
+  periodType = 'Monthly',
+  financialYear,
+  startDate,
+  endDate,
+} = {}) {
+  const validPeriodType = ['Monthly', 'Quarterly', 'Yearly', 'FY'].includes(periodType) ? periodType : 'Monthly';
+
+  const [receipts, loans, clients, expenditures, badDebtRecords, history] = await Promise.all([
+    Receipt.find({}, 'receiptNo loanId collectedDate interestComponent').lean(),
+    Loan.find({}, 'loanId clientId interest totalPayable weeklyEmi schedule status disbursedDate').lean(),
+    Client.find({}, 'clientId name').lean(),
+    Expenditure.find({}, 'date amount category description submittedBy').lean(),
+    BadDebtRecord.find().sort({ recognizedDate: -1, createdAt: -1 }).lean(),
+    FinancialReport.find({ reportType: 'NET_PROFIT' }).sort({ periodKey: -1 }).lean(),
+  ]);
+
+  const interestEvents = extractInterestEvents({ receipts, loans });
+  const overdueLosses = extractOverdueBadDebtLosses({ loans, badDebtRecords, clients });
+
+  const inRange = (d) => {
+    if (!d) return false;
+    if (startDate && d < startDate) return false;
+    if (endDate && d > endDate) return false;
+    if (financialYear && financialYear !== 'ALL') {
+      const bounds = getFinancialYearBounds(financialYear);
+      if (bounds && (d < bounds.startDate || d > bounds.endDate)) return false;
+    }
+    return true;
+  };
+
+  const fySet = new Set();
+  interestEvents.forEach((e) => { const fy = getFinancialYearFromDate(e.date); if (fy) fySet.add(fy); });
+  expenditures.forEach((e) => { const fy = getFinancialYearFromDate(e.date); if (fy) fySet.add(fy); });
+  overdueLosses.forEach((b) => { const fy = getFinancialYearFromDate(b.recognizedDate); if (fy) fySet.add(fy); });
+  const availableFinancialYears = Array.from(fySet).sort((a, b) => b.localeCompare(a));
+
+  const bucketMap = new Map();
+  const ensureBucket = (dateStr) => {
+    const key = getPeriodKeyFromDate(dateStr, validPeriodType);
+    if (!key) return null;
+    if (!bucketMap.has(key)) {
+      bucketMap.set(key, {
+        periodKey: key,
+        interestRecovered: 0,
+        totalCompanyExpenses: 0,
+        badDebtLosses: 0,
+        netProfit: 0,
+      });
+    }
+    return bucketMap.get(key);
+  };
+
+  for (const ev of interestEvents) {
+    if (!inRange(ev.date)) continue;
+    const b = ensureBucket(ev.date);
+    if (b) b.interestRecovered += Number(ev.interest || 0);
+  }
+
+  for (const exp of expenditures) {
+    if (!inRange(exp.date)) continue;
+    const b = ensureBucket(exp.date);
+    if (b) b.totalCompanyExpenses += Number(exp.amount || 0);
+  }
+
+  const filteredBadDebtRecords = overdueLosses.filter((bd) => inRange(bd.recognizedDate));
+  for (const bd of filteredBadDebtRecords) {
+    const b = ensureBucket(bd.recognizedDate);
+    if (b) b.badDebtLosses += Number(bd.amount || 0);
+  }
+
+  const rows = Array.from(bucketMap.values())
+    .map((r) => ({
+      ...r,
+      netProfit: r.interestRecovered - r.totalCompanyExpenses - r.badDebtLosses,
+    }))
+    .sort((a, b) => b.periodKey.localeCompare(a.periodKey));
+
+  const summary = rows.reduce(
+    (acc, r) => {
+      acc.totalInterestRecovered += r.interestRecovered;
+      acc.totalCompanyExpenses += r.totalCompanyExpenses;
+      acc.badDebtLosses += r.badDebtLosses;
+      acc.netProfit += r.netProfit;
+      return acc;
+    },
+    {
+      totalInterestRecovered: 0,
+      totalCompanyExpenses: 0,
+      badDebtLosses: 0,
+      netProfit: 0,
+    }
+  );
+
+  return {
+    periodType: validPeriodType,
+    financialYear: financialYear || 'ALL',
+    startDate: startDate || '',
+    endDate: endDate || '',
+    availableFinancialYears,
+    summary,
+    rows,
+    badDebtRecords: filteredBadDebtRecords,
+    history,
+  };
+}
+
+async function createCapitalRecord({ date, type, amount, source, notes, actor }) {
+  const financialYear = getFinancialYearFromDate(date);
+  if (!financialYear) throw new AppError('Invalid capital record date', 400);
+
+  const capitalId = `CAP-${Date.now().toString().slice(-6)}-${uuidv4().slice(0, 4).toUpperCase()}`;
+  const record = await CapitalRecord.create({
+    capitalId,
+    date,
+    financialYear,
+    type,
+    amount: Number(amount),
+    source: source || 'Owner Capital',
+    notes: notes || '',
+    recordedBy: actor?.name || 'Administrator',
+  });
+
+  await AuditLog.create({
+    user: actor?.name || 'Administrator',
+    role: actor?.role || 'admin',
+    action: 'CAPITAL_RECORD_ADDED',
+    entity: capitalId,
+    details: `${type} ₹${amount} (${source || 'Owner Capital'}) on ${date}`,
+  });
+
+  return record;
+}
+
+async function deleteCapitalRecord({ capitalId, actor }) {
+  const deleted = await CapitalRecord.findOneAndDelete({ capitalId });
+  if (!deleted) throw new AppError('Capital record not found', 404);
+
+  await AuditLog.create({
+    user: actor?.name || 'Administrator',
+    role: actor?.role || 'admin',
+    action: 'CAPITAL_RECORD_DELETED',
+    entity: capitalId,
+    details: `Removed ${deleted.type} ₹${deleted.amount} (${deleted.date})`,
+  });
+
+  return deleted;
+}
+
+async function createBadDebtRecord({ loanId, recognizedDate, amount, reason, actor }) {
+  const loan = await Loan.findOne({ loanId }).lean();
+  if (!loan) throw new AppError(`Loan ${loanId} not found`, 404);
+
+  const existing = await BadDebtRecord.findOne({ loanId }).lean();
+  if (existing) {
+    throw new AppError(`Bad debt already recognized for loan ${loanId} (${existing.badDebtId})`, 409);
+  }
+
+  const financialYear = getFinancialYearFromDate(recognizedDate);
+  const badDebtId = `BD-${Date.now().toString().slice(-6)}-${uuidv4().slice(0, 4).toUpperCase()}`;
+
+  const record = await BadDebtRecord.create({
+    badDebtId,
+    loanId,
+    clientId: loan.clientId,
+    recognizedDate,
+    financialYear,
+    amount: Number(amount),
+    reason,
+    recordedBy: actor?.name || 'Administrator',
+  });
+
+  await AuditLog.create({
+    user: actor?.name || 'Administrator',
+    role: actor?.role || 'admin',
+    action: 'BAD_DEBT_RECOGNIZED',
+    entity: badDebtId,
+    details: `Loan ${loanId}: ₹${amount} written off on ${recognizedDate} (${reason})`,
+  });
+
+  return record;
+}
+
+async function deleteBadDebtRecord({ badDebtId, actor }) {
+  const deleted = await BadDebtRecord.findOneAndDelete({ badDebtId });
+  if (!deleted) throw new AppError('Bad debt record not found', 404);
+
+  await AuditLog.create({
+    user: actor?.name || 'Administrator',
+    role: actor?.role || 'admin',
+    action: 'BAD_DEBT_REMOVED',
+    entity: badDebtId,
+    details: `Reversed bad debt ₹${deleted.amount} for loan ${deleted.loanId}`,
+  });
+
+  return deleted;
+}
+
+async function saveFinancialReportSnapshot({ reportType, periodType, periodKey, startDate, endDate, notes, actor }) {
+  let payload;
+  if (reportType === 'ANNUAL_CAPITAL') {
+    const cap = await getAnnualCapitalProfitability({
+      financialYear: periodType === 'FY' ? periodKey : undefined,
+      startDate: startDate || undefined,
+      endDate: endDate || undefined,
+    });
+    payload = {
+      startDate: cap.startDate,
+      endDate: cap.endDate,
+      totalCapital: cap.totalCapital,
+      interestRecovered: cap.interestRecovered12M,
+      annualInterestReturnPct: cap.annualInterestReturnPct,
+      totalCompanyExpenses: 0,
+      badDebtLosses: 0,
+      netProfit: 0,
+    };
+  } else {
+    const np = await getNetProfitReport({
+      periodType,
+      financialYear: periodType === 'FY' ? periodKey : undefined,
+      startDate: startDate || undefined,
+      endDate: endDate || undefined,
+    });
+    const matchedRow = np.rows.find((r) => r.periodKey === periodKey);
+    const metrics = matchedRow || {
+      interestRecovered: np.summary.totalInterestRecovered,
+      totalCompanyExpenses: np.summary.totalCompanyExpenses,
+      badDebtLosses: np.summary.badDebtLosses,
+      netProfit: np.summary.netProfit,
+    };
+    payload = {
+      startDate: startDate || '',
+      endDate: endDate || '',
+      totalCapital: 0,
+      interestRecovered: metrics.interestRecovered,
+      annualInterestReturnPct: 0,
+      totalCompanyExpenses: metrics.totalCompanyExpenses,
+      badDebtLosses: metrics.badDebtLosses,
+      netProfit: metrics.netProfit,
+    };
+  }
+
+  const reportId = `REP-${reportType === 'ANNUAL_CAPITAL' ? 'CAP' : 'NP'}-${periodKey}`;
+  const doc = await FinancialReport.findOneAndUpdate(
+    { reportType, periodType, periodKey },
+    {
+      reportId,
+      reportType,
+      periodType,
+      periodKey,
+      ...payload,
+      notes: notes || '',
+      generatedBy: actor?.name || 'Administrator',
+    },
+    { upsert: true, new: true, setDefaultsOnInsert: true }
+  );
+
+  await AuditLog.create({
+    user: actor?.name || 'Administrator',
+    role: actor?.role || 'admin',
+    action: 'FINANCIAL_REPORT_SAVED',
+    entity: reportId,
+    details: `Saved ${reportType} (${periodType}: ${periodKey})`,
+  });
+
+  return doc;
+}
+
 module.exports = {
   generateSchedule,
   recordCollection,
@@ -375,4 +878,11 @@ module.exports = {
   getCompanyPortfolioReport,
   getCompanyBalanceSheet,
   upsertBalanceLog,
+  getAnnualCapitalProfitability,
+  getNetProfitReport,
+  createCapitalRecord,
+  deleteCapitalRecord,
+  createBadDebtRecord,
+  deleteBadDebtRecord,
+  saveFinancialReportSnapshot,
 };

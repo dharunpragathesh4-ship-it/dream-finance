@@ -15,6 +15,9 @@ const {
   AuditLog,
   Expenditure,
   BalanceLog,
+  CapitalRecord,
+  BadDebtRecord,
+  FinancialReport,
 } = require('../models');
 const { requireAuth } = require('../middleware/auth');
 const { asyncHandler } = require('../middleware/errorHandler');
@@ -57,6 +60,9 @@ router.get(
       auditDocs,
       expenditureDocs,
       balanceLogDocs,
+      capitalDocs,
+      badDebtDocs,
+      financialReportDocs,
     ] = await Promise.all([
       AppSetting.findOne({ key: 'default' }).lean(),
       Sector.find().sort({ sectorId: 1 }).lean(),
@@ -77,6 +83,9 @@ router.get(
         ? Promise.resolve([])
         : Expenditure.find(isAgent ? { agentId: req.user.profileId } : {}).sort({ date: -1, createdAt: -1 }).lean(),
       req.user.role === 'admin' ? BalanceLog.find().sort({ month: -1 }).lean() : Promise.resolve([]),
+      req.user.role === 'admin' ? CapitalRecord.find().sort({ date: -1, createdAt: -1 }).lean() : Promise.resolve([]),
+      req.user.role === 'admin' ? BadDebtRecord.find().sort({ recognizedDate: -1, createdAt: -1 }).lean() : Promise.resolve([]),
+      req.user.role === 'admin' ? FinancialReport.find().sort({ periodKey: -1, createdAt: -1 }).lean() : Promise.resolve([]),
     ]);
 
     const clientMap = new Map(clientDocs.map(c => [c.clientId, c]));
@@ -316,6 +325,46 @@ router.get(
       updatedAt: b.updatedAt,
     }));
 
+    const capitalRecords = capitalDocs.map(c => ({
+      id: c.capitalId,
+      date: c.date,
+      financialYear: c.financialYear,
+      type: c.type,
+      amount: c.amount,
+      source: c.source || 'Owner Capital',
+      notes: c.notes || '',
+      recordedBy: c.recordedBy || 'Administrator',
+    }));
+
+    const badDebtRecords = badDebtDocs.map(b => ({
+      id: b.badDebtId,
+      loanId: b.loanId,
+      clientId: b.clientId,
+      recognizedDate: b.recognizedDate,
+      financialYear: b.financialYear,
+      amount: b.amount,
+      reason: b.reason,
+      recordedBy: b.recordedBy || 'Administrator',
+    }));
+
+    const financialReports = financialReportDocs.map(r => ({
+      id: r.reportId,
+      reportType: r.reportType,
+      periodType: r.periodType,
+      periodKey: r.periodKey,
+      startDate: r.startDate,
+      endDate: r.endDate,
+      totalCapital: r.totalCapital,
+      interestRecovered: r.interestRecovered,
+      annualInterestReturnPct: r.annualInterestReturnPct,
+      totalCompanyExpenses: r.totalCompanyExpenses,
+      badDebtLosses: r.badDebtLosses,
+      netProfit: r.netProfit,
+      notes: r.notes || '',
+      generatedBy: r.generatedBy || 'Administrator',
+      updatedAt: r.updatedAt,
+    }));
+
     res.json({
       settings: settingsDoc || {},
       sectors,
@@ -332,6 +381,9 @@ router.get(
       auditLog: auditDocs,
       expenditures,
       balanceLogs,
+      capitalRecords,
+      badDebtRecords,
+      financialReports,
     });
   })
 );

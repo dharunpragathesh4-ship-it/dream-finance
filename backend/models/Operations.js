@@ -116,6 +116,56 @@ const balanceLogSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+const capitalRecordSchema = new mongoose.Schema(
+  {
+    capitalId: { type: String, required: true, unique: true, index: true },
+    date: { type: String, required: true, index: true }, // YYYY-MM-DD
+    financialYear: { type: String, required: true, index: true }, // e.g. 2026-27
+    type: { type: String, enum: ['Infusion', 'Withdrawal'], default: 'Infusion' },
+    amount: { type: Number, required: true, min: 1 },
+    source: { type: String, default: 'Owner Capital', trim: true },
+    notes: { type: String, default: '', trim: true },
+    recordedBy: { type: String, default: 'Administrator' },
+  },
+  { timestamps: true }
+);
+
+const badDebtRecordSchema = new mongoose.Schema(
+  {
+    badDebtId: { type: String, required: true, unique: true, index: true },
+    loanId: { type: String, required: true, unique: true, index: true }, // Prevents duplicate bad debt per loan
+    clientId: { type: String, required: true, index: true },
+    recognizedDate: { type: String, required: true, index: true }, // YYYY-MM-DD
+    financialYear: { type: String, required: true, index: true },
+    amount: { type: Number, required: true, min: 1 },
+    reason: { type: String, required: true, trim: true },
+    recordedBy: { type: String, default: 'Administrator' },
+  },
+  { timestamps: true }
+);
+
+const financialReportSchema = new mongoose.Schema(
+  {
+    reportId: { type: String, required: true, unique: true, index: true },
+    reportType: { type: String, enum: ['ANNUAL_CAPITAL', 'NET_PROFIT'], required: true, index: true },
+    periodType: { type: String, enum: ['FY', 'Yearly', 'Quarterly', 'Monthly'], required: true },
+    periodKey: { type: String, required: true, index: true }, // e.g. 2026-27, 2026, 2026-Q4, 2026-12
+    startDate: { type: String, default: '' },
+    endDate: { type: String, default: '' },
+    totalCapital: { type: Number, default: 0 },
+    interestRecovered: { type: Number, default: 0 },
+    annualInterestReturnPct: { type: Number, default: 0 },
+    totalCompanyExpenses: { type: Number, default: 0 },
+    badDebtLosses: { type: Number, default: 0 },
+    netProfit: { type: Number, default: 0 },
+    notes: { type: String, default: '', trim: true },
+    generatedBy: { type: String, default: 'Administrator' },
+  },
+  { timestamps: true }
+);
+
+financialReportSchema.index({ reportType: 1, periodType: 1, periodKey: 1 }, { unique: true });
+
 module.exports = {
   FollowUpLog: mongoose.model('FollowUpLog', followUpLogSchema),
   AgentQuery: mongoose.model('AgentQuery', agentQuerySchema),
@@ -125,4 +175,7 @@ module.exports = {
   ReassignmentHistory: mongoose.model('ReassignmentHistory', reassignmentHistorySchema),
   Expenditure: mongoose.model('Expenditure', expenditureSchema),
   BalanceLog: mongoose.model('BalanceLog', balanceLogSchema),
+  CapitalRecord: mongoose.model('CapitalRecord', capitalRecordSchema),
+  BadDebtRecord: mongoose.model('BadDebtRecord', badDebtRecordSchema),
+  FinancialReport: mongoose.model('FinancialReport', financialReportSchema),
 };
