@@ -901,6 +901,37 @@ export class StateManager {
     };
     overall.grandTotalOutstanding = overall.totalOutstandingPrincipal + overall.totalOutstandingInterest;
 
+    const activeAccounts = this.state.loans
+      .filter(l => l.status === 'Active')
+      .map(loan => {
+        const client = this.state.clients.find(c => c.id === loan.clientId);
+        const sector = this.state.sectors.find(s => s.id === loan.sectorId);
+        const paid = getLoanPaidMetrics(loan);
+        return {
+          loanId: loan.id,
+          clientId: loan.clientId,
+          clientName: loan.clientName,
+          mobile: client ? client.mobile : '-',
+          sectorName: sector ? sector.name : 'Unassigned',
+          agentName: loan.agentName || '-',
+          cycleName: loan.cycleName,
+          principal: Number(loan.principal || 0),
+          interest: Number(loan.interest || 0),
+          totalRepayable: Number(loan.totalRepayable || (Number(loan.principal || 0) + Number(loan.interest || 0))),
+          paidPrincipal: paid.principalCollected,
+          paidInterest: paid.interestCollected,
+          totalPaidAmount: paid.totalCollected,
+          outstandingPrincipal: Number(loan.outstandingPrincipal || 0),
+          outstandingInterest: Number(loan.outstandingInterest || 0),
+          totalOutstanding: Number(loan.totalOutstanding || 0),
+          paidWeeks: paid.paidWeeks,
+          tenureWeeks: Number(loan.tenureWeeks || paid.paidWeeks || 0),
+          weeklyEmi: Number(loan.weeklyEmi || 0),
+          disbursedDate: loan.disbursedDate || '-',
+          nextCollectionDate: loan.nextCollectionDate || '-'
+        };
+      });
+
     const closedAccounts = this.state.loans
       .filter(l => l.status === 'Closed')
       .map(loan => {
@@ -1105,6 +1136,7 @@ export class StateManager {
     return {
       cyclesData,
       summary: overall,
+      activeAccounts,
       closedAccounts,
       monthlyHistory,
       availableMonths,

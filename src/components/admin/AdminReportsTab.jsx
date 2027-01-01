@@ -22,6 +22,7 @@ const EXP_MODE_OPTIONS = [
 
 export default function AdminReportsTab({ state, store, selectedReportMonth, setSelectedReportMonth, showToast }) {
   const [reportView, setReportView] = useState('portfolio');
+  const [accountsView, setAccountsView] = useState('closed');
   const [balanceYear, setBalanceYear] = useState('ALL');
   const [expMonth, setExpMonth] = useState('ALL');
   const [showExpForm, setShowExpForm] = useState(false);
@@ -628,11 +629,148 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
       </div>
 
       <div className="bg-white rounded-[20px] border border-[#B6C9B2] overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-sm font-semibold text-[#202C24]">Closed Accounts</h4>
-          <span className="text-sm text-[#496B50] tabular-nums font-medium">{report.closedAccounts.length} Accounts</span>
+        <div className="px-4 sm:px-6 py-4 border-b border-[#E8EFE5] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setAccountsView('closed')}
+              className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                accountsView === 'closed'
+                  ? 'bg-[#202C24] text-white'
+                  : 'bg-[#E8EFE5]/60 text-[#496B50] hover:bg-[#E8EFE5]'
+              }`}
+            >
+              Closed Accounts ({report.closedAccounts.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setAccountsView('active')}
+              className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                accountsView === 'active'
+                  ? 'bg-[#202C24] text-white'
+                  : 'bg-[#E8EFE5]/60 text-[#496B50] hover:bg-[#E8EFE5]'
+              }`}
+            >
+              Active Accounts ({(report.activeAccounts || []).length})
+            </button>
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                if (accountsView === 'closed') {
+                  exportToCsv(
+                    `closed-accounts-${new Date().toISOString().slice(0, 10)}.csv`,
+                    ['Loan ID', 'Cycle', 'Borrower', 'Mobile', 'Centre', 'Agent', 'Closed On', 'Principal', 'Interest', 'Total Settled'],
+                    report.closedAccounts.map(acc => [
+                      acc.loanId,
+                      acc.cycleName.replace(/\s*\([^)]*\)/g, ''),
+                      acc.clientName,
+                      acc.mobile,
+                      acc.sectorName,
+                      acc.agentName,
+                      formatShortDate(acc.closureDate),
+                      acc.paidPrincipal,
+                      acc.paidInterest,
+                      acc.totalPaidAmount,
+                    ])
+                  );
+                } else {
+                  exportToCsv(
+                    `active-accounts-${new Date().toISOString().slice(0, 10)}.csv`,
+                    ['Loan ID', 'Cycle', 'Borrower', 'Mobile', 'Centre', 'Agent', 'Disbursed On', 'Paid Weeks', 'Tenure Weeks', 'Weekly EMI', 'Principal', 'Paid Amount', 'Out. Principal', 'Out. Interest', 'Total Outstanding'],
+                    (report.activeAccounts || []).map(acc => [
+                      acc.loanId,
+                      acc.cycleName.replace(/\s*\([^)]*\)/g, ''),
+                      acc.clientName,
+                      acc.mobile,
+                      acc.sectorName,
+                      acc.agentName,
+                      formatShortDate(acc.disbursedDate),
+                      acc.paidWeeks,
+                      acc.tenureWeeks,
+                      acc.weeklyEmi,
+                      acc.principal,
+                      acc.totalPaidAmount,
+                      acc.outstandingPrincipal,
+                      acc.outstandingInterest,
+                      acc.totalOutstanding,
+                    ])
+                  );
+                }
+              }}
+              className="min-h-[34px] px-3 py-1.5 bg-white border border-[#B6C9B2] text-[#202C24] text-xs font-semibold rounded-[8px] cursor-pointer no-print"
+            >
+              Export Excel
+            </button>
+            <span className="text-sm text-[#496B50] tabular-nums font-medium">
+              {accountsView === 'closed' ? report.closedAccounts.length : (report.activeAccounts || []).length} Accounts
+            </span>
+          </div>
         </div>
-        {report.closedAccounts.length === 0 ? (
+        {accountsView === 'active' ? (
+          (report.activeAccounts || []).length === 0 ? (
+            <div className="p-8 text-center text-sm text-[#496B50]">No active loan accounts found.</div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="bg-[#E8EFE5]/70 text-[#496B50] uppercase text-xs tracking-wider border-b border-[#E8EFE5]">
+                    <th className="py-3 pl-6 pr-3 text-left whitespace-nowrap">Loan ID</th>
+                    <th className="py-3 px-3 text-left whitespace-nowrap">Borrower</th>
+                    <th className="py-3 px-3 text-left whitespace-nowrap">Centre</th>
+                    <th className="py-3 px-3 text-left whitespace-nowrap">Disbursed On</th>
+                    <th className="py-3 px-3 text-right whitespace-nowrap">Progress</th>
+                    <th className="py-3 px-3 text-right whitespace-nowrap">Principal</th>
+                    <th className="py-3 px-3 text-right whitespace-nowrap">Paid</th>
+                    <th className="py-3 px-3 text-right whitespace-nowrap">Out. Principal</th>
+                    <th className="py-3 px-3 text-right whitespace-nowrap">Out. Interest</th>
+                    <th className="py-3 pl-3 pr-6 text-right whitespace-nowrap">Total Outstanding</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8EFE5]">
+                  {(report.activeAccounts || []).map(acc => (
+                    <tr key={acc.loanId} className="hover:bg-[#E8EFE5]/40 transition-colors">
+                      <td className="py-3.5 pl-6 pr-3 whitespace-nowrap">
+                        <div className="font-semibold text-[#202C24] tabular-nums">{acc.loanId}</div>
+                        <div className="text-xs text-[#496B50]">{acc.cycleName.replace(/\s*\([^)]*\)/g, '')}</div>
+                      </td>
+                      <td className="py-3.5 px-3 whitespace-nowrap">
+                        <div className="font-semibold text-[#202C24]">{acc.clientName}</div>
+                        <div className="text-xs text-[#496B50] tabular-nums">{acc.mobile}</div>
+                      </td>
+                      <td className="py-3.5 px-3 whitespace-nowrap">
+                        <div className="font-medium text-[#202C24]">{acc.sectorName}</div>
+                        <div className="text-xs text-[#496B50]">{acc.agentName}</div>
+                      </td>
+                      <td className="py-3.5 px-3 whitespace-nowrap tabular-nums font-medium text-[#202C24]">
+                        {formatShortDate(acc.disbursedDate)}
+                      </td>
+                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums text-[#496B50] font-medium">
+                        {acc.paidWeeks}/{acc.tenureWeeks} wks
+                      </td>
+                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-semibold text-[#202C24]">
+                        ₹{acc.principal.toLocaleString('en-IN')}
+                      </td>
+                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-semibold text-[#496B50]">
+                        ₹{acc.totalPaidAmount.toLocaleString('en-IN')}
+                      </td>
+                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-medium text-[#202C24]">
+                        ₹{acc.outstandingPrincipal.toLocaleString('en-IN')}
+                      </td>
+                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-medium text-[#202C24]">
+                        ₹{acc.outstandingInterest.toLocaleString('en-IN')}
+                      </td>
+                      <td className="py-3.5 pl-3 pr-6 text-right whitespace-nowrap tabular-nums font-semibold text-[#202C24]">
+                        ₹{acc.totalOutstanding.toLocaleString('en-IN')}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        ) : report.closedAccounts.length === 0 ? (
           <div className="p-8 text-center text-sm text-[#496B50]">No closed loan accounts recorded yet.</div>
         ) : (
           <div className="overflow-x-auto">
