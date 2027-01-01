@@ -166,6 +166,27 @@ const financialReportSchema = new mongoose.Schema(
 
 financialReportSchema.index({ reportType: 1, periodType: 1, periodKey: 1 }, { unique: true });
 
+const foreclosureRecordSchema = new mongoose.Schema(
+  {
+    foreclosureId: { type: String, required: true, unique: true, index: true },
+    loanId: { type: String, required: true, unique: true, index: true },
+    clientId: { type: String, required: true, index: true },
+    agentId: { type: String, required: true, index: true },
+    foreclosedDate: { type: String, required: true, index: true },
+    remainingWeeksSettled: { type: Number, required: true, default: 0 },
+    principalSettled: { type: Number, required: true, default: 0 },
+    interestSettled: { type: Number, required: true, default: 0 },
+    totalSettlementAmount: { type: Number, required: true, min: 1 },
+    mode: { type: String, enum: ['Cash', 'UPI', 'Bank Transfer'], default: 'Cash' },
+    referenceId: { type: String, default: '' },
+    receiptNo: { type: String, required: true },
+    closureCertificateNo: { type: String, required: true },
+    remarks: { type: String, default: '' },
+    processedBy: { type: String, default: 'Administrator' },
+  },
+  { timestamps: true }
+);
+
 module.exports = {
   FollowUpLog: mongoose.model('FollowUpLog', followUpLogSchema),
   AgentQuery: mongoose.model('AgentQuery', agentQuerySchema),
@@ -178,4 +199,5 @@ module.exports = {
   CapitalRecord: mongoose.model('CapitalRecord', capitalRecordSchema),
   BadDebtRecord: mongoose.model('BadDebtRecord', badDebtRecordSchema),
   FinancialReport: mongoose.model('FinancialReport', financialReportSchema),
+  ForeclosureRecord: mongoose.model('ForeclosureRecord', foreclosureRecordSchema),
 };

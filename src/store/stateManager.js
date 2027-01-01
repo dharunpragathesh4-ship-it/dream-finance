@@ -304,6 +304,132 @@ export class StateManager {
     return receipt;
   }
 
+  forecloseLoan({ loanId, mode = 'Cash', referenceId = '', remarks = 'Force closed - all remaining EMIs paid in full', agentId }) {
+    const loan = this.state.loans.find(l => l.id === loanId);
+    if (!loan) throw new Error('Loan not found');
+    if (loan.status === 'Closed') throw new Error('Loan is already closed');
+
+    const unpaidSlots = (loan.schedule || []).filter(s => s.status !== 'Paid');
+    const totalSettlementAmount = unpaidSlots.reduce((sum, s) => {
+      const emiAmt = Number(s.emi ?? s.amount ?? loan.weeklyEmi ?? 0);
+      const paidAmt = Number(s.paidAmount || 0);
+      return sum + Math.max(0, emiAmt - paidAmt);
+    }, 0);
+
+    if (totalSettlementAmount <= 0) {
+      throw new Error('No remaining EMI balance to settle on this loan');
+    }
+
+    const client = this.state.clients.find(c => c.id === loan.clientId) || { id: loan.clientId, name: loan.clientName, mobile: '9842000000' };
+    const actorAgent = agentId
+      ? (this.state.agents.find(a => a.id === agentId) || { id: agentId, name: loan.agentName || 'Collection Agent' })
+      : { id: loan.agentId || 'ADMIN', name: 'Administrator' };
+    const sector = this.state.sectors.find(s => s.id === loan.sectorId) || { name: 'Rameswaram Centre' };
+
+    const nowStr = new Date().toISOString().substring(0, 10);
+    const receiptNumber = `DFC-FC-2026-${String((this.state.receipts || []).length + 1).padStart(4, '0')}`;
+    const closureCertificateNo = loan.closureCertificateNo || `DFC-CLS-${nowStr.slice(0, 4)}-${Date.now().toString().slice(-4)}`;
+    const idempotencyKey = `fc-${loan.id}-${Date.now()}`;
+
+    const principalSettled = Math.max(0, Number(loan.principal || 0) - Number(loan.paidPrincipal || 0));
+    const interestSettled = Math.max(0, totalSettlementAmount - principalSettled);
+
+    unpaidSlots.forEach(slot => {
+      const emiAmt = Number(slot.emi ?? slot.amount ?? loan.weeklyEmi ?? 0);
+      slot.paidAmount = emiAmt;
+      slot.status = 'Paid';
+      slot.paidDate = nowStr;
+      slot.receiptNo = receiptNumber;
+      slot.mode = mode;
+      slot.refId = referenceId || `FC-${loan.id}`;
+    });
+
+    loan.status = 'Closed';
+    loan.closureDate = nowStr;
+    loan.closedDate = nowStr;
+    loan.closureCertificateNo = closureCertificateNo;
+    loan.settlementRemarks = remarks || 'Force closed - all remaining EMIs paid in full';
+    loan.paidPrincipal = Number(loan.principal || 0);
+    loan.paidInterest = Number(loan.interest || 0);
+    loan.totalPaidAmount = Number(loan.paidPrincipal) + Number(loan.paidInterest);
+    loan.outstandingPrincipal = 0;
+    loan.outstandingInterest = 0;
+    loan.totalOutstanding = 0;
+    loan.totalPaidWeeks = loan.tenureWeeks;
+
+    if (client && client.activeLoanId === loan.id) {
+      client.activeLoanId = null;
+      client.completedLoanId = loan.id;
+    }
+
+    const receipt = {
+      receiptNumber,
+      loanId: loan.id,
+      clientId: client.id,
+      clientName: client.name,
+      clientMobile: client.mobile,
+      sectorName: sector.name,
+      weekNumber: loan.tenureWeeks,
+      amount: totalSettlementAmount,
+      principalPart: principalSettled,
+      interestPart: interestSettled,
+      paymentDate: nowStr,
+      mode,
+      denominations: null,
+      referenceId: referenceId || `FC-${loan.id}`,
+      agentId: actorAgent.id,
+      agentName: actorAgent.name,
+      agentAcknowledged: true,
+      whatsappStatus: `Delivered to +91 ${client.mobile}`,
+    };
+    if (!Array.isArray(this.state.receipts)) this.state.receipts = [];
+    this.state.receipts.unshift(receipt);
+
+    if (!Array.isArray(this.state.foreclosureRecords)) this.state.foreclosureRecords = [];
+    this.state.foreclosureRecords.unshift({
+      foreclosureId: `FC-${Date.now().toString().slice(-6)}`,
+      loanId: loan.id,
+      clientId: client.id,
+      agentId: actorAgent.id,
+      foreclosedDate: nowStr,
+      remainingWeeksSettled: unpaidSlots.length,
+      principalSettled,
+      interestSettled,
+      totalSettlementAmount,
+      mode,
+      referenceId: referenceId || '',
+      receiptNo: receiptNumber,
+      closureCertificateNo,
+      remarks: loan.settlementRemarks,
+      processedBy: actorAgent.name,
+    });
+
+    const assignedAgent = this.state.agents.find(a => a.id === actorAgent.id);
+    if (assignedAgent) {
+      assignedAgent.totalCollections = (assignedAgent.totalCollections || 0) + totalSettlementAmount;
+      assignedAgent.collectionsToday = (assignedAgent.collectionsToday || 0) + totalSettlementAmount;
+    }
+
+    this.logAudit({
+      user: actorAgent.name,
+      role: agentId ? 'Collection Agent' : 'Administrator',
+      action: 'LOAN_FORCE_CLOSED',
+      entity: loan.id,
+      details: `Force closed ${unpaidSlots.length} remaining week(s) for ₹${totalSettlementAmount.toLocaleString('en-IN')} via ${mode}. Receipt #${receiptNumber}.`,
+    });
+
+    this.saveState();
+    this.syncMutation('POST', '/api/loans/foreclose', {
+      loanId: loan.id,
+      mode,
+      referenceId: referenceId || '',
+      remarks: loan.settlementRemarks,
+      idempotencyKey,
+    });
+
+    return { loan, receipt, totalSettlementAmount, closureCertificateNo };
+  }
+
   recordNonPayment({ loanId, weekNumber, reason, followUpDate, remarks, agentId }) {
     const loan = this.state.loans.find(l => l.id === loanId);
     if (!loan) throw new Error("Loan not found");

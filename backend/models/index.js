@@ -18,6 +18,7 @@ const {
   CapitalRecord,
   BadDebtRecord,
   FinancialReport,
+  ForeclosureRecord,
 } = require('./Operations');
 
 module.exports = {
@@ -40,4 +41,5 @@ module.exports = {
   CapitalRecord,
   BadDebtRecord,
   FinancialReport,
+  ForeclosureRecord,
 };

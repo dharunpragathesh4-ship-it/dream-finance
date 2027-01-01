@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
 import { exportToCsv } from '../../utils/formatters.js';
 import SelectMenu from '../SelectMenu.jsx';
+import ForceCloseModal from '../ForceCloseModal.jsx';
+import { useApp } from '../../context/AppContext.jsx';
 
 export default function AgentActiveClientsTab({ store }) {
+  const { showToast } = useApp();
   const [selectedCentre, setSelectedCentre] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+  const [forceCloseLoanTarget, setForceCloseLoanTarget] = useState(null);
 
   const allActiveClients = store.getActiveClientsReport().filter(item => Boolean(item.activeLoan));
 
@@ -82,7 +86,8 @@ export default function AgentActiveClientsTab({ store }) {
               <th scope="col" className="py-2.5 px-3 font-semibold">Active Loan</th>
               <th scope="col" className="py-2.5 px-3 font-semibold text-right">Weekly EMI</th>
               <th scope="col" className="py-2.5 px-3 font-semibold">Paid / Tenure</th>
-              <th scope="col" className="py-2.5 px-3 font-semibold text-right rounded-r-[12px]">Outstanding</th>
+              <th scope="col" className="py-2.5 px-3 font-semibold text-right">Outstanding</th>
+              <th scope="col" className="py-2.5 px-3 font-semibold text-right rounded-r-[12px]">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E8EFE5] font-medium">
@@ -117,12 +122,45 @@ export default function AgentActiveClientsTab({ store }) {
                   <td className={`py-2.5 px-3 text-right font-semibold whitespace-nowrap ${l ? 'text-[#202C24]' : 'text-[#496B50]'}`}>
                     {l ? `₹${Number(l.totalOutstanding).toLocaleString('en-IN')}` : '₹0'}
                   </td>
+                  <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                    {l && (
+                      <button
+                        type="button"
+                        onClick={() => setForceCloseLoanTarget(l)}
+                        className="px-3 py-1.5 rounded-[8px] bg-[#202C24] hover:bg-[#496B50] text-white text-xs font-semibold cursor-pointer"
+                      >
+                        Force Close
+                      </button>
+                    )}
+                  </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+      <ForceCloseModal
+        loan={forceCloseLoanTarget}
+        onClose={() => setForceCloseLoanTarget(null)}
+        onConfirm={({ loanId, mode, referenceId, remarks }) => {
+          try {
+            const res = store.forecloseLoan({
+              loanId,
+              mode,
+              referenceId,
+              remarks,
+              agentId: forceCloseLoanTarget?.agentId,
+            });
+            setForceCloseLoanTarget(null);
+            showToast(
+              `Loan ${loanId} force closed! Settled ₹${res.totalSettlementAmount.toLocaleString('en-IN')}.`,
+              'success'
+            );
+          } catch (err) {
+            showToast(`Error: ${err.message}`, 'error');
+          }
+        }}
+      />
     </div>
   );
 }

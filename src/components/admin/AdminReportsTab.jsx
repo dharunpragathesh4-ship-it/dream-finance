@@ -3,6 +3,7 @@ import { exportToCsv, formatMonthLabel, formatShortDate } from '../../utils/form
 import SelectMenu from '../SelectMenu.jsx';
 import AdminCapitalProfitabilitySection from './AdminCapitalProfitabilitySection.jsx';
 import AdminNetProfitSection from './AdminNetProfitSection.jsx';
+import ForceCloseModal from '../ForceCloseModal.jsx';
 
 const EXP_CATEGORY_OPTIONS = [
   { value: 'Office Rent', label: 'Office Rent' },
@@ -23,6 +24,7 @@ const EXP_MODE_OPTIONS = [
 export default function AdminReportsTab({ state, store, selectedReportMonth, setSelectedReportMonth, showToast }) {
   const [reportView, setReportView] = useState('portfolio');
   const [accountsView, setAccountsView] = useState('closed');
+  const [forceCloseLoanTarget, setForceCloseLoanTarget] = useState(null);
   const [balanceYear, setBalanceYear] = useState('ALL');
   const [expMonth, setExpMonth] = useState('ALL');
   const [showExpForm, setShowExpForm] = useState(false);
@@ -725,11 +727,14 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
                     <th className="py-3 px-3 text-right whitespace-nowrap">Paid</th>
                     <th className="py-3 px-3 text-right whitespace-nowrap">Out. Principal</th>
                     <th className="py-3 px-3 text-right whitespace-nowrap">Out. Interest</th>
-                    <th className="py-3 pl-3 pr-6 text-right whitespace-nowrap">Total Outstanding</th>
+                    <th className="py-3 px-3 text-right whitespace-nowrap">Total Outstanding</th>
+                    <th className="py-3 pl-3 pr-6 text-right whitespace-nowrap no-print">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E8EFE5]">
-                  {(report.activeAccounts || []).map(acc => (
+                  {(report.activeAccounts || []).map(acc => {
+                    const fullLoan = (state?.loans || []).find(l => l.id === acc.loanId);
+                    return (
                     <tr key={acc.loanId} className="hover:bg-[#E8EFE5]/40 transition-colors">
                       <td className="py-3.5 pl-6 pr-3 whitespace-nowrap">
                         <div className="font-semibold text-[#202C24] tabular-nums">{acc.loanId}</div>
@@ -761,11 +766,23 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
                       <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-medium text-[#202C24]">
                         ₹{acc.outstandingInterest.toLocaleString('en-IN')}
                       </td>
-                      <td className="py-3.5 pl-3 pr-6 text-right whitespace-nowrap tabular-nums font-semibold text-[#202C24]">
+                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-semibold text-[#202C24]">
                         ₹{acc.totalOutstanding.toLocaleString('en-IN')}
                       </td>
+                      <td className="py-3.5 pl-3 pr-6 text-right whitespace-nowrap no-print">
+                        {fullLoan && (
+                          <button
+                            type="button"
+                            onClick={() => setForceCloseLoanTarget(fullLoan)}
+                            className="px-3 py-1.5 rounded-[8px] bg-[#202C24] hover:bg-[#496B50] text-white text-xs font-semibold cursor-pointer"
+                          >
+                            Force Close
+                          </button>
+                        )}
+                      </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -822,6 +839,24 @@ export default function AdminReportsTab({ state, store, selectedReportMonth, set
       </div>
         </>
       )}
+      <ForceCloseModal
+        loan={forceCloseLoanTarget}
+        onClose={() => setForceCloseLoanTarget(null)}
+        onConfirm={({ loanId, mode, referenceId, remarks }) => {
+          try {
+            const res = store.forecloseLoan({ loanId, mode, referenceId, remarks });
+            setForceCloseLoanTarget(null);
+            if (showToast) {
+              showToast(
+                `Loan ${loanId} force closed! Settled ₹${res.totalSettlementAmount.toLocaleString('en-IN')} (${res.closureCertificateNo}).`,
+                'success'
+              );
+            }
+          } catch (err) {
+            if (showToast) showToast(`Error: ${err.message}`, 'error');
+          }
+        }}
+      />
     </div>
   );
 }

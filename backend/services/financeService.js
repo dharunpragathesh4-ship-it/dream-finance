@@ -13,6 +13,7 @@ const {
   CapitalRecord,
   BadDebtRecord,
   FinancialReport,
+  ForeclosureRecord,
 } = require('../models');
 const { AppError } = require('../middleware/errorHandler');
 
@@ -871,9 +872,141 @@ async function saveFinancialReportSnapshot({ reportType, periodType, periodKey, 
   return doc;
 }
 
+async function forecloseLoan({ loanId, mode = 'Cash', referenceId = '', remarks = '', idempotencyKey, actor }) {
+  if (idempotencyKey) {
+    const existingReceipt = await Receipt.findOne({ idempotencyKey }).lean();
+    if (existingReceipt) {
+      const existingForeclosure = await ForeclosureRecord.findOne({ loanId }).lean();
+      return { receipt: existingReceipt, foreclosure: existingForeclosure, duplicate: true };
+    }
+  }
+
+  const session = await mongoose.startSession();
+  let result = null;
+
+  try {
+    await session.withTransaction(async () => {
+      const loan = await Loan.findOne({ loanId }).session(session);
+      if (!loan) throw new AppError('Loan not found', 404);
+      if (loan.status === 'Closed') throw new AppError('Loan is already closed', 400);
+
+      if (actor.role === 'agent' && actor.profileId && loan.agentId !== actor.profileId) {
+        throw new AppError('Agents can only force close their assigned loans', 403);
+      }
+
+      const unpaidSlots = loan.schedule.filter((s) => s.status !== 'Paid');
+      const totalSettlementAmount = unpaidSlots.reduce(
+        (sum, s) => sum + Math.max(0, Number(s.amountDue || 0) - Number(s.paidAmount || 0)),
+        0
+      );
+
+      if (totalSettlementAmount <= 0) {
+        throw new AppError('No remaining EMI balance to settle on this loan', 400);
+      }
+
+      const principalSettled = Math.max(0, Number(loan.principal || 0) - Number(loan.principalRecovered || 0));
+      const interestSettled = Math.max(0, totalSettlementAmount - principalSettled);
+
+      const today = new Date().toISOString().split('T')[0];
+      const receiptNo = `RCP-FC-${Date.now()}-${uuidv4().slice(0, 4).toUpperCase()}`;
+      const foreclosureId = `FC-${Date.now().toString().slice(-6)}-${uuidv4().slice(0, 4).toUpperCase()}`;
+      const closureCertificateNo =
+        loan.closureCertificateNo ||
+        `DFC-CLS-${today.slice(0, 4)}-${uuidv4().slice(0, 6).toUpperCase()}`;
+
+      for (const slot of unpaidSlots) {
+        slot.paidAmount = Number(slot.amountDue || 0);
+        slot.status = 'Paid';
+        slot.paidDate = today;
+        slot.receiptNo = receiptNo;
+      }
+
+      loan.amountRecovered = Number(loan.amountRecovered || 0) + totalSettlementAmount;
+      loan.principalRecovered = Number(loan.principalRecovered || 0) + principalSettled;
+      loan.interestEarned = Number(loan.interestEarned || 0) + interestSettled;
+      loan.status = 'Closed';
+      loan.closureDate = today;
+      loan.closureCertificateNo = closureCertificateNo;
+      loan.settlementRemarks = remarks || 'Force closed - all remaining EMIs paid in full';
+      await loan.save({ session });
+
+      const [receipt] = await Receipt.create(
+        [
+          {
+            receiptNo,
+            idempotencyKey: idempotencyKey || undefined,
+            loanId: loan.loanId,
+            clientId: loan.clientId,
+            agentId: actor.profileId || loan.agentId,
+            sectorId: loan.sectorId,
+            cycleId: loan.cycleId,
+            weekNumber: loan.tenureWeeks,
+            amount: totalSettlementAmount,
+            principalComponent: principalSettled,
+            interestComponent: interestSettled,
+            mode,
+            referenceId: referenceId || '',
+            collectedDate: today,
+          },
+        ],
+        { session }
+      );
+
+      const [foreclosure] = await ForeclosureRecord.create(
+        [
+          {
+            foreclosureId,
+            loanId: loan.loanId,
+            clientId: loan.clientId,
+            agentId: actor.profileId || loan.agentId,
+            foreclosedDate: today,
+            remainingWeeksSettled: unpaidSlots.length,
+            principalSettled,
+            interestSettled,
+            totalSettlementAmount,
+            mode,
+            referenceId: referenceId || '',
+            receiptNo,
+            closureCertificateNo,
+            remarks: loan.settlementRemarks,
+            processedBy: actor?.name || 'Administrator',
+          },
+        ],
+        { session }
+      );
+
+      await Agent.updateOne(
+        { agentId: actor.profileId || loan.agentId },
+        { $inc: { lifetimeCollections: totalSettlementAmount } },
+        { session }
+      );
+
+      await AuditLog.create(
+        [
+          {
+            user: actor?.name || 'Administrator',
+            role: actor?.role || 'admin',
+            action: 'LOAN_FORCE_CLOSED',
+            entity: loan.loanId,
+            details: `Force closed ${unpaidSlots.length} remaining week(s) for ₹${totalSettlementAmount} via ${mode} (${receiptNo})`,
+          },
+        ],
+        { session }
+      );
+
+      result = { loan, receipt, foreclosure, duplicate: false };
+    });
+  } finally {
+    await session.endSession();
+  }
+
+  return result;
+}
+
 module.exports = {
   generateSchedule,
   recordCollection,
+  forecloseLoan,
   approveLoanRequest,
   getCompanyPortfolioReport,
   getCompanyBalanceSheet,

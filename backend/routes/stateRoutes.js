@@ -18,6 +18,7 @@ const {
   CapitalRecord,
   BadDebtRecord,
   FinancialReport,
+  ForeclosureRecord,
 } = require('../models');
 const { requireAuth } = require('../middleware/auth');
 const { asyncHandler } = require('../middleware/errorHandler');
@@ -63,6 +64,7 @@ router.get(
       capitalDocs,
       badDebtDocs,
       financialReportDocs,
+      foreclosureDocs,
     ] = await Promise.all([
       AppSetting.findOne({ key: 'default' }).lean(),
       Sector.find().sort({ sectorId: 1 }).lean(),
@@ -86,6 +88,7 @@ router.get(
       req.user.role === 'admin' ? CapitalRecord.find().sort({ date: -1, createdAt: -1 }).lean() : Promise.resolve([]),
       req.user.role === 'admin' ? BadDebtRecord.find().sort({ recognizedDate: -1, createdAt: -1 }).lean() : Promise.resolve([]),
       req.user.role === 'admin' ? FinancialReport.find().sort({ periodKey: -1, createdAt: -1 }).lean() : Promise.resolve([]),
+      isClient ? Promise.resolve([]) : ForeclosureRecord.find(isAgent ? { agentId: req.user.profileId } : {}).sort({ foreclosedDate: -1 }).lean(),
     ]);
 
     const clientMap = new Map(clientDocs.map(c => [c.clientId, c]));
@@ -199,6 +202,8 @@ router.get(
         agentId: l.agentId,
         agentName: agent?.name || l.agentId,
         status: l.status || 'Active',
+        closureDate: l.closureDate || (l.status === 'Closed' ? (schedule.filter(s => s.status === 'Paid').slice(-1)[0]?.paidDate || l.disbursedDate) : undefined),
+        settlementRemarks: l.settlementRemarks || undefined,
         closureCertificateNo: l.closureCertificateNo,
         totalPaidWeeks: paidWeeks,
         totalPaidAmount: l.amountRecovered || 0,
@@ -392,6 +397,7 @@ router.get(
       capitalRecords,
       badDebtRecords,
       financialReports,
+      foreclosureRecords: foreclosureDocs,
     });
   })
 );

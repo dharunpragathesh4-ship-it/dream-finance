@@ -139,6 +139,14 @@ const financialReportSnapshotSchema = z.object({
   notes: z.string().max(500).optional().default(''),
 });
 
+const forecloseLoanSchema = z.object({
+  loanId: z.string().min(1, 'Loan ID is required'),
+  mode: z.enum(['Cash', 'UPI', 'Bank Transfer']).default('Cash'),
+  referenceId: z.string().optional().default(''),
+  remarks: z.string().max(500).optional().default('Force closed - all remaining EMIs paid in full'),
+  idempotencyKey: z.string().min(8).optional(),
+});
+
 module.exports = {
   loginSchema,
   collectEmiSchema,
@@ -156,4 +164,5 @@ module.exports = {
   capitalRecordSchema,
   badDebtSchema,
   financialReportSnapshotSchema,
+  forecloseLoanSchema,
 };

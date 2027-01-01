@@ -1,15 +1,16 @@
 const express = require('express');
-const { Loan, LoanRequest, Receipt, AuditLog } = require('../models');
+const { Loan, LoanRequest, Receipt, AuditLog, ForeclosureRecord } = require('../models');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const {
   collectEmiSchema,
+  forecloseLoanSchema,
   nonPaymentSchema,
   submitLoanRequestSchema,
   approveRequestSchema,
   rejectRequestSchema,
 } = require('../validators/schemas');
-const { recordCollection, approveLoanRequest } = require('../services/financeService');
+const { recordCollection, forecloseLoan, approveLoanRequest } = require('../services/financeService');
 
 const router = express.Router();
 router.use(requireAuth);
@@ -181,6 +182,28 @@ router.post(
     const payload = collectEmiSchema.parse(req.body);
     const result = await recordCollection({ ...payload, actor: req.user });
     res.status(result.duplicate ? 200 : 201).json(result);
+  })
+);
+
+// Agent or Admin force-closes an active loan by settling all remaining EMIs instantly
+router.post(
+  '/foreclose',
+  requireRole('agent', 'admin'),
+  asyncHandler(async (req, res) => {
+    const payload = forecloseLoanSchema.parse(req.body);
+    const result = await forecloseLoan({ ...payload, actor: req.user });
+    res.status(result.duplicate ? 200 : 201).json(result);
+  })
+);
+
+// List foreclosure records
+router.get(
+  '/foreclosures',
+  requireRole('agent', 'admin'),
+  asyncHandler(async (req, res) => {
+    const filter = req.user.role === 'agent' && req.user.profileId ? { agentId: req.user.profileId } : {};
+    const foreclosures = await ForeclosureRecord.find(filter).sort({ foreclosedDate: -1, createdAt: -1 }).lean();
+    res.json({ foreclosures });
   })
 );
 
