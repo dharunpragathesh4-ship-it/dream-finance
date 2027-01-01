@@ -63758,7 +63758,7 @@ export const INITIAL_DATA = {
       "agentId": "AGT-01",
       "agentName": "DOSS",
       "status": "Closed",
-      "closureCertificateNo": "DFC-CLS-2026-0035",
+      "closureCertificateNo": "DFC-CLS-2026-0010",
       "totalPaidWeeks": 16,
       "totalPaidAmount": 14000,
       "paidPrincipal": 10200,
