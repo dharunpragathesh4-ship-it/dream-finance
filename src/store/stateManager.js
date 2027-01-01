@@ -4,7 +4,7 @@ import { apiFetchState, apiRequest, getAuthToken } from '../services/api.js';
 
 export class StateManager {
   constructor() {
-    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V9';
+    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V10';
     this.state = this.loadState();
     this.subscribers = [];
     this.initSchedulesIfNeeded();
@@ -804,6 +804,16 @@ export class StateManager {
 
   getCompanyFinancialReport(selectedMonth = null) {
     const getLoanPaidMetrics = (loan) => {
+      if (loan.status === 'Closed') {
+        const p = Number(loan.principal || 0);
+        const i = Number(loan.interest || 0);
+        return {
+          principalCollected: p,
+          interestCollected: i,
+          totalCollected: p + i,
+          paidWeeks: Number(loan.tenureWeeks || (loan.schedule || []).length || 0)
+        };
+      }
       if (loan.schedule && loan.schedule.length > 0) {
         let p = 0;
         let i = 0;
