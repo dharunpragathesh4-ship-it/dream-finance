@@ -146,27 +146,35 @@ router.get(
       const agent = agentMap.get(l.agentId);
       const cycle = cycleMap.get(l.cycleId);
       const totalRepayable = l.totalPayable || l.principal + l.interest;
+      const weeksCount = Number(l.tenureWeeks || (l.schedule || []).length || 1);
       const principalPerWeek = totalRepayable > 0 ? Math.round((l.weeklyEmi * l.principal) / totalRepayable) : 0;
       const interestPerWeek = Math.max(0, l.weeklyEmi - principalPerWeek);
+      const pBase = Math.floor(l.principal / weeksCount);
+      const pRem = l.principal - pBase * weeksCount;
 
-      const schedule = (l.schedule || []).map(s => ({
-        week: s.weekNumber,
-        dueDate: s.dueDate,
-        amount: s.amountDue,
-        emi: s.amountDue,
-        principal: principalPerWeek,
-        interest: interestPerWeek,
-        paidAmount: s.paidAmount || 0,
-        status:
-          s.status === 'Overdue'
-            ? 'Missed'
-            : s.status === 'Due'
-              ? 'Due Today'
-              : s.status,
-        paidDate: s.paidDate || null,
-        receiptNo: s.receiptNo || null,
-        missedReason: s.missedReason || null,
-      }));
+      const schedule = (l.schedule || []).map((s, idx) => {
+        const emiAmt = Number(s.amountDue || l.weeklyEmi || 0);
+        const instPrincipal = idx < weeksCount ? pBase + (idx < pRem ? 1 : 0) : principalPerWeek;
+        const instInterest = Math.max(0, emiAmt - instPrincipal);
+        return {
+          week: s.weekNumber,
+          dueDate: s.dueDate,
+          amount: s.amountDue,
+          emi: s.amountDue,
+          principal: instPrincipal,
+          interest: instInterest,
+          paidAmount: s.paidAmount || 0,
+          status:
+            s.status === 'Overdue'
+              ? 'Missed'
+              : s.status === 'Due'
+                ? 'Due Today'
+                : s.status,
+          paidDate: s.paidDate || null,
+          receiptNo: s.receiptNo || null,
+          missedReason: s.missedReason || null,
+        };
+      });
 
       const paidWeeks = schedule.filter(s => s.status === 'Paid').length;
       const nextInst = schedule.find(s => s.status !== 'Paid');
