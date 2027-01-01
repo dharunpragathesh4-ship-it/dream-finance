@@ -4,7 +4,7 @@ import { apiFetchState, apiRequest, getAuthToken } from '../services/api.js';
 
 export class StateManager {
   constructor() {
-    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V10';
+    this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V11';
     this.state = this.loadState();
     this.subscribers = [];
     this.initSchedulesIfNeeded();
