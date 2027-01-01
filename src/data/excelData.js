@@ -364,8 +364,21 @@ export const INITIAL_DATA = {
   ],
   "loanCycles": [
     {
+      "id": "CYCLE-A-16",
+      "name": "Cycle A (16 Weeks)",
+      "principal": 10200,
+      "interest": 3800,
+      "totalRepayable": 14000,
+      "tenureWeeks": 16,
+      "weeklyEmi": 875,
+      "principalPerWeek": 638,
+      "interestPerWeek": 237,
+      "activeLoans": 0,
+      "description": "Primary Cycle A branch (16 weeks)."
+    },
+    {
       "id": "CYCLE-A",
-      "name": "Cycle A",
+      "name": "Cycle A (20 Weeks)",
       "principal": 12500,
       "interest": 5000,
       "totalRepayable": 17500,
@@ -374,7 +387,7 @@ export const INITIAL_DATA = {
       "principalPerWeek": 625,
       "interestPerWeek": 250,
       "activeLoans": 66,
-      "description": "Standard primary credit cycle."
+      "description": "Standard Cycle A branch (20 weeks)."
     },
     {
       "id": "CYCLE-B",
@@ -387,7 +400,7 @@ export const INITIAL_DATA = {
       "principalPerWeek": 781,
       "interestPerWeek": 269,
       "activeLoans": 94,
-      "description": "Enhanced second-stage credit cycle."
+      "description": "Enhanced second-stage credit cycle (32 weeks)."
     }
   ],
   "agents": [

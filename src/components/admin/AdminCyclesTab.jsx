@@ -16,10 +16,15 @@ export default function AdminCyclesTab({ state, onOpenAddCycleModal }) {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
         {state.loanCycles.map(cycle => (
           <div key={cycle.id} className="bg-white rounded-[20px] p-4 sm:p-6 border border-[#B6C9B2]">
-            <h4 className="text-lg sm:text-xl font-semibold text-[#202C24]">{cycle.name}</h4>
+            <div className="flex items-center justify-between gap-2">
+              <h4 className="text-lg sm:text-xl font-semibold text-[#202C24]">{cycle.name}</h4>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E8EFE5] text-[#496B50] text-xs font-semibold tabular-nums">
+                {cycle.tenureWeeks} wks
+              </span>
+            </div>
 
             <div className="grid grid-cols-2 gap-3 mt-4 p-3 sm:p-4 bg-[#E8EFE5]/70 rounded-[12px] border border-[#E8EFE5] text-xs sm:text-sm">
               <div>
