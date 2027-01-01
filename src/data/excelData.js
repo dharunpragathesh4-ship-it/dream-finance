@@ -373,7 +373,7 @@ export const INITIAL_DATA = {
       "weeklyEmi": 875,
       "principalPerWeek": 638,
       "interestPerWeek": 237,
-      "activeLoans": 16,
+      "activeLoans": 11,
       "description": "Primary Cycle A branch (16 weeks)."
     },
     {
@@ -2323,8 +2323,8 @@ export const INITIAL_DATA = {
       "sectorId": "SEC-23",
       "referredByAgentId": "AGT-01",
       "occupation": "",
-      "activeLoanId": "LN-2026-095",
-      "completedLoanId": null,
+      "activeLoanId": null,
+      "completedLoanId": "LN-2026-095",
       "kycStatus": "Verified",
       "consentWhatsApp": true,
       "avatar": ""
@@ -2351,8 +2351,8 @@ export const INITIAL_DATA = {
       "sectorId": "SEC-23",
       "referredByAgentId": "AGT-01",
       "occupation": "",
-      "activeLoanId": "LN-2026-097",
-      "completedLoanId": null,
+      "activeLoanId": null,
+      "completedLoanId": "LN-2026-097",
       "kycStatus": "Verified",
       "consentWhatsApp": true,
       "avatar": ""
@@ -2365,8 +2365,8 @@ export const INITIAL_DATA = {
       "sectorId": "SEC-23",
       "referredByAgentId": "AGT-01",
       "occupation": "",
-      "activeLoanId": "LN-2026-098",
-      "completedLoanId": null,
+      "activeLoanId": null,
+      "completedLoanId": "LN-2026-098",
       "kycStatus": "Verified",
       "consentWhatsApp": true,
       "avatar": ""
@@ -2379,8 +2379,8 @@ export const INITIAL_DATA = {
       "sectorId": "SEC-23",
       "referredByAgentId": "AGT-01",
       "occupation": "",
-      "activeLoanId": "LN-2026-099",
-      "completedLoanId": null,
+      "activeLoanId": null,
+      "completedLoanId": "LN-2026-099",
       "kycStatus": "Verified",
       "consentWhatsApp": true,
       "avatar": ""
@@ -2393,8 +2393,8 @@ export const INITIAL_DATA = {
       "sectorId": "SEC-23",
       "referredByAgentId": "AGT-01",
       "occupation": "",
-      "activeLoanId": "LN-2026-100",
-      "completedLoanId": null,
+      "activeLoanId": null,
+      "completedLoanId": "LN-2026-100",
       "kycStatus": "Verified",
       "consentWhatsApp": true,
       "avatar": ""
@@ -39880,7 +39880,7 @@ export const INITIAL_DATA = {
       "sectorId": "SEC-23",
       "agentId": "AGT-01",
       "agentName": "DOSS",
-      "status": "Active",
+      "status": "Closed",
       "totalPaidWeeks": 16,
       "totalPaidAmount": 14000,
       "paidPrincipal": 10200,
@@ -40099,7 +40099,10 @@ export const INITIAL_DATA = {
           "mode": "Cash",
           "refId": null
         }
-      ]
+      ],
+      "closureDate": "2027-01-01",
+      "closedDate": "2027-01-01",
+      "closureCertificateNo": "DFC-CLS-2027-0046"
     },
     {
       "id": "LN-2026-096",
@@ -40356,7 +40359,7 @@ export const INITIAL_DATA = {
       "sectorId": "SEC-23",
       "agentId": "AGT-01",
       "agentName": "DOSS",
-      "status": "Active",
+      "status": "Closed",
       "totalPaidWeeks": 16,
       "totalPaidAmount": 14000,
       "paidPrincipal": 10200,
@@ -40575,7 +40578,10 @@ export const INITIAL_DATA = {
           "mode": "Cash",
           "refId": null
         }
-      ]
+      ],
+      "closureDate": "2027-01-01",
+      "closedDate": "2027-01-01",
+      "closureCertificateNo": "DFC-CLS-2027-0047"
     },
     {
       "id": "LN-2026-098",
@@ -40594,7 +40600,7 @@ export const INITIAL_DATA = {
       "sectorId": "SEC-23",
       "agentId": "AGT-01",
       "agentName": "DOSS",
-      "status": "Active",
+      "status": "Closed",
       "totalPaidWeeks": 16,
       "totalPaidAmount": 14000,
       "paidPrincipal": 10200,
@@ -40813,7 +40819,10 @@ export const INITIAL_DATA = {
           "mode": "Cash",
           "refId": null
         }
-      ]
+      ],
+      "closureDate": "2027-01-01",
+      "closedDate": "2027-01-01",
+      "closureCertificateNo": "DFC-CLS-2027-0048"
     },
     {
       "id": "LN-2026-099",
@@ -40832,7 +40841,7 @@ export const INITIAL_DATA = {
       "sectorId": "SEC-23",
       "agentId": "AGT-01",
       "agentName": "DOSS",
-      "status": "Active",
+      "status": "Closed",
       "totalPaidWeeks": 16,
       "totalPaidAmount": 14000,
       "paidPrincipal": 10200,
@@ -41051,7 +41060,10 @@ export const INITIAL_DATA = {
           "mode": "Cash",
           "refId": null
         }
-      ]
+      ],
+      "closureDate": "2027-01-01",
+      "closedDate": "2027-01-01",
+      "closureCertificateNo": "DFC-CLS-2027-0049"
     },
     {
       "id": "LN-2026-100",
@@ -41070,7 +41082,7 @@ export const INITIAL_DATA = {
       "sectorId": "SEC-23",
       "agentId": "AGT-01",
       "agentName": "DOSS",
-      "status": "Active",
+      "status": "Closed",
       "totalPaidWeeks": 16,
       "totalPaidAmount": 14000,
       "paidPrincipal": 10200,
@@ -41289,7 +41301,10 @@ export const INITIAL_DATA = {
           "mode": "Cash",
           "refId": null
         }
-      ]
+      ],
+      "closureDate": "2027-01-01",
+      "closedDate": "2027-01-01",
+      "closureCertificateNo": "DFC-CLS-2027-0050"
     },
     {
       "id": "LN-2026-101",
