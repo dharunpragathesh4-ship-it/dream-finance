@@ -1,7 +1,20 @@
 const jwt = require('jsonwebtoken');
 
+let warnedDevFallback = false;
+
 function getJwtSecret() {
-  return process.env.JWT_SECRET || 'dream-finance-dev-secret-change-in-prod';
+  const secret = (process.env.JWT_SECRET || '').trim();
+  if (secret) {
+    return secret;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET environment variable is required in production');
+  }
+  if (!warnedDevFallback) {
+    warnedDevFallback = true;
+    console.warn('[Auth] JWT_SECRET is not set; using local development fallback secret.');
+  }
+  return 'dream-finance-dev-secret-change-in-prod';
 }
 
 function requireAuth(req, res, next) {
