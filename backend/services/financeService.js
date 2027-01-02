@@ -1,5 +1,9 @@
 const mongoose = require('mongoose');
 const { randomUUID: uuidv4 } = require('crypto');
+
+function generateEntityId(prefix) {
+  return `${prefix}-${uuidv4().replace(/-/g, '').slice(0, 10).toUpperCase()}`;
+}
 const {
   Loan,
   LoanCycle,
@@ -182,8 +186,8 @@ async function approveLoanRequest({ requestId, disbursementMode, disbursementRef
       const cycle = await LoanCycle.findOne({ cycleId: request.cycleId }).session(session);
       if (!cycle) throw new AppError('Loan cycle not found', 404);
 
-      const clientId = `CL-${Date.now().toString().slice(-6)}`;
-      const loanId = `LN-${Date.now().toString().slice(-6)}`;
+      const clientId = generateEntityId('CL');
+      const loanId = generateEntityId('LN');
       const today = new Date().toISOString().split('T')[0];
 
       await Client.create(
@@ -741,7 +745,7 @@ async function createCapitalRecord({ date, type, amount, source, notes, actor })
   const financialYear = getFinancialYearFromDate(date);
   if (!financialYear) throw new AppError('Invalid capital record date', 400);
 
-  const capitalId = `CAP-${Date.now().toString().slice(-6)}-${uuidv4().slice(0, 4).toUpperCase()}`;
+  const capitalId = generateEntityId('CAP');
   const record = await CapitalRecord.create({
     capitalId,
     date,
@@ -789,7 +793,7 @@ async function createBadDebtRecord({ loanId, recognizedDate, amount, reason, act
   }
 
   const financialYear = getFinancialYearFromDate(recognizedDate);
-  const badDebtId = `BD-${Date.now().toString().slice(-6)}-${uuidv4().slice(0, 4).toUpperCase()}`;
+  const badDebtId = generateEntityId('BD');
 
   const record = await BadDebtRecord.create({
     badDebtId,
@@ -935,7 +939,7 @@ async function forecloseLoan({ loanId, mode = 'Cash', referenceId = '', remarks 
 
       const today = new Date().toISOString().split('T')[0];
       const receiptNo = `RCP-FC-${Date.now()}-${uuidv4().slice(0, 4).toUpperCase()}`;
-      const foreclosureId = `FC-${Date.now().toString().slice(-6)}-${uuidv4().slice(0, 4).toUpperCase()}`;
+      const foreclosureId = generateEntityId('FC');
       const closureCertificateNo =
         loan.closureCertificateNo ||
         `DFC-CLS-${today.slice(0, 4)}-${uuidv4().slice(0, 6).toUpperCase()}`;
@@ -1030,6 +1034,7 @@ async function forecloseLoan({ loanId, mode = 'Cash', referenceId = '', remarks 
 }
 
 module.exports = {
+  generateEntityId,
   generateSchedule,
   allocateCollectionPayment,
   recordCollection,

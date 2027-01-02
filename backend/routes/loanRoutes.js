@@ -10,7 +10,7 @@ const {
   approveRequestSchema,
   rejectRequestSchema,
 } = require('../validators/schemas');
-const { recordCollection, forecloseLoan, approveLoanRequest } = require('../services/financeService');
+const { generateEntityId, recordCollection, forecloseLoan, approveLoanRequest } = require('../services/financeService');
 
 const router = express.Router();
 router.use(requireAuth);
@@ -52,7 +52,7 @@ router.post(
   requireRole('agent', 'admin'),
   asyncHandler(async (req, res) => {
     const payload = submitLoanRequestSchema.parse(req.body);
-    const requestId = `REQ-${Date.now().toString().slice(-6)}`;
+    const requestId = generateEntityId('REQ');
 
     const created = await LoanRequest.create({
       requestId,

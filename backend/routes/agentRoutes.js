@@ -3,6 +3,7 @@ const { FollowUpLog, AgentQuery, Receipt, Expenditure, AuditLog } = require('../
 const { requireAuth, requireRole } = require('../middleware/auth');
 const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const { followUpSchema, agentQuerySchema, expenditureSchema } = require('../validators/schemas');
+const { generateEntityId } = require('../services/financeService');
 
 const router = express.Router();
 router.use(requireAuth, requireRole('agent', 'admin'));
@@ -37,7 +38,7 @@ router.post(
   asyncHandler(async (req, res) => {
     const payload = followUpSchema.parse(req.body);
     const log = await FollowUpLog.create({
-      logId: `FUL-${Date.now().toString().slice(-6)}`,
+      logId: generateEntityId('FUL'),
       agentId: req.user.profileId || 'AGT-01',
       ...payload,
     });
@@ -60,7 +61,7 @@ router.post(
   asyncHandler(async (req, res) => {
     const payload = agentQuerySchema.parse(req.body);
     const query = await AgentQuery.create({
-      queryId: `QRY-${Date.now().toString().slice(-6)}`,
+      queryId: generateEntityId('QRY'),
       ...payload,
     });
     res.status(201).json({ query });
@@ -112,7 +113,7 @@ router.post(
   '/expenses',
   asyncHandler(async (req, res) => {
     const payload = expenditureSchema.parse(req.body);
-    const expenseId = `EXP-${Date.now().toString().slice(-6)}`;
+    const expenseId = generateEntityId('EXP');
     const agentId = req.user.role === 'agent' ? (req.user.profileId || 'AGT-01') : 'ADMIN';
     const submittedBy = req.user.name || 'Administrator';
 
