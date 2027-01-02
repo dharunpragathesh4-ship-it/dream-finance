@@ -950,6 +950,24 @@ export class StateManager {
   }
 
   getCompanyFinancialReport(selectedMonth = null) {
+    const getInstPaidBreakdown = (loan, inst) => {
+      const emiVal = Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0);
+      const instP = Number(inst.principal ?? loan.principalPerWeek ?? 0);
+      const instI = Number(inst.interest ?? loan.interestPerWeek ?? Math.max(0, emiVal - instP));
+
+      if (inst.status === 'Paid') {
+        return { p: instP, i: instI, total: instP + instI, isPaidFull: true };
+      }
+      const partialAmt = Number(inst.paidAmount || 0);
+      if (partialAmt > 0 && emiVal > 0) {
+        const capped = Math.min(emiVal, partialAmt);
+        const p = Math.round((capped * instP) / emiVal);
+        const i = Math.max(0, capped - p);
+        return { p, i, total: capped, isPaidFull: false };
+      }
+      return { p: 0, i: 0, total: 0, isPaidFull: false };
+    };
+
     const getLoanPaidMetrics = (loan) => {
       if (loan.status === 'Closed') {
         const p = Number(loan.principal || 0);
@@ -964,18 +982,21 @@ export class StateManager {
       if (loan.schedule && loan.schedule.length > 0) {
         let p = 0;
         let i = 0;
+        let total = 0;
         let paidWeeks = 0;
         loan.schedule.forEach(inst => {
-          if (inst.status === 'Paid') {
-            p += Number(inst.principal || 0);
-            i += Number(inst.interest || 0);
-            paidWeeks++;
+          const b = getInstPaidBreakdown(loan, inst);
+          if (b.total > 0) {
+            p += b.p;
+            i += b.i;
+            total += b.total;
+            if (b.isPaidFull) paidWeeks++;
           }
         });
         return {
           principalCollected: p,
           interestCollected: i,
-          totalCollected: p + i,
+          totalCollected: total,
           paidWeeks
         };
       }
@@ -1144,22 +1165,22 @@ export class StateManager {
 
       if (loan.schedule && loan.schedule.length > 0) {
         loan.schedule.forEach(inst => {
-          if (inst.status === 'Paid' && inst.paidDate) {
+          if ((inst.status === 'Paid' || inst.status === 'Partial' || Number(inst.paidAmount || 0) > 0) && inst.paidDate) {
+            const b = getInstPaidBreakdown(loan, inst);
+            if (b.total <= 0) return;
             const m = ensureMonth(inst.paidDate);
             if (m) {
-              const p = Number(inst.principal || 0);
-              const i = Number(inst.interest || 0);
               if (loan.status === 'Closed') {
-                m.closedPrincipal += p;
-                m.closedInterest += i;
+                m.closedPrincipal += b.p;
+                m.closedInterest += b.i;
               } else {
-                m.activePrincipal += p;
-                m.activeInterest += i;
+                m.activePrincipal += b.p;
+                m.activeInterest += b.i;
               }
-              m.totalPrincipal += p;
-              m.totalInterest += i;
-              m.totalCollected += p + i;
-              m.installmentsCount++;
+              m.totalPrincipal += b.p;
+              m.totalInterest += b.i;
+              m.totalCollected += b.total;
+              if (b.isPaidFull) m.installmentsCount++;
             }
           }
         });
@@ -1241,11 +1262,14 @@ export class StateManager {
 
         if (loan.schedule && loan.schedule.length > 0) {
           loan.schedule.forEach(inst => {
-            if (inst.status === 'Paid' && inst.paidDate && inst.paidDate.slice(0, 7) === activeMonthKey) {
-              principalCollected += Number(inst.principal || 0);
-              interestCollected += Number(inst.interest || 0);
-              installmentsCount++;
-              hadMonthActivity = true;
+            if ((inst.status === 'Paid' || inst.status === 'Partial' || Number(inst.paidAmount || 0) > 0) && inst.paidDate && inst.paidDate.slice(0, 7) === activeMonthKey) {
+              const b = getInstPaidBreakdown(loan, inst);
+              if (b.total > 0) {
+                principalCollected += b.p;
+                interestCollected += b.i;
+                if (b.isPaidFull) installmentsCount++;
+                hadMonthActivity = true;
+              }
             }
           });
         } else if (loan.status === 'Closed') {
@@ -1762,14 +1786,20 @@ export class StateManager {
 
       if (Array.isArray(loan.schedule) && loan.schedule.length > 0) {
         loan.schedule.forEach(inst => {
-          if (inst.status === 'Paid' && inst.paidDate) {
+          if ((inst.status === 'Paid' || inst.status === 'Partial' || Number(inst.paidAmount || 0) > 0) && inst.paidDate) {
             if (inst.receiptNumber && seenReceiptNos.has(inst.receiptNumber)) return;
             if (inst.receiptNo && seenReceiptNos.has(inst.receiptNo)) return;
-            const explicitI = inst.interest != null ? Number(inst.interest) : null;
-            const paidAmt = Number(inst.paidAmount || inst.amountDue || inst.emi || 0);
-            const interest = explicitI != null && Number.isFinite(explicitI)
-              ? explicitI
-              : Math.round(paidAmt * interestRatio);
+            const emiVal = Number(inst.emi ?? inst.amount ?? loan.weeklyEmi ?? 0);
+            const instP = Number(inst.principal ?? loan.principalPerWeek ?? 0);
+            const instI = Number(inst.interest ?? loan.interestPerWeek ?? Math.max(0, emiVal - instP));
+            let interest = 0;
+            if (inst.status === 'Paid') {
+              interest = instI;
+            } else if (Number(inst.paidAmount || 0) > 0 && emiVal > 0) {
+              const capped = Math.min(emiVal, Number(inst.paidAmount));
+              const p = Math.round((capped * instP) / emiVal);
+              interest = Math.max(0, capped - p);
+            }
             if (interest > 0) {
               events.push({ date: String(inst.paidDate).slice(0, 10), interest });
             }

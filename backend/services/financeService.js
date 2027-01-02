@@ -446,11 +446,12 @@ function extractInterestEvents({ receipts = [], loans = [] }) {
 
     if (Array.isArray(loan.schedule) && loan.schedule.length > 0) {
       for (const inst of loan.schedule) {
-        if (inst.status === 'Paid' && inst.paidDate) {
+        if ((inst.status === 'Paid' || inst.status === 'Partial' || Number(inst.paidAmount || 0) > 0) && inst.paidDate) {
           if (inst.receiptNo && seenReceiptNos.has(inst.receiptNo)) continue;
           const explicitI = inst.interest != null ? Number(inst.interest) : null;
-          const paidAmt = Number(inst.paidAmount || inst.amountDue || inst.emi || 0);
-          const interest = explicitI != null && Number.isFinite(explicitI)
+          const emiVal = Number(inst.amountDue || inst.emi || loan.weeklyEmi || 0);
+          const paidAmt = inst.status === 'Paid' ? emiVal : Number(inst.paidAmount || 0);
+          const interest = inst.status === 'Paid' && explicitI != null && Number.isFinite(explicitI)
             ? explicitI
             : Math.round(paidAmt * interestRatio);
           if (interest > 0) {
