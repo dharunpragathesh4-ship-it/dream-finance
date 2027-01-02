@@ -7,7 +7,12 @@ export class StateManager {
     this.STORAGE_KEY = 'DREAM_FINANCE_STATE_V12';
     this.state = this.loadState();
     this.subscribers = [];
+    this.onSyncError = null;
     this.initSchedulesIfNeeded();
+  }
+
+  setSyncErrorHandler(handler) {
+    this.onSyncError = typeof handler === 'function' ? handler : null;
   }
 
   loadState() {
@@ -78,9 +83,18 @@ export class StateManager {
   }
 
   syncMutation(method, path, body) {
-    if (!getAuthToken()) return;
-    apiRequest(method, path, body).catch(err => {
+    if (!getAuthToken()) return Promise.resolve(null);
+    return apiRequest(method, path, body).catch(err => {
       console.warn(`[API] Background sync failed (${method} ${path}):`, err.message);
+      if (this.onSyncError) {
+        try {
+          this.onSyncError(err, { method, path });
+        } catch (cbErr) {
+          console.error('Sync error handler failed:', cbErr);
+        }
+      }
+      this.syncFromServer();
+      return null;
     });
   }
 
@@ -300,6 +314,7 @@ export class StateManager {
       amount: collectAmt,
       denominations: denominations || {},
       referenceId: inst.refId,
+      idempotencyKey: `col-${loanId}-w${weekNumber}-${Date.now()}`,
     });
     return receipt;
   }

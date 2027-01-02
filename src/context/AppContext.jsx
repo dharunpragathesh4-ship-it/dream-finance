@@ -57,6 +57,9 @@ export function AppProvider({ children }) {
   }, []);
 
   useEffect(() => {
+    store.setSyncErrorHandler((err) => {
+      showToast(`Server sync failed: ${err.message}. Restored latest server data.`, 'error');
+    });
     const unsubscribe = store.subscribe(() => {
       setStoreVersion(v => v + 1);
     });
@@ -69,7 +72,10 @@ export function AppProvider({ children }) {
     } else if (auth.isAuthenticated) {
       logout();
     }
-    return unsubscribe;
+    return () => {
+      store.setSyncErrorHandler(null);
+      unsubscribe();
+    };
   }, []);
 
   const loginSuccess = useCallback((user) => {
