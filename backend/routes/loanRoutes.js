@@ -236,6 +236,14 @@ router.post(
     slot.status = 'Overdue';
     slot.nonPaymentReason = reason;
     slot.followUpDate = followUpDate;
+    if (!Array.isArray(slot.nonPaymentHistory)) slot.nonPaymentHistory = [];
+    slot.nonPaymentHistory.push({
+      reason,
+      followUpDate,
+      remarks: remarks || '',
+      recordedBy: req.user.name,
+      recordedAt: new Date().toISOString(),
+    });
     await loan.save();
 
     await AuditLog.create({

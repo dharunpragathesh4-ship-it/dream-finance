@@ -2,8 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 const { getJwtSecret } = require('../backend/middleware/auth');
-const { allocateCollectionPayment, generateEntityId } = require('../backend/services/financeService');
-const { LoanRequest, AgentQuery, AuditLog } = require('../backend/models');
+const { allocateCollectionPayment, generateEntityId, allocateUniqueClosureCertificateNo } = require('../backend/services/financeService');
+const { Loan, LoanRequest, AgentQuery, AuditLog } = require('../backend/models');
 const loanRoutes = require('../backend/routes/loanRoutes');
 const agentRoutes = require('../backend/routes/agentRoutes');
 
@@ -204,4 +204,56 @@ test('DF-006: generateEntityId produces unique IDs', () => {
     ids.add(generateEntityId('LN'));
   }
   assert.equal(ids.size, 5000);
+});
+
+test('DF-007: non-payment route appends follow-up history without overwriting earlier entries', async () => {
+  const npHandler = findHandler(loanRoutes, 'post', '/non-payment');
+  const origLoanFindOne = Loan.findOne;
+  const origAuditCreate = AuditLog.create;
+
+  try {
+    AuditLog.create = async () => ({});
+    const slot = {
+      weekNumber: 2,
+      status: 'Due',
+      nonPaymentReason: 'First reason',
+      followUpDate: '2027-01-05',
+      nonPaymentHistory: [{ reason: 'First reason', followUpDate: '2027-01-05', remarks: '' }],
+    };
+    Loan.findOne = async () => ({
+      loanId: 'LN-1',
+      agentId: 'AGT-01',
+      schedule: [slot],
+      save: async () => {},
+    });
+
+    const res = await invokeHandler(npHandler, {
+      user: { role: 'agent', profileId: 'AGT-01', name: 'Doss' },
+      body: { loanId: 'LN-1', weekNumber: 2, reason: 'Second reason', followUpDate: '2027-01-12', remarks: 'Called again' },
+    });
+    assert.equal(res.err, null);
+    assert.equal(slot.nonPaymentReason, 'Second reason');
+    assert.equal(slot.nonPaymentHistory.length, 2);
+    assert.equal(slot.nonPaymentHistory[0].reason, 'First reason');
+    assert.equal(slot.nonPaymentHistory[1].reason, 'Second reason');
+  } finally {
+    Loan.findOne = origLoanFindOne;
+    AuditLog.create = origAuditCreate;
+  }
+});
+
+test('DF-009: allocateUniqueClosureCertificateNo retries on collision and returns unique value', async () => {
+  const origExists = Loan.exists;
+  let calls = 0;
+  try {
+    Loan.exists = async () => {
+      calls += 1;
+      return calls === 1 ? { _id: 'dup' } : null;
+    };
+    const cert = await allocateUniqueClosureCertificateNo('2027');
+    assert.match(cert, /^DFC-CLS-2027-[A-F0-9]{8}$/);
+    assert.equal(calls, 2);
+  } finally {
+    Loan.exists = origExists;
+  }
 });

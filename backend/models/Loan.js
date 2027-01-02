@@ -16,6 +16,7 @@ const installmentSchema = new mongoose.Schema(
     nonPaymentReason: { type: String, default: null },
     missedReason: { type: String, default: null },
     followUpDate: { type: String, default: null },
+    nonPaymentHistory: { type: Array, default: [] },
   },
   { _id: false }
 );

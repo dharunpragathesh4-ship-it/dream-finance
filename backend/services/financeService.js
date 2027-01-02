@@ -4,6 +4,16 @@ const { randomUUID: uuidv4 } = require('crypto');
 function generateEntityId(prefix) {
   return `${prefix}-${uuidv4().replace(/-/g, '').slice(0, 10).toUpperCase()}`;
 }
+
+async function allocateUniqueClosureCertificateNo(year, session) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const candidate = `DFC-CLS-${year}-${uuidv4().replace(/-/g, '').slice(0, 8).toUpperCase()}`;
+    const query = Loan.exists({ closureCertificateNo: candidate });
+    const exists = session ? await query.session(session) : await query;
+    if (!exists) return candidate;
+  }
+  throw new AppError('Unable to allocate unique closure certificate number', 500);
+}
 const {
   Loan,
   LoanCycle,
@@ -116,6 +126,10 @@ async function recordCollection({ loanId, weekNumber, mode, amount: requestedAmo
 
       if (loan.schedule.every((s) => s.status === 'Paid')) {
         loan.status = 'Closed';
+        loan.closureDate = today;
+        if (!loan.closureCertificateNo) {
+          loan.closureCertificateNo = await allocateUniqueClosureCertificateNo(today.slice(0, 4), session);
+        }
       }
 
       await loan.save({ session });
@@ -942,7 +956,7 @@ async function forecloseLoan({ loanId, mode = 'Cash', referenceId = '', remarks 
       const foreclosureId = generateEntityId('FC');
       const closureCertificateNo =
         loan.closureCertificateNo ||
-        `DFC-CLS-${today.slice(0, 4)}-${uuidv4().slice(0, 6).toUpperCase()}`;
+        (await allocateUniqueClosureCertificateNo(today.slice(0, 4), session));
 
       for (const slot of unpaidSlots) {
         slot.paidAmount = Number(slot.amountDue || 0);
@@ -1035,6 +1049,7 @@ async function forecloseLoan({ loanId, mode = 'Cash', referenceId = '', remarks 
 
 module.exports = {
   generateEntityId,
+  allocateUniqueClosureCertificateNo,
   generateSchedule,
   allocateCollectionPayment,
   recordCollection,
