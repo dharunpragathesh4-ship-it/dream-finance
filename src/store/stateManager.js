@@ -259,7 +259,13 @@ export class StateManager {
     const nowStr = new Date().toISOString().replace('T', ' ').substring(0, 19);
 
     const instPrincipal = Number(inst.principal ?? loan.principalPerWeek ?? 0);
-    const principalPart = emiTotal > 0 ? Math.round((collectAmt * instPrincipal) / emiTotal) : 0;
+    const remainingPrincipal = Math.max(0, Number(loan.principal || 0) - Number(loan.paidPrincipal || 0));
+    const totalRepayable = Number(loan.totalRepayable || (Number(loan.principal || 0) + Number(loan.interest || 0)));
+    const isFinalSettlement = Number(loan.totalPaidAmount || 0) + collectAmt >= totalRepayable;
+    const rawPrincipal = emiTotal > 0 ? Math.round((collectAmt * instPrincipal) / emiTotal) : 0;
+    const principalPart = isFinalSettlement
+      ? remainingPrincipal
+      : Math.min(remainingPrincipal, rawPrincipal);
     const interestPart = Math.max(0, collectAmt - principalPart);
 
     const newPaidAmount = alreadyPaid + collectAmt;

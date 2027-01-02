@@ -37,6 +37,33 @@ function generateSchedule(disbursedDate, tenureWeeks, weeklyEmi) {
   return schedule;
 }
 
+function allocateCollectionPayment({ loan, slot, amount }) {
+  const weeksCount = Number(loan.tenureWeeks || (loan.schedule || []).length || 1);
+  const principalTotal = Number(loan.principal || 0);
+  const totalPayable = Number(loan.totalPayable || principalTotal + Number(loan.interest || 0));
+  const pBase = Math.floor(principalTotal / weeksCount);
+  const pRem = principalTotal - pBase * weeksCount;
+  const slotIdx = Number(slot.weekNumber || 1) - 1;
+  const emiTotal = Number(slot.amountDue || loan.weeklyEmi || amount || 0);
+
+  const instPrincipal =
+    slotIdx >= 0 && slotIdx < weeksCount
+      ? pBase + (slotIdx < pRem ? 1 : 0)
+      : emiTotal > 0 && totalPayable > 0
+        ? Math.round((emiTotal * principalTotal) / totalPayable)
+        : 0;
+
+  const remainingPrincipal = Math.max(0, principalTotal - Number(loan.principalRecovered || 0));
+  const isFinalSettlement = Number(loan.amountRecovered || 0) + amount >= totalPayable;
+  const rawPrincipal = emiTotal > 0 ? Math.round((amount * instPrincipal) / emiTotal) : 0;
+  const principalComponent = isFinalSettlement
+    ? remainingPrincipal
+    : Math.min(remainingPrincipal, rawPrincipal);
+  const interestComponent = Math.max(0, amount - principalComponent);
+
+  return { principalComponent, interestComponent };
+}
+
 async function recordCollection({ loanId, weekNumber, mode, amount: requestedAmount, denominations, referenceId, idempotencyKey, actor }) {
   if (idempotencyKey) {
     const existingReceipt = await Receipt.findOne({ idempotencyKey }).lean();
@@ -68,9 +95,7 @@ async function recordCollection({ loanId, weekNumber, mode, amount: requestedAmo
       const amount = requestedAmount != null
         ? Math.min(remainingDue, Math.max(1, Number(requestedAmount)))
         : remainingDue;
-      const interestRatio = loan.totalPayable > 0 ? loan.interest / loan.totalPayable : 0;
-      const interestComponent = Math.round(amount * interestRatio);
-      const principalComponent = amount - interestComponent;
+      const { principalComponent, interestComponent } = allocateCollectionPayment({ loan, slot, amount });
 
       const today = new Date().toISOString().split('T')[0];
       const receiptNo = `RCP-${Date.now()}-${uuidv4().slice(0, 4).toUpperCase()}`;
@@ -1005,6 +1030,7 @@ async function forecloseLoan({ loanId, mode = 'Cash', referenceId = '', remarks 
 
 module.exports = {
   generateSchedule,
+  allocateCollectionPayment,
   recordCollection,
   forecloseLoan,
   approveLoanRequest,
