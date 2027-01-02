@@ -73,12 +73,26 @@ router.patch(
     const query = await AgentQuery.findOne({ queryId: req.params.queryId });
     if (!query) throw new AppError('Query not found', 404);
 
+    if (req.user.role === 'agent' && query.agentId !== req.user.profileId) {
+      throw new AppError('Forbidden: you can only update your own queries', 403);
+    }
+
+    if (req.body.status !== undefined) {
+      const allowedStatuses = ['Open', 'Responded', 'Resolved'];
+      if (!allowedStatuses.includes(req.body.status)) {
+        throw new AppError('Invalid query status', 400);
+      }
+      if (req.user.role === 'agent' && req.body.status === 'Resolved') {
+        throw new AppError('Forbidden: only administrators can mark a query Resolved', 403);
+      }
+      query.status = req.body.status;
+    }
+
     if (req.body.agentResponse !== undefined) query.agentResponse = req.body.agentResponse;
     if (req.body.actionPlan !== undefined) query.actionPlan = req.body.actionPlan;
     if (req.user.role === 'admin' && req.body.adminRemark !== undefined) {
       query.adminRemark = req.body.adminRemark;
     }
-    if (req.body.status) query.status = req.body.status;
 
     await query.save();
     res.json({ query });

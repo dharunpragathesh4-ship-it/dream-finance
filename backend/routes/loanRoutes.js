@@ -112,6 +112,9 @@ router.post(
   asyncHandler(async (req, res) => {
     const reqDoc = await LoanRequest.findOne({ requestId: req.params.requestId });
     if (!reqDoc) throw new AppError('Loan request not found', 404);
+    if (req.user.role === 'agent' && reqDoc.agentId !== req.user.profileId) {
+      throw new AppError('Forbidden: you can only disburse your own assigned loan requests', 403);
+    }
     const disbursedDate = req.body.disbursedDate || new Date().toISOString().slice(0, 10);
     const note = req.body.note || '';
     reqDoc.status = 'Pending Admin Verification';
