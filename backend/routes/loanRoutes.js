@@ -89,6 +89,9 @@ router.post(
   asyncHandler(async (req, res) => {
     const reqDoc = await LoanRequest.findOne({ requestId: req.params.requestId });
     if (!reqDoc) throw new AppError('Loan request not found', 404);
+    if (!['Pending', 'Pending Approval'].includes(reqDoc.status)) {
+      throw new AppError(`Cannot accept request in "${reqDoc.status}" state`, 409);
+    }
     reqDoc.status = 'Awaiting Agent Disbursement';
     reqDoc.disbursementMode = req.body.disbursementMode || 'Direct Bank Transfer (NEFT)';
     reqDoc.acceptedDate = new Date().toISOString().slice(0, 10);
@@ -114,6 +117,9 @@ router.post(
     if (!reqDoc) throw new AppError('Loan request not found', 404);
     if (req.user.role === 'agent' && reqDoc.agentId !== req.user.profileId) {
       throw new AppError('Forbidden: you can only disburse your own assigned loan requests', 403);
+    }
+    if (reqDoc.status !== 'Awaiting Agent Disbursement') {
+      throw new AppError(`Cannot confirm disbursement for request in "${reqDoc.status}" state`, 409);
     }
     const disbursedDate = req.body.disbursedDate || new Date().toISOString().slice(0, 10);
     const note = req.body.note || '';
@@ -157,7 +163,7 @@ router.post(
     const { reason } = rejectRequestSchema.parse(req.body);
     const request = await LoanRequest.findOne({ requestId: req.params.requestId });
     if (!request) throw new AppError('Loan request not found', 404);
-    if (request.status !== 'Pending') {
+    if (!['Pending', 'Pending Approval', 'Awaiting Agent Disbursement', 'Pending Admin Verification'].includes(request.status)) {
       throw new AppError(`Loan request already ${request.status}`, 409);
     }
 
